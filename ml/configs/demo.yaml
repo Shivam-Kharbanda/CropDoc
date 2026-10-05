@@ -1,0 +1,57 @@
+# Fast smoke-test recipe used to verify the whole stack end-to-end on a laptop
+# WITHOUT downloading PlantVillage. Pair it with:
+#     python scripts/make_demo_dataset.py
+#     python -m cropdoc.train --config configs/demo.yaml
+# The resulting checkpoint is a real, loadable model - accuracy is meaningless,
+# it exists so the API, Grad-CAM and the UI can be demonstrated immediately.
+data:
+  root: data/demo
+  extra_roots: []
+  image_size: 160
+  val_split: 0.2
+  test_split: 0.2
+  use_predefined_splits: true
+  batch_size: 16
+  num_workers: 0
+  pin_memory: false
+  balance_classes: true
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+augmentation:
+  horizontal_flip: 0.5
+  vertical_flip: 0.2
+  rotation_degrees: 15.0
+  color_jitter: 0.15
+  random_resized_crop_scale: [0.8, 1.0]
+  gaussian_blur: 0.0
+  random_erasing: 0.0
+
+model:
+  name: efficientnet_b0
+  pretrained: true
+  dropout: 0.2
+  freeze_backbone_epochs: 0
+
+optim:
+  epochs: 3
+  lr: 0.001
+  backbone_lr: 0.0002
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler: cosine
+  warmup_epochs: 0
+  label_smoothing: 0.05
+  grad_clip: 1.0
+  amp: false
+  early_stopping_patience: 0
+  monitor: val_f1_macro
+
+runtime:
+  seed: 42
+  device: auto
+  output_dir: runs/demo
+  experiment_name: cropdoc-demo
+  log_every: 5
+  tensorboard: false
+  save_last: true

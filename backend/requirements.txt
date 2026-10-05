@@ -1,0 +1,30 @@
+# FastAPI backend for Smart Crop Disease Detection & Treatment Recommendation
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9          # file uploads
+pydantic>=2.6.0
+pydantic-settings>=2.7.0         # NoDecode for comma-separated env lists
+email-validator>=2.1.0
+
+# Database
+motor>=3.4.0                     # async MongoDB driver
+pymongo>=4.6.0
+
+# Auth
+PyJWT>=2.8.0
+bcrypt>=4.1.0
+
+# Weather API
+httpx>=0.27.0
+
+# Reports
+reportlab>=4.1.0                 # PDF generation
+
+# The deep-learning core lives in ../ml and is installed with:
+#     pip install -e ../ml
+# It pulls in torch, torchvision, opencv-python-headless, numpy, Pillow.
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.23.0
+httpx>=0.27.0                    # also used by TestClient

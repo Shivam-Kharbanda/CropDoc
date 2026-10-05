@@ -1,0 +1,1828 @@
+{
+  "version": "1.0.0",
+  "taxonomy": "PlantVillage (38 classes)",
+  "disclaimer": "Chemical names and dosages are indicative and follow widely published extension-service guidance. Pesticide registration, permitted active ingredients and pre-harvest intervals differ by country and state. Always confirm with your local agricultural extension officer / Krishi Vigyan Kendra and read the product label before spraying.",
+  "units": {
+    "dose": "per litre of water unless stated otherwise",
+    "interval_days": "days between repeat sprays",
+    "phi_days": "pre-harvest interval - minimum days between last spray and harvest"
+  },
+  "diseases": {
+    "Apple___Apple_scab": {
+      "crop": "Apple",
+      "disease": "Apple Scab",
+      "pathogen_type": "fungal",
+      "scientific_name": "Venturia inaequalis",
+      "summary": "The most economically important apple disease in humid regions. Overwinters in fallen leaves and releases ascospores during spring rains.",
+      "symptoms": [
+        "Olive-green to brown velvety spots on upper leaf surface",
+        "Spots turn dark and corky, leaf margins curl and distort",
+        "Premature defoliation weakening the tree",
+        "Scabby, cracked lesions on fruit making it unmarketable"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 16,
+        "temp_opt_max_c": 24,
+        "temp_min_c": 6,
+        "temp_max_c": 30,
+        "humidity_min_pct": 85,
+        "leaf_wetness_hours": 9,
+        "rain_driven": true,
+        "wind_dispersed": true,
+        "notes": "Mills' table: infection needs ~9 h of leaf wetness at 16-24 C; longer wetness is required at cooler temperatures."
+      },
+      "spread_rate": "high",
+      "yield_loss_pct": "40-70 % of marketable fruit in an unmanaged wet season",
+      "chemical": [
+        {"name": "Mancozeb 75 % WP", "active_ingredient": "Mancozeb", "dose": "2.5 g/L", "method": "Foliar spray from green-tip through petal fall", "interval_days": 10, "phi_days": 45, "caution": "Protectant only - must be applied before infection periods."},
+        {"name": "Myclobutanil 10 % WP", "active_ingredient": "Myclobutanil", "dose": "1 g/L", "method": "Foliar spray, curative within 96 h of an infection period", "interval_days": 14, "phi_days": 30, "caution": "DMI fungicide - rotate with another mode of action to avoid resistance."},
+        {"name": "Difenoconazole 25 % EC", "active_ingredient": "Difenoconazole", "dose": "0.5 ml/L", "method": "Foliar spray at pink-bud and petal fall", "interval_days": 14, "phi_days": 30, "caution": "Do not exceed 3 sprays per season."},
+        {"name": "Captan 50 % WP", "active_ingredient": "Captan", "dose": "2 g/L", "method": "Protectant cover spray", "interval_days": 10, "phi_days": 7, "caution": "Do not tank-mix with oils; can russet fruit in hot weather."}
+      ],
+      "biological_organic": [
+        {"name": "Wettable sulphur 80 % WP", "type": "mineral", "dose": "3 g/L", "method": "Spray at 7-10 day intervals during the primary infection season", "notes": "Avoid application above 30 C - risk of leaf burn."},
+        {"name": "Bacillus subtilis QST 713", "type": "biofungicide", "dose": "2-4 ml/L", "method": "Preventive foliar spray", "notes": "Approved for organic production; works only preventively."},
+        {"name": "Neem oil (1500 ppm azadirachtin)", "type": "botanical", "dose": "3-5 ml/L", "method": "Foliar spray in the evening", "notes": "Suppressive rather than curative."},
+        {"name": "Lime sulphur", "type": "mineral", "dose": "20 ml/L (dormant)", "method": "Dormant/delayed-dormant spray", "notes": "Reduces overwintering inoculum on fallen leaves."}
+      ],
+      "fertilizer": [
+        {"name": "Urea (5 % solution)", "purpose": "Accelerates decomposition of fallen leaves, cutting spring ascospore load by 50-90 %", "dose": "50 g/L on leaf litter", "timing": "Autumn, at leaf fall"},
+        {"name": "Balanced NPK 10:26:26", "purpose": "Restores tree vigour after defoliation", "dose": "500-800 g per mature tree", "timing": "Post-harvest"},
+        {"name": "Calcium nitrate", "purpose": "Strengthens cuticle and fruit skin", "dose": "3 g/L foliar", "timing": "Fruit development"}
+      ],
+      "prevention": [
+        "Rake and destroy (or compost hot) all fallen leaves in autumn - this is the single most effective cultural measure",
+        "Plant scab-resistant cultivars carrying the Vf gene (Florina, Liberty, Prima)",
+        "Prune the canopy open so leaves dry within 6 h of rain",
+        "Avoid overhead irrigation; irrigate at the base early in the day",
+        "Follow a wetting-period based spray schedule instead of fixed calendar sprays"
+      ],
+      "severity_actions": {
+        "Mild": ["Start protectant sprays (mancozeb or sulphur) immediately", "Remove and destroy the first scabbed leaves", "Check the forecast and spray ahead of the next rain"],
+        "Moderate": ["Switch to a curative DMI (myclobutanil/difenoconazole) plus a protectant", "Repeat every 10-14 days while wet weather continues", "Thin the canopy to speed drying"],
+        "Severe": ["Full curative + protectant programme on a 7-10 day cycle", "Remove heavily scabbed fruit to reduce inoculum", "Plan an autumn urea leaf-litter treatment and a dormant lime-sulphur spray", "Consider replanting with a resistant cultivar if the block is chronically affected"]
+      }
+    },
+
+    "Apple___Black_rot": {
+      "crop": "Apple",
+      "disease": "Black Rot",
+      "pathogen_type": "fungal",
+      "scientific_name": "Botryosphaeria obtusa (Diplodia seriata)",
+      "summary": "Causes frogeye leaf spot, limb cankers and a firm black fruit rot. Survives in cankers, mummified fruit and dead wood.",
+      "symptoms": [
+        "Frogeye leaf spot - small purple flecks that enlarge into tan lesions with purple margins",
+        "Sunken reddish-brown cankers on limbs",
+        "Fruit rot starting at the calyx, turning black with concentric rings",
+        "Mummified fruit hanging on the tree over winter"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 20,
+        "temp_opt_max_c": 27,
+        "temp_min_c": 8,
+        "temp_max_c": 32,
+        "humidity_min_pct": 80,
+        "leaf_wetness_hours": 9,
+        "rain_driven": true,
+        "wind_dispersed": false,
+        "notes": "Spores are splash-dispersed; infection increases sharply after hail or insect injury."
+      },
+      "spread_rate": "moderate",
+      "yield_loss_pct": "10-50 % where cankers and mummies are not removed",
+      "chemical": [
+        {"name": "Captan 50 % WP", "active_ingredient": "Captan", "dose": "2 g/L", "method": "Cover spray from petal fall", "interval_days": 10, "phi_days": 7, "caution": "Do not mix with alkaline products."},
+        {"name": "Thiophanate-methyl 70 % WP", "active_ingredient": "Thiophanate-methyl", "dose": "1 g/L", "method": "Foliar spray at petal fall and first cover", "interval_days": 14, "phi_days": 21, "caution": "Resistance develops quickly - limit to 2 sprays per season."},
+        {"name": "Myclobutanil 10 % WP", "active_ingredient": "Myclobutanil", "dose": "1 g/L", "method": "Foliar spray", "interval_days": 14, "phi_days": 30, "caution": "Rotate modes of action."},
+        {"name": "Copper oxychloride 50 % WP", "active_ingredient": "Copper", "dose": "3 g/L", "method": "Dormant spray on cankered wood", "interval_days": 0, "phi_days": 15, "caution": "Apply only when fully dormant to avoid phytotoxicity."}
+      ],
+      "biological_organic": [
+        {"name": "Trichoderma harzianum wound paste", "type": "biocontrol", "dose": "10 g/L as a paste", "method": "Apply to pruning cuts immediately", "notes": "Colonises the wound before the pathogen can."},
+        {"name": "Bordeaux mixture 1 %", "type": "mineral", "dose": "10 g CuSO4 + 10 g lime per litre", "method": "Dormant application", "notes": "Traditional, approved for organic orchards."}
+      ],
+      "fertilizer": [
+        {"name": "Potassium sulphate", "purpose": "Improves wood hardiness and canker resistance", "dose": "300-500 g per mature tree", "timing": "Late summer"},
+        {"name": "Compost / FYM", "purpose": "Overall tree vigour - stressed trees are far more susceptible", "dose": "20-25 kg per tree", "timing": "Winter"}
+      ],
+      "prevention": [
+        "Prune out all cankered and dead wood 20-30 cm below the visible canker and burn it",
+        "Remove every mummified fruit from the tree and orchard floor",
+        "Disinfect pruning tools with 70 % alcohol or 10 % bleach between cuts",
+        "Avoid tree stress from drought, winter injury or fire blight",
+        "Do not leave prunings in or near the orchard"
+      ],
+      "severity_actions": {
+        "Mild": ["Remove affected leaves and any mummified fruit", "Apply a captan cover spray", "Inspect limbs for early cankers"],
+        "Moderate": ["Add thiophanate-methyl or myclobutanil to the cover programme", "Prune out cankers during dry weather and seal cuts", "Increase spray frequency to 10 days"],
+        "Severe": ["Systematic canker surgery across the block during dormancy", "Dormant copper spray plus full-season cover programme", "Remove trees with trunk cankers girdling more than half the circumference"]
+      }
+    },
+
+    "Apple___Cedar_apple_rust": {
+      "crop": "Apple",
+      "disease": "Cedar Apple Rust",
+      "pathogen_type": "fungal",
+      "scientific_name": "Gymnosporangium juniperi-virginianae",
+      "summary": "A rust needing two hosts: juniper/red cedar (galls) and apple (leaf and fruit lesions). Breaking the host cycle is the most reliable control.",
+      "symptoms": [
+        "Bright yellow-orange spots on the upper leaf surface, often with a red border",
+        "Small black pycnidia dotting the centre of the spot",
+        "Tube-like aecia (cluster cups) protruding from the lower leaf surface",
+        "Deformed, prematurely dropped fruit near the calyx end"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 10,
+        "temp_opt_max_c": 24,
+        "temp_min_c": 8,
+        "temp_max_c": 27,
+        "humidity_min_pct": 85,
+        "leaf_wetness_hours": 4,
+        "rain_driven": true,
+        "wind_dispersed": true,
+        "notes": "Basidiospores are released from juniper galls after spring rain and travel 1-2 km on wind; infection needs 4+ h of wetness."
+      },
+      "spread_rate": "moderate",
+      "yield_loss_pct": "10-40 % where junipers grow within 1 km",
+      "chemical": [
+        {"name": "Myclobutanil 10 % WP", "active_ingredient": "Myclobutanil", "dose": "1 g/L", "method": "Spray from pink-bud until 2 weeks after petal fall", "interval_days": 10, "phi_days": 30, "caution": "Most effective rust material for apple."},
+        {"name": "Mancozeb 75 % WP", "active_ingredient": "Mancozeb", "dose": "2.5 g/L", "method": "Protectant spray during spore release", "interval_days": 10, "phi_days": 45, "caution": "Protectant only."},
+        {"name": "Propiconazole 25 % EC", "active_ingredient": "Propiconazole", "dose": "1 ml/L", "method": "Foliar spray during the infection window", "interval_days": 14, "phi_days": 30, "caution": "Check local registration for apple."}
+      ],
+      "biological_organic": [
+        {"name": "Wettable sulphur 80 % WP", "type": "mineral", "dose": "3 g/L", "method": "Repeat spray during spring rains", "notes": "Only partially effective against rust - combine with host removal."},
+        {"name": "Neem oil", "type": "botanical", "dose": "5 ml/L", "method": "Foliar spray", "notes": "Suppressive."}
+      ],
+      "fertilizer": [
+        {"name": "Foliar micronutrient mix (Zn, Mn, B)", "purpose": "Supports recovery after early defoliation", "dose": "2 g/L", "timing": "Post petal-fall"},
+        {"name": "NPK 12:32:16", "purpose": "Restores vigour", "dose": "500 g per mature tree", "timing": "Spring"}
+      ],
+      "prevention": [
+        "Remove juniper and Eastern red cedar within 1-2 km where practical - this alone can stop the disease",
+        "Scout junipers in late winter and cut out the brown galls before they gelatinise",
+        "Plant resistant apple cultivars (Liberty, Freedom, Enterprise, Redfree)",
+        "Time sprays to juniper gall telial-horn emergence rather than the calendar"
+      ],
+      "severity_actions": {
+        "Mild": ["Begin myclobutanil or mancozeb sprays", "Survey the surroundings for juniper galls"],
+        "Moderate": ["Maintain 10-day sprays through the spore-release period", "Remove galls from nearby junipers in winter"],
+        "Severe": ["Full protectant + systemic programme from pink-bud to 2 weeks past petal fall", "Plan juniper removal or replacement of the block with resistant cultivars"]
+      }
+    },
+
+    "Apple___healthy": {
+      "crop": "Apple",
+      "disease": "Healthy",
+      "pathogen_type": "none",
+      "scientific_name": null,
+      "summary": "No disease symptoms detected. Maintain the preventive programme so the orchard stays clean.",
+      "symptoms": ["Uniform green foliage", "No spots, lesions, chlorosis or distortion"],
+      "favourable_conditions": null,
+      "spread_rate": "none",
+      "yield_loss_pct": "0 %",
+      "chemical": [],
+      "biological_organic": [
+        {"name": "Neem oil", "type": "botanical", "dose": "3 ml/L", "method": "Monthly preventive spray", "notes": "Deters early pest colonisation."}
+      ],
+      "fertilizer": [
+        {"name": "NPK 10:10:10", "purpose": "Balanced maintenance nutrition", "dose": "400-600 g per mature tree", "timing": "Split: early spring and post-harvest"},
+        {"name": "Farmyard manure", "purpose": "Soil organic matter and microbial health", "dose": "20 kg per tree", "timing": "Winter"},
+        {"name": "Calcium nitrate foliar", "purpose": "Prevents bitter pit, strengthens cell walls", "dose": "3 g/L", "timing": "Four sprays during fruit growth"}
+      ],
+      "prevention": [
+        "Scout weekly during wet spring weather",
+        "Maintain open canopy pruning for airflow",
+        "Clear fallen leaves each autumn",
+        "Keep an orchard spray diary to track infection periods"
+      ],
+      "severity_actions": {
+        "Healthy": ["Continue routine monitoring", "Maintain the balanced fertiliser schedule", "Keep the sanitation routine (leaf litter, mummies, prunings)"]
+      }
+    },
+
+    "Blueberry___healthy": {
+      "crop": "Blueberry",
+      "disease": "Healthy",
+      "pathogen_type": "none",
+      "scientific_name": null,
+      "summary": "No disease symptoms detected. Blueberry health depends heavily on maintaining acidic soil.",
+      "symptoms": ["Deep green leaves without mottling", "No leaf spots or stem lesions"],
+      "favourable_conditions": null,
+      "spread_rate": "none",
+      "yield_loss_pct": "0 %",
+      "chemical": [],
+      "biological_organic": [
+        {"name": "Compost mulch", "type": "cultural", "dose": "5-8 cm layer", "method": "Apply around the crown, keeping it off the stems", "notes": "Conserves moisture and suppresses soil-borne pathogens."}
+      ],
+      "fertilizer": [
+        {"name": "Ammonium sulphate", "purpose": "Nitrogen in the ammoniacal form blueberries prefer; also lowers pH", "dose": "30-60 g per mature bush", "timing": "Split at bud break and 6 weeks later"},
+        {"name": "Elemental sulphur", "purpose": "Maintains soil pH at 4.5-5.5", "dose": "As per soil test", "timing": "Autumn"},
+        {"name": "Iron chelate (Fe-EDDHA)", "purpose": "Corrects interveinal chlorosis if pH drifts up", "dose": "1 g/L foliar", "timing": "As needed"}
+      ],
+      "prevention": [
+        "Keep soil pH between 4.5 and 5.5 - most blueberry problems trace back to high pH",
+        "Use drip irrigation instead of overhead to keep foliage dry",
+        "Prune out old canes annually for airflow",
+        "Net against birds rather than using chemical deterrents"
+      ],
+      "severity_actions": {
+        "Healthy": ["Continue routine monitoring", "Test soil pH twice a year", "Maintain mulch depth"]
+      }
+    },
+
+    "Cherry_(including_sour)___Powdery_mildew": {
+      "crop": "Cherry (including sour)",
+      "disease": "Powdery Mildew",
+      "pathogen_type": "fungal",
+      "scientific_name": "Podosphaera clandestina",
+      "summary": "White powdery growth on young leaves and shoots. Unusually among fungi it does NOT need free water, so it thrives in dry, warm weather with humid nights.",
+      "symptoms": [
+        "White to grey powdery patches on the underside of young leaves",
+        "Leaf curling, puckering and upward rolling",
+        "Stunted, distorted shoot tips",
+        "Russeting on fruit near harvest"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 20,
+        "temp_opt_max_c": 27,
+        "temp_min_c": 10,
+        "temp_max_c": 32,
+        "humidity_min_pct": 60,
+        "leaf_wetness_hours": 0,
+        "rain_driven": false,
+        "wind_dispersed": true,
+        "notes": "Free water actually suppresses spore germination; risk is highest with warm days, humid nights and no rain."
+      },
+      "spread_rate": "high",
+      "yield_loss_pct": "10-30 % (mostly fruit quality)",
+      "chemical": [
+        {"name": "Myclobutanil 10 % WP", "active_ingredient": "Myclobutanil", "dose": "1 g/L", "method": "Foliar spray from shuck-fall", "interval_days": 14, "phi_days": 30, "caution": "Rotate with a different FRAC group."},
+        {"name": "Trifloxystrobin 50 % WG", "active_ingredient": "Trifloxystrobin", "dose": "0.3 g/L", "method": "Foliar spray", "interval_days": 14, "phi_days": 7, "caution": "Strobilurin - maximum 2 consecutive sprays."},
+        {"name": "Wettable sulphur 80 % WP", "active_ingredient": "Sulphur", "dose": "3 g/L", "method": "Foliar spray", "interval_days": 10, "phi_days": 1, "caution": "Do not apply above 30 C or within 2 weeks of an oil spray."}
+      ],
+      "biological_organic": [
+        {"name": "Potassium bicarbonate", "type": "mineral", "dose": "5 g/L + 2 ml/L wetting agent", "method": "Foliar spray - collapses existing colonies", "notes": "Excellent curative organic option."},
+        {"name": "Bacillus subtilis QST 713", "type": "biofungicide", "dose": "3 ml/L", "method": "Preventive spray every 7 days", "notes": "Organic certified."},
+        {"name": "Milk spray (1:9 milk:water)", "type": "home remedy", "dose": "100 ml milk/L", "method": "Weekly foliar spray in sunlight", "notes": "Effective for small home orchards."},
+        {"name": "Neem oil", "type": "botanical", "dose": "5 ml/L", "method": "Evening spray", "notes": "Both preventive and mildly curative."}
+      ],
+      "fertilizer": [
+        {"name": "Balanced NPK - avoid excess N", "purpose": "Excess nitrogen produces soft, highly susceptible growth", "dose": "As per soil test", "timing": "Early spring only"},
+        {"name": "Potassium silicate", "purpose": "Strengthens epidermal cell walls against penetration", "dose": "2 ml/L foliar", "timing": "Fortnightly during the risk period"}
+      ],
+      "prevention": [
+        "Prune to open the canopy - shaded, humid interiors are where mildew starts",
+        "Avoid heavy nitrogen and excessive summer pruning that pushes soft growth",
+        "Remove and destroy infected shoot tips as soon as they appear",
+        "Plant resistant cultivars where available",
+        "Irrigate at the base, but note that overhead water can actually wash spores off"
+      ],
+      "severity_actions": {
+        "Mild": ["Apply potassium bicarbonate or sulphur immediately", "Prune out the affected shoot tips", "Improve airflow around the tree"],
+        "Moderate": ["Switch to a systemic (myclobutanil/trifloxystrobin) on a 14-day cycle", "Continue removing infected growth", "Stop nitrogen applications"],
+        "Severe": ["Alternate systemic and contact fungicides on a 10-day cycle", "Hard prune to open the canopy after harvest", "Plan a dormant sulphur application and cultivar review"]
+      }
+    },
+
+    "Cherry_(including_sour)___healthy": {
+      "crop": "Cherry (including sour)",
+      "disease": "Healthy",
+      "pathogen_type": "none",
+      "scientific_name": null,
+      "summary": "No disease symptoms detected.",
+      "symptoms": ["Glossy green leaves", "No powdery patches or leaf spots"],
+      "favourable_conditions": null,
+      "spread_rate": "none",
+      "yield_loss_pct": "0 %",
+      "chemical": [],
+      "biological_organic": [
+        {"name": "Horticultural oil", "type": "mineral", "dose": "10 ml/L", "method": "Dormant spray", "notes": "Controls overwintering mites and scale."}
+      ],
+      "fertilizer": [
+        {"name": "NPK 12:12:17", "purpose": "Balanced maintenance with potassium for fruit quality", "dose": "400-700 g per mature tree", "timing": "Early spring"},
+        {"name": "Farmyard manure", "purpose": "Soil structure and slow-release nutrition", "dose": "15-20 kg per tree", "timing": "Winter"},
+        {"name": "Calcium sprays", "purpose": "Reduces fruit cracking", "dose": "3 g/L", "timing": "Three sprays during fruit development"}
+      ],
+      "prevention": [
+        "Prune in dry weather to avoid bacterial canker infection",
+        "Maintain open vase canopy",
+        "Monitor for early powdery mildew on water sprouts",
+        "Do not over-irrigate close to harvest"
+      ],
+      "severity_actions": {
+        "Healthy": ["Continue routine monitoring", "Maintain balanced fertilisation", "Prune only in dry conditions"]
+      }
+    },
+
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "crop": "Corn (maize)",
+      "disease": "Cercospora Leaf Spot / Gray Leaf Spot",
+      "pathogen_type": "fungal",
+      "scientific_name": "Cercospora zeae-maydis",
+      "summary": "The most damaging maize foliar disease in humid regions with reduced tillage. Rectangular lesions bounded by leaf veins destroy photosynthetic area during grain fill.",
+      "symptoms": [
+        "Small tan necrotic spots with a yellow halo on the lower leaves",
+        "Lesions elongate into distinctive rectangular grey-brown stripes bounded by veins",
+        "Lesions merge and blight whole leaves from the bottom upwards",
+        "Weakened stalks that lodge before harvest"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 25,
+        "temp_opt_max_c": 30,
+        "temp_min_c": 18,
+        "temp_max_c": 35,
+        "humidity_min_pct": 90,
+        "leaf_wetness_hours": 12,
+        "rain_driven": true,
+        "wind_dispersed": true,
+        "notes": "Requires prolonged (>12 h) high humidity or dew for several consecutive nights; overwinters in surface residue."
+      },
+      "spread_rate": "high",
+      "yield_loss_pct": "20-60 % in susceptible hybrids under continuous maize",
+      "chemical": [
+        {"name": "Azoxystrobin 23 % SC", "active_ingredient": "Azoxystrobin", "dose": "1 ml/L", "method": "Foliar spray at VT/R1 (tasselling-silking)", "interval_days": 21, "phi_days": 7, "caution": "One well-timed VT spray usually gives the best return."},
+        {"name": "Pyraclostrobin 20 % WG", "active_ingredient": "Pyraclostrobin", "dose": "1 g/L", "method": "Foliar spray at tasselling", "interval_days": 21, "phi_days": 7, "caution": "Strobilurin - rotate with a triazole."},
+        {"name": "Propiconazole 25 % EC", "active_ingredient": "Propiconazole", "dose": "1 ml/L", "method": "Foliar spray when lesions reach the ear leaf", "interval_days": 21, "phi_days": 30, "caution": "Triazole - good curative activity."},
+        {"name": "Azoxystrobin + Difenoconazole", "active_ingredient": "Mixture", "dose": "1 ml/L", "method": "Single VT application", "interval_days": 21, "phi_days": 15, "caution": "Premix reduces resistance risk."}
+      ],
+      "biological_organic": [
+        {"name": "Trichoderma viride residue treatment", "type": "biocontrol", "dose": "2.5 kg/ha in 250 kg FYM", "method": "Broadcast over crop residue after harvest", "notes": "Speeds residue breakdown, cutting overwintering inoculum."},
+        {"name": "Pseudomonas fluorescens", "type": "biocontrol", "dose": "5 g/L", "method": "Foliar spray at 45 and 60 DAS", "notes": "Induces systemic resistance."},
+        {"name": "Neem seed kernel extract 5 %", "type": "botanical", "dose": "50 g/L", "method": "Foliar spray", "notes": "Partial suppression only."}
+      ],
+      "fertilizer": [
+        {"name": "Potassium chloride (MOP)", "purpose": "Potassium markedly improves stalk strength and reduces lodging after infection", "dose": "40-60 kg K2O/ha", "timing": "Basal + at knee-high stage"},
+        {"name": "Balanced NPK 12:32:16", "purpose": "Avoids the excess-nitrogen susceptibility seen with urea-only programmes", "dose": "As per soil test", "timing": "Basal"}
+      ],
+      "prevention": [
+        "Rotate out of maize for at least one season - the pathogen survives only in maize residue",
+        "Plough or otherwise bury residue where erosion risk allows",
+        "Plant resistant or tolerant hybrids (the single most cost-effective measure)",
+        "Avoid excessive plant density which raises canopy humidity",
+        "Scout the ear leaf at tasselling - the spray decision point"
+      ],
+      "severity_actions": {
+        "Mild": ["Scout twice weekly and record lesion height in the canopy", "Plan a VT/R1 fungicide if lesions reach three leaves below the ear leaf"],
+        "Moderate": ["Apply a strobilurin + triazole premix now", "Ensure adequate potassium to protect against lodging"],
+        "Severe": ["Spray immediately and consider a second application 21 days later if grain fill is incomplete", "Harvest early if stalk rot and lodging appear", "Commit to rotation and a resistant hybrid next season"]
+      }
+    },
+
+    "Corn_(maize)___Common_rust_": {
+      "crop": "Corn (maize)",
+      "disease": "Common Rust",
+      "pathogen_type": "fungal",
+      "scientific_name": "Puccinia sorghi",
+      "summary": "Cinnamon-brown pustules on both leaf surfaces. Does not overwinter in cold regions - spores blow in each season from warmer areas.",
+      "symptoms": [
+        "Small cinnamon-brown, powdery pustules on both upper and lower leaf surfaces",
+        "Pustules rupture the epidermis and darken to brown-black as the crop matures",
+        "Chlorotic haloes around dense pustule clusters",
+        "Severe infections cause leaf death and reduced kernel fill"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 16,
+        "temp_opt_max_c": 25,
+        "temp_min_c": 10,
+        "temp_max_c": 30,
+        "humidity_min_pct": 95,
+        "leaf_wetness_hours": 6,
+        "rain_driven": false,
+        "wind_dispersed": true,
+        "notes": "Cool, moist conditions with 6+ h of dew. Unlike most maize diseases it is suppressed by hot weather above 30 C."
+      },
+      "spread_rate": "high",
+      "yield_loss_pct": "5-25 %; higher in sweet corn and seed production",
+      "chemical": [
+        {"name": "Azoxystrobin 23 % SC", "active_ingredient": "Azoxystrobin", "dose": "1 ml/L", "method": "Foliar spray at first pustules", "interval_days": 15, "phi_days": 7, "caution": "Most valuable in sweet corn and seed crops."},
+        {"name": "Propiconazole 25 % EC", "active_ingredient": "Propiconazole", "dose": "1 ml/L", "method": "Foliar spray", "interval_days": 15, "phi_days": 30, "caution": "Strong curative rust activity."},
+        {"name": "Mancozeb 75 % WP", "active_ingredient": "Mancozeb", "dose": "2.5 g/L", "method": "Protectant spray", "interval_days": 10, "phi_days": 30, "caution": "Protectant only."},
+        {"name": "Tebuconazole 25 % EC", "active_ingredient": "Tebuconazole", "dose": "1 ml/L", "method": "Foliar spray at tasselling", "interval_days": 15, "phi_days": 35, "caution": "Check registration for maize locally."}
+      ],
+      "biological_organic": [
+        {"name": "Wettable sulphur", "type": "mineral", "dose": "2-3 g/L", "method": "Foliar spray at first sign", "notes": "Modest efficacy against rust."},
+        {"name": "Pseudomonas fluorescens", "type": "biocontrol", "dose": "5 g/L", "method": "Foliar spray at 30 and 45 DAS", "notes": "Induced resistance."},
+        {"name": "Cow dung slurry extract", "type": "traditional", "dose": "10 % filtered slurry", "method": "Foliar spray", "notes": "Used in low-input systems; suppressive only."}
+      ],
+      "fertilizer": [
+        {"name": "NPK with adequate potassium", "purpose": "Potassium reduces rust severity and improves stalk integrity", "dose": "40 kg K2O/ha", "timing": "Basal + top dress"},
+        {"name": "Zinc sulphate", "purpose": "Corrects the zinc deficiency common in maize that worsens disease susceptibility", "dose": "25 kg/ha soil or 5 g/L foliar", "timing": "Knee-high stage"}
+      ],
+      "prevention": [
+        "Grow resistant hybrids - many carry effective Rp resistance genes",
+        "Plant early so grain fill finishes before rust peaks",
+        "Avoid late-season overhead irrigation that extends dew periods",
+        "Scout sweet corn intensively - it is far more susceptible than field corn"
+      ],
+      "severity_actions": {
+        "Mild": ["Monitor twice weekly", "No spray needed in field corn below 5 % leaf area affected"],
+        "Moderate": ["Apply propiconazole or azoxystrobin, especially if the crop is pre-tassel", "Ensure potassium nutrition is adequate"],
+        "Severe": ["Spray immediately and repeat after 15 days if conditions stay cool and wet", "Select a resistant hybrid for the next season"]
+      }
+    },
+
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "crop": "Corn (maize)",
+      "disease": "Northern Leaf Blight",
+      "pathogen_type": "fungal",
+      "scientific_name": "Exserohilum turcicum (Setosphaeria turcica)",
+      "summary": "Long cigar-shaped grey-green lesions. Most damaging when infection reaches the ear leaf before silking.",
+      "symptoms": [
+        "Long (3-15 cm) elliptical cigar-shaped grey-green to tan lesions",
+        "Lesions begin on lower leaves and progress upward",
+        "Dark olive spores visible on lesion surfaces in humid weather",
+        "Whole-leaf blighting and premature death, with stalk lodging"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 18,
+        "temp_opt_max_c": 27,
+        "temp_min_c": 12,
+        "temp_max_c": 32,
+        "humidity_min_pct": 90,
+        "leaf_wetness_hours": 8,
+        "rain_driven": true,
+        "wind_dispersed": true,
+        "notes": "Moderate temperatures with heavy dew or frequent rain; overwinters in maize residue."
+      },
+      "spread_rate": "high",
+      "yield_loss_pct": "30-50 % when the ear leaf is blighted before grain fill",
+      "chemical": [
+        {"name": "Propiconazole 25 % EC", "active_ingredient": "Propiconazole", "dose": "1 ml/L", "method": "Foliar spray at first lesions on the ear leaf", "interval_days": 21, "phi_days": 30, "caution": "Best applied between VT and R2."},
+        {"name": "Azoxystrobin 23 % SC", "active_ingredient": "Azoxystrobin", "dose": "1 ml/L", "method": "Foliar spray at tasselling", "interval_days": 21, "phi_days": 7, "caution": "Rotate with triazoles."},
+        {"name": "Pyraclostrobin + Epoxiconazole", "active_ingredient": "Mixture", "dose": "1.5 ml/L", "method": "Single VT application", "interval_days": 21, "phi_days": 30, "caution": "Premix gives both protectant and curative action."},
+        {"name": "Mancozeb 75 % WP", "active_ingredient": "Mancozeb", "dose": "2.5 g/L", "method": "Protectant spray in low-budget programmes", "interval_days": 10, "phi_days": 30, "caution": "Needs frequent reapplication."}
+      ],
+      "biological_organic": [
+        {"name": "Trichoderma harzianum", "type": "biocontrol", "dose": "5 g/L", "method": "Foliar spray + residue treatment after harvest", "notes": "Reduces residue-borne inoculum."},
+        {"name": "Bacillus subtilis", "type": "biofungicide", "dose": "3 ml/L", "method": "Preventive foliar spray from V8", "notes": "Organic certified."},
+        {"name": "Neem seed kernel extract 5 %", "type": "botanical", "dose": "50 g/L", "method": "Foliar spray", "notes": "Suppressive."}
+      ],
+      "fertilizer": [
+        {"name": "Potassium chloride (MOP)", "purpose": "Reduces lodging in blighted crops", "dose": "40-60 kg K2O/ha", "timing": "Basal + knee-high"},
+        {"name": "Split nitrogen application", "purpose": "Avoids the lush, susceptible growth caused by a single heavy urea dose", "dose": "As per recommendation, in 3 splits", "timing": "Basal, knee-high, pre-tassel"}
+      ],
+      "prevention": [
+        "Plant hybrids with Ht resistance genes",
+        "Rotate with soybean, pulses or another non-host for one to two seasons",
+        "Bury residue by ploughing where soil conservation allows",
+        "Do not plant maize continuously in the same field under no-till",
+        "Scout from V10 onwards, focusing on the leaves below the ear"
+      ],
+      "severity_actions": {
+        "Mild": ["Scout weekly, tracking how high lesions have climbed", "Hold off spraying if lesions are confined to the lowest leaves"],
+        "Moderate": ["Apply a triazole or strobilurin premix at VT/R1", "Verify potassium status"],
+        "Severe": ["Spray immediately; a second application may be justified 21 days later", "Assess stalk strength before harvest and prioritise lodged fields", "Plan rotation and a resistant hybrid"]
+      }
+    },
+
+    "Corn_(maize)___healthy": {
+      "crop": "Corn (maize)",
+      "disease": "Healthy",
+      "pathogen_type": "none",
+      "scientific_name": null,
+      "summary": "No disease symptoms detected.",
+      "symptoms": ["Uniformly green leaves", "No lesions, pustules or streaks"],
+      "favourable_conditions": null,
+      "spread_rate": "none",
+      "yield_loss_pct": "0 %",
+      "chemical": [],
+      "biological_organic": [
+        {"name": "Azospirillum / Azotobacter seed treatment", "type": "biofertilizer", "dose": "25 g/kg seed", "method": "Seed treatment before sowing", "notes": "Improves nitrogen availability and root vigour."}
+      ],
+      "fertilizer": [
+        {"name": "NPK 120:60:40 kg/ha", "purpose": "Standard maize nutrition", "dose": "N in 3 splits; full P and K basal", "timing": "Basal, knee-high, pre-tassel"},
+        {"name": "Zinc sulphate", "purpose": "Maize is highly responsive to zinc", "dose": "25 kg/ha", "timing": "Basal"},
+        {"name": "Farmyard manure", "purpose": "Soil health and moisture retention", "dose": "10 t/ha", "timing": "Before sowing"}
+      ],
+      "prevention": [
+        "Continue weekly scouting from V6 to R3",
+        "Maintain recommended plant spacing for airflow",
+        "Rotate crops to keep residue-borne pathogens low",
+        "Manage residue after harvest"
+      ],
+      "severity_actions": {
+        "Healthy": ["Continue routine monitoring", "Maintain the split nitrogen schedule", "Keep records for next season's rotation planning"]
+      }
+    },
+
+    "Grape___Black_rot": {
+      "crop": "Grape",
+      "disease": "Black Rot",
+      "pathogen_type": "fungal",
+      "scientific_name": "Guignardia bidwellii",
+      "summary": "Can destroy an entire crop in a wet season. The critical control window runs from shoot growth to about 4-5 weeks after bloom.",
+      "symptoms": [
+        "Circular tan leaf spots with a dark brown border and black pycnidia dotting the centre",
+        "Elongated black lesions on shoots and tendrils",
+        "Berries turn brown, then shrivel into hard black mummies",
+        "Mummified berries remain attached to the cluster"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 20,
+        "temp_opt_max_c": 27,
+        "temp_min_c": 10,
+        "temp_max_c": 32,
+        "humidity_min_pct": 85,
+        "leaf_wetness_hours": 7,
+        "rain_driven": true,
+        "wind_dispersed": false,
+        "notes": "Needs 6-7 h of wetness at 25 C (longer when cooler). Berries become resistant ~5 weeks after bloom."
+      },
+      "spread_rate": "very_high",
+      "yield_loss_pct": "Up to 80-100 % in a wet season without control",
+      "chemical": [
+        {"name": "Myclobutanil 10 % WP", "active_ingredient": "Myclobutanil", "dose": "1 g/L", "method": "Spray from 2-3 leaf stage through 4 weeks post-bloom", "interval_days": 10, "phi_days": 21, "caution": "The backbone material for black rot."},
+        {"name": "Mancozeb 75 % WP", "active_ingredient": "Mancozeb", "dose": "2.5 g/L", "method": "Protectant spray pre-bloom", "interval_days": 10, "phi_days": 66, "caution": "Long PHI - stop before veraison."},
+        {"name": "Captan 50 % WP", "active_ingredient": "Captan", "dose": "2 g/L", "method": "Protectant cover spray", "interval_days": 10, "phi_days": 7, "caution": "Do not tank-mix with oil."},
+        {"name": "Tebuconazole 25 % EC", "active_ingredient": "Tebuconazole", "dose": "1 ml/L", "method": "Bloom and post-bloom sprays", "interval_days": 14, "phi_days": 21, "caution": "Rotate FRAC groups."}
+      ],
+      "biological_organic": [
+        {"name": "Bordeaux mixture 1 %", "type": "mineral", "dose": "10 g CuSO4 + 10 g lime/L", "method": "Protectant spray", "notes": "Traditional organic standard; can cause phytotoxicity on some cultivars."},
+        {"name": "Bacillus subtilis", "type": "biofungicide", "dose": "3 ml/L", "method": "Preventive spray every 7 days", "notes": "Best as part of an integrated programme."},
+        {"name": "Wettable sulphur", "type": "mineral", "dose": "3 g/L", "method": "Foliar spray", "notes": "Weak on black rot - stronger on powdery mildew."}
+      ],
+      "fertilizer": [
+        {"name": "NPK 19:19:19 foliar", "purpose": "Supports canopy recovery after leaf loss", "dose": "5 g/L", "timing": "Post-bloom"},
+        {"name": "Potassium sulphate", "purpose": "Berry quality and disease tolerance", "dose": "150-200 g per vine", "timing": "Pre-veraison"},
+        {"name": "Magnesium sulphate", "purpose": "Corrects the interveinal chlorosis often confused with disease", "dose": "5 g/L foliar", "timing": "As needed"}
+      ],
+      "prevention": [
+        "Remove every mummified berry from the vine and the ground during dormant pruning - the primary inoculum source",
+        "Prune and train for an open canopy with rapid drying",
+        "Remove wild grapevines near the vineyard",
+        "Concentrate sprays on the pre-bloom to 4-weeks-post-bloom window",
+        "Use a wetting-period model rather than a fixed calendar"
+      ],
+      "severity_actions": {
+        "Mild": ["Begin a myclobutanil or mancozeb programme now", "Remove infected leaves and any early mummies", "Open the canopy by leaf removal in the fruit zone"],
+        "Moderate": ["Tighten sprays to 7-10 days through the susceptible window", "Alternate a DMI with a protectant", "Remove infected clusters"],
+        "Severe": ["Strip and destroy all infected clusters - they will not recover", "Maintain the full spray programme to protect remaining fruit", "Commit to thorough dormant sanitation; mummy removal alone can cut next-season disease by over 80 %"]
+      }
+    },
+
+    "Grape___Esca_(Black_Measles)": {
+      "crop": "Grape",
+      "disease": "Esca (Black Measles)",
+      "pathogen_type": "fungal",
+      "scientific_name": "Phaeomoniella chlamydospora, Phaeoacremonium minimum, Fomitiporia mediterranea",
+      "summary": "A trunk disease complex, not a foliar one. The fungi colonise the permanent wood through pruning wounds; there is no curative spray, so wound protection and sanitation are everything.",
+      "symptoms": [
+        "Tiger-stripe pattern - interveinal chlorosis and necrosis between green veins",
+        "Small dark spots ('measles') on berries, sometimes cracking",
+        "Dark streaking in the trunk cross-section, with white rot in older vines",
+        "Apoplexy - sudden collapse of an entire vine in mid-summer heat"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 20,
+        "temp_opt_max_c": 30,
+        "temp_min_c": 10,
+        "temp_max_c": 38,
+        "humidity_min_pct": 70,
+        "leaf_wetness_hours": 0,
+        "rain_driven": true,
+        "wind_dispersed": true,
+        "notes": "Spores are released after rain and infect fresh pruning wounds. Foliar symptoms are triggered by summer water stress, so they appear erratically from year to year."
+      },
+      "spread_rate": "low",
+      "yield_loss_pct": "Progressive - 5-10 % of vines lost per year in affected blocks",
+      "chemical": [
+        {"name": "Thiophanate-methyl 70 % WP", "active_ingredient": "Thiophanate-methyl", "dose": "1 g/L as a wound paint", "method": "Apply to pruning wounds within 24 h of cutting", "interval_days": 0, "phi_days": 21, "caution": "Protects wounds only - it cannot cure a colonised trunk."},
+        {"name": "Boron + copper wound sealant", "active_ingredient": "Boron/copper", "dose": "As per label", "method": "Paint on large pruning cuts", "interval_days": 0, "phi_days": 0, "caution": "Physical + chemical barrier."}
+      ],
+      "biological_organic": [
+        {"name": "Trichoderma atroviride wound treatment", "type": "biocontrol", "dose": "10 g/L spray or paste", "method": "Apply to fresh pruning wounds", "notes": "The best-supported organic option - colonises the wound before the pathogens."},
+        {"name": "Natural wound sealant (wax/paint)", "type": "physical", "dose": "As needed", "method": "Seal cuts over 2 cm diameter", "notes": "Simple and effective on large cuts."}
+      ],
+      "fertilizer": [
+        {"name": "Balanced nutrition + adequate irrigation", "purpose": "Water stress is what triggers visible foliar symptoms and apoplexy", "dose": "As per soil test", "timing": "Through the season"},
+        {"name": "Compost / organic matter", "purpose": "Improves soil water-holding capacity and root health", "dose": "5-10 kg per vine", "timing": "Winter"}
+      ],
+      "prevention": [
+        "Prune late in the dormant season when wounds heal fastest and spore release has passed",
+        "Never prune before or during rain - wait for a dry spell of several days",
+        "Make small cuts; avoid large trunk wounds wherever the training system allows",
+        "Treat every significant wound with Trichoderma or a fungicidal sealant the same day",
+        "Practise trunk renewal on affected vines and remove dead vines entirely, including roots",
+        "Use certified clean planting material - infection often starts in the nursery"
+      ],
+      "severity_actions": {
+        "Mild": ["Mark affected vines and track them - symptoms come and go", "Ensure irrigation is adequate to avoid stress-triggered collapse", "Apply wound protection at the next pruning"],
+        "Moderate": ["Remove symptomatic arms back to clean wood and protect the cuts", "Consider trunk renewal from a healthy sucker", "Prune affected vines last to avoid spreading on tools"],
+        "Severe": ["Remove and burn collapsed vines including the root system", "Replant with certified clean material", "Move to a strict late-pruning + same-day wound protection protocol across the block"]
+      }
+    },
+
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+      "crop": "Grape",
+      "disease": "Leaf Blight (Isariopsis Leaf Spot)",
+      "pathogen_type": "fungal",
+      "scientific_name": "Pseudocercospora vitis (Isariopsis clavispora)",
+      "summary": "A late-season leaf spot that causes premature defoliation, reducing sugar accumulation in the fruit and carbohydrate reserves for next season.",
+      "symptoms": [
+        "Irregular dark brown to blackish angular spots, often bounded by veins",
+        "Spots coalesce into large blighted areas",
+        "Olive-grey fuzzy sporulation on the lower leaf surface in humid weather",
+        "Premature defoliation starting from the base of the shoot"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 22,
+        "temp_opt_max_c": 30,
+        "temp_min_c": 15,
+        "temp_max_c": 35,
+        "humidity_min_pct": 85,
+        "leaf_wetness_hours": 8,
+        "rain_driven": true,
+        "wind_dispersed": true,
+        "notes": "Builds up late in the monsoon; overwinters in fallen leaves."
+      },
+      "spread_rate": "moderate",
+      "yield_loss_pct": "10-30 % through reduced sugar accumulation and weakened vines",
+      "chemical": [
+        {"name": "Mancozeb 75 % WP", "active_ingredient": "Mancozeb", "dose": "2.5 g/L", "method": "Protectant spray from first symptoms", "interval_days": 10, "phi_days": 66, "caution": "Observe the long PHI."},
+        {"name": "Copper oxychloride 50 % WP", "active_ingredient": "Copper", "dose": "3 g/L", "method": "Foliar spray", "interval_days": 12, "phi_days": 15, "caution": "Can cause phytotoxicity in cool wet weather."},
+        {"name": "Carbendazim 50 % WP", "active_ingredient": "Carbendazim", "dose": "1 g/L", "method": "Foliar spray", "interval_days": 14, "phi_days": 30, "caution": "Resistance risk - do not use repeatedly."},
+        {"name": "Azoxystrobin 23 % SC", "active_ingredient": "Azoxystrobin", "dose": "1 ml/L", "method": "Foliar spray", "interval_days": 14, "phi_days": 15, "caution": "Rotate with a protectant."}
+      ],
+      "biological_organic": [
+        {"name": "Bordeaux mixture 1 %", "type": "mineral", "dose": "10 g CuSO4 + 10 g lime/L", "method": "Protectant spray", "notes": "Standard organic option for grape leaf diseases."},
+        {"name": "Trichoderma viride", "type": "biocontrol", "dose": "5 g/L", "method": "Spray on fallen leaves after harvest", "notes": "Reduces overwintering inoculum."},
+        {"name": "Neem oil", "type": "botanical", "dose": "5 ml/L", "method": "Foliar spray", "notes": "Suppressive."}
+      ],
+      "fertilizer": [
+        {"name": "Potassium sulphate", "purpose": "Compensates for reduced photosynthesis, improves berry sugar", "dose": "150-200 g per vine", "timing": "Pre-veraison"},
+        {"name": "Foliar NPK 19:19:19", "purpose": "Supports remaining canopy after defoliation", "dose": "5 g/L", "timing": "Every 15 days post-infection"}
+      ],
+      "prevention": [
+        "Collect and destroy fallen leaves after harvest",
+        "Maintain an open canopy with proper leaf removal in the fruit zone",
+        "Avoid overhead irrigation during the monsoon",
+        "Time protectant sprays before extended rainy spells"
+      ],
+      "severity_actions": {
+        "Mild": ["Apply a protectant (mancozeb or Bordeaux mixture)", "Remove the most affected basal leaves"],
+        "Moderate": ["Alternate a systemic with a protectant on a 10-12 day cycle", "Boost potassium nutrition"],
+        "Severe": ["Full spray programme until harvest, respecting PHIs", "Post-harvest leaf collection and destruction", "Review canopy management for next season"]
+      }
+    },
+
+    "Grape___healthy": {
+      "crop": "Grape",
+      "disease": "Healthy",
+      "pathogen_type": "none",
+      "scientific_name": null,
+      "summary": "No disease symptoms detected.",
+      "symptoms": ["Uniform green leaves", "No spots, mildew or tiger-striping"],
+      "favourable_conditions": null,
+      "spread_rate": "none",
+      "yield_loss_pct": "0 %",
+      "chemical": [],
+      "biological_organic": [
+        {"name": "Trichoderma wound treatment", "type": "biocontrol", "dose": "10 g/L", "method": "Apply at every pruning", "notes": "Cheap insurance against trunk diseases."}
+      ],
+      "fertilizer": [
+        {"name": "NPK 19:19:19", "purpose": "Balanced maintenance", "dose": "5 g/L foliar or as per soil test", "timing": "Fortnightly during active growth"},
+        {"name": "Potassium sulphate", "purpose": "Berry quality and wood maturity", "dose": "150 g per vine", "timing": "Pre-veraison"},
+        {"name": "Farmyard manure", "purpose": "Soil health", "dose": "10-15 kg per vine", "timing": "Winter"}
+      ],
+      "prevention": [
+        "Maintain canopy management and leaf removal in the fruit zone",
+        "Prune only in dry weather and protect the wounds",
+        "Scout weekly during the monsoon",
+        "Remove mummified berries at dormant pruning"
+      ],
+      "severity_actions": {
+        "Healthy": ["Continue routine monitoring", "Maintain the canopy management schedule", "Protect all pruning wounds"]
+      }
+    },
+
+    "Orange___Haunglongbing_(Citrus_greening)": {
+      "crop": "Orange",
+      "disease": "Huanglongbing (Citrus Greening)",
+      "pathogen_type": "bacterial",
+      "scientific_name": "Candidatus Liberibacter asiaticus",
+      "summary": "The most destructive citrus disease in the world. Spread by the Asian citrus psyllid. There is NO cure - management means controlling the vector, removing infected trees and replanting with clean stock.",
+      "symptoms": [
+        "Blotchy, asymmetric mottling of leaves that crosses the midrib (distinguishing it from zinc deficiency, which is symmetric)",
+        "Yellow shoots standing out against green canopy",
+        "Small, lopsided fruit that stays green at the blossom end",
+        "Bitter, salty-tasting juice and aborted, dark seeds",
+        "Progressive twig dieback and tree decline over 3-8 years"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 25,
+        "temp_opt_max_c": 30,
+        "temp_min_c": 16,
+        "temp_max_c": 35,
+        "humidity_min_pct": 60,
+        "leaf_wetness_hours": 0,
+        "rain_driven": false,
+        "wind_dispersed": false,
+        "notes": "Spread depends entirely on Asian citrus psyllid activity, which peaks with new flush growth in warm weather. Not weather-transmitted in the usual sense."
+      },
+      "spread_rate": "very_high",
+      "yield_loss_pct": "100 % - infected trees eventually die",
+      "chemical": [
+        {"name": "Imidacloprid 17.8 % SL", "active_ingredient": "Imidacloprid", "dose": "0.5 ml/L foliar or 5-10 ml per tree as soil drench", "method": "Soil drench for young trees; foliar at flush", "interval_days": 30, "phi_days": 30, "caution": "Targets the psyllid vector, NOT the bacterium. Rotate insecticide groups."},
+        {"name": "Spirotetramat 15.31 % OD", "active_ingredient": "Spirotetramat", "dose": "1 ml/L", "method": "Foliar spray at flush", "interval_days": 30, "phi_days": 21, "caution": "Systemic, effective on psyllid nymphs."},
+        {"name": "Thiamethoxam 25 % WG", "active_ingredient": "Thiamethoxam", "dose": "0.3 g/L", "method": "Foliar spray", "interval_days": 30, "phi_days": 21, "caution": "Avoid during bloom to protect pollinators."},
+        {"name": "Oxytetracycline trunk injection", "active_ingredient": "Oxytetracycline", "dose": "As per label", "method": "Trunk injection in approved regions", "interval_days": 180, "phi_days": 60, "caution": "Only suppresses symptoms temporarily; not registered everywhere and not a cure."}
+      ],
+      "biological_organic": [
+        {"name": "Tamarixia radiata release", "type": "biocontrol", "dose": "As per supplier", "method": "Release the parasitoid wasp in the grove", "notes": "Effective classical biological control for psyllid nymphs."},
+        {"name": "Horticultural mineral oil", "type": "mineral", "dose": "10 ml/L", "method": "Foliar spray at flush", "notes": "Repels psyllids and disrupts egg laying; safe for beneficials."},
+        {"name": "Neem oil", "type": "botanical", "dose": "5 ml/L", "method": "Foliar spray at every flush", "notes": "Anti-feedant and repellent."},
+        {"name": "Kaolin clay", "type": "mineral", "dose": "50 g/L", "method": "Foliar spray forming a particle film", "notes": "Deters psyllid settling."}
+      ],
+      "fertilizer": [
+        {"name": "Enhanced nutritional programme (Zn, Mn, Fe, B foliar)", "purpose": "Does not cure HLB but measurably extends productive tree life", "dose": "2-3 g/L of a chelated micronutrient mix", "timing": "3-4 times per year at each flush"},
+        {"name": "Controlled-release NPK", "purpose": "Steady nutrition suits the damaged root system of HLB trees", "dose": "As per tree age", "timing": "Split 3-4 times a year"},
+        {"name": "Calcium and magnesium", "purpose": "Corrects the root damage induced deficiencies", "dose": "As per soil test", "timing": "Spring"}
+      ],
+      "prevention": [
+        "Plant ONLY certified disease-free nursery stock raised under insect-proof screen",
+        "Scout for the Asian citrus psyllid at every new flush - the vector is the control point",
+        "Remove and destroy confirmed infected trees promptly; a lingering infected tree is a reservoir for the whole block",
+        "Coordinate area-wide psyllid control with neighbouring growers - individual action is much less effective",
+        "Control ants, which protect psyllids from natural enemies",
+        "Never move citrus planting material between regions"
+      ],
+      "severity_actions": {
+        "Mild": ["Confirm with a laboratory PCR test - visual diagnosis alone is unreliable", "Begin intensive psyllid monitoring and control immediately", "Start the enhanced nutritional programme"],
+        "Moderate": ["Maintain a strict vector control schedule at every flush", "Mark the tree and plan for removal - infected trees do not recover", "Test neighbouring trees"],
+        "Severe": ["Remove and destroy the tree, after first spraying it to kill resident psyllids so they do not disperse", "Replant only with certified clean stock", "Escalate to an area-wide coordinated management programme"]
+      }
+    },
+
+    "Peach___Bacterial_spot": {
+      "crop": "Peach",
+      "disease": "Bacterial Spot",
+      "pathogen_type": "bacterial",
+      "scientific_name": "Xanthomonas arboricola pv. pruni",
+      "summary": "Wind-driven rain and sandy, windy sites make this worse. Cultivar choice matters more than any spray.",
+      "symptoms": [
+        "Small angular purple-black leaf spots that dry and drop out, leaving a shot-hole appearance",
+        "Yellowing and heavy premature defoliation",
+        "Sunken dark pits and cracks on fruit surfaces",
+        "Cankers on twigs, which are the main overwintering site"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 24,
+        "temp_opt_max_c": 30,
+        "temp_min_c": 15,
+        "temp_max_c": 35,
+        "humidity_min_pct": 85,
+        "leaf_wetness_hours": 6,
+        "rain_driven": true,
+        "wind_dispersed": true,
+        "notes": "Wind-driven rain forces bacteria into leaf stomata; sandblasting injury on exposed sites greatly increases infection."
+      },
+      "spread_rate": "high",
+      "yield_loss_pct": "25-50 % of marketable fruit on susceptible cultivars",
+      "chemical": [
+        {"name": "Copper hydroxide (low rate)", "active_ingredient": "Copper", "dose": "1 g/L in season; 3 g/L dormant", "method": "Dormant spray at high rate, then very low rates in season", "interval_days": 10, "phi_days": 1, "caution": "In-season copper causes phytotoxicity and defoliation on peach - keep rates low and never spray in slow-drying conditions."},
+        {"name": "Oxytetracycline 17 % WP", "active_ingredient": "Oxytetracycline", "dose": "1.5 g/L", "method": "Foliar spray from shuck-split", "interval_days": 7, "phi_days": 21, "caution": "The main in-season material; check local registration."},
+        {"name": "Mancozeb 75 % WP", "active_ingredient": "Mancozeb", "dose": "2 g/L", "method": "Tank-mix partner", "interval_days": 10, "phi_days": 30, "caution": "Adds protection but is not itself bactericidal."},
+        {"name": "Acibenzolar-S-methyl 50 % WG", "active_ingredient": "Acibenzolar-S-methyl", "dose": "0.2 g/L", "method": "Foliar spray to activate plant defences", "interval_days": 14, "phi_days": 14, "caution": "Preventive systemic acquired resistance inducer, not a bactericide."}
+      ],
+      "biological_organic": [
+        {"name": "Bacillus subtilis", "type": "biofungicide", "dose": "3 ml/L", "method": "Preventive spray", "notes": "Partial suppression."},
+        {"name": "Copper + lime (Bordeaux, dormant only)", "type": "mineral", "dose": "10 g CuSO4 + 10 g lime/L", "method": "Dormant application", "notes": "Reduces overwintering twig canker inoculum."},
+        {"name": "Seaweed extract", "type": "biostimulant", "dose": "3 ml/L", "method": "Foliar spray", "notes": "Improves recovery after defoliation."}
+      ],
+      "fertilizer": [
+        {"name": "Balanced NPK - avoid excess nitrogen", "purpose": "Excess N produces soft, highly susceptible leaves", "dose": "As per soil test", "timing": "Early spring"},
+        {"name": "Potassium sulphate", "purpose": "Improves tissue toughness and fruit quality", "dose": "300-500 g per tree", "timing": "Post-bloom"},
+        {"name": "Zinc sulphate foliar", "purpose": "Aids recovery from defoliation", "dose": "2 g/L", "timing": "Post-harvest"}
+      ],
+      "prevention": [
+        "Plant resistant or tolerant cultivars - this is by far the most effective step (e.g. Candor, Redhaven types are more tolerant than Elberta types)",
+        "Establish windbreaks; wind injury drives infection on exposed sites",
+        "Avoid sandy exposed sites for new plantings",
+        "Prune out twig cankers during dormancy",
+        "Do not use overhead irrigation"
+      ],
+      "severity_actions": {
+        "Mild": ["Start a low-rate copper or oxytetracycline programme", "Check windbreak adequacy", "Remove badly spotted leaves where practical"],
+        "Moderate": ["Weekly oxytetracycline sprays through the wet period", "Add acibenzolar-S-methyl to boost host resistance", "Reduce nitrogen"],
+        "Severe": ["Maintain the full in-season programme, then apply a dormant copper spray", "Prune out all cankered twigs in winter", "Plan replacement with tolerant cultivars for chronically affected blocks"]
+      }
+    },
+
+    "Peach___healthy": {
+      "crop": "Peach",
+      "disease": "Healthy",
+      "pathogen_type": "none",
+      "scientific_name": null,
+      "summary": "No disease symptoms detected.",
+      "symptoms": ["Uniform green foliage", "No shot-holes, spots or cankers"],
+      "favourable_conditions": null,
+      "spread_rate": "none",
+      "yield_loss_pct": "0 %",
+      "chemical": [],
+      "biological_organic": [
+        {"name": "Dormant horticultural oil", "type": "mineral", "dose": "15 ml/L", "method": "Dormant spray", "notes": "Controls overwintering scale and mites."}
+      ],
+      "fertilizer": [
+        {"name": "NPK 10:10:10", "purpose": "Balanced maintenance", "dose": "500-800 g per mature tree", "timing": "Split: bud break and post-harvest"},
+        {"name": "Farmyard manure", "purpose": "Soil organic matter", "dose": "20 kg per tree", "timing": "Winter"},
+        {"name": "Calcium nitrate", "purpose": "Fruit firmness", "dose": "3 g/L foliar", "timing": "Fruit development"}
+      ],
+      "prevention": [
+        "Maintain an open-centre canopy for airflow",
+        "Prune in dry weather only",
+        "Apply a dormant copper spray if bacterial spot has been present in the area",
+        "Scout weekly during warm wet periods"
+      ],
+      "severity_actions": {
+        "Healthy": ["Continue routine monitoring", "Maintain balanced nutrition without excess nitrogen", "Keep the dormant spray schedule"]
+      }
+    },
+
+    "Pepper,_bell___Bacterial_spot": {
+      "crop": "Bell Pepper",
+      "disease": "Bacterial Spot",
+      "pathogen_type": "bacterial",
+      "scientific_name": "Xanthomonas euvesicatoria / X. vesicatoria",
+      "summary": "Seed-borne and splash-spread. Once established in a warm wet season it is very difficult to stop, so clean seed and preventive copper are essential.",
+      "symptoms": [
+        "Small water-soaked spots on the underside of leaves that turn brown with a yellow halo",
+        "Angular necrotic lesions; leaves yellow and drop, exposing fruit to sunscald",
+        "Raised, rough, scabby lesions on fruit",
+        "Dark elongated lesions on stems and petioles"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 24,
+        "temp_opt_max_c": 30,
+        "temp_min_c": 18,
+        "temp_max_c": 35,
+        "humidity_min_pct": 85,
+        "leaf_wetness_hours": 6,
+        "rain_driven": true,
+        "wind_dispersed": true,
+        "notes": "Warm temperatures plus splashing rain or overhead irrigation. Bacteria enter through stomata and wounds; handling wet plants spreads it fast."
+      },
+      "spread_rate": "very_high",
+      "yield_loss_pct": "20-50 %, more where defoliation causes sunscald",
+      "chemical": [
+        {"name": "Copper hydroxide 53.8 % DF", "active_ingredient": "Copper", "dose": "2 g/L", "method": "Foliar spray, preventively from transplanting", "interval_days": 7, "phi_days": 1, "caution": "Copper-tolerant strains are widespread - always tank-mix with mancozeb."},
+        {"name": "Copper + Mancozeb tank mix", "active_ingredient": "Copper + Mancozeb", "dose": "2 g/L + 2 g/L", "method": "Foliar spray", "interval_days": 7, "phi_days": 5, "caution": "The mix is substantially more effective than copper alone."},
+        {"name": "Streptomycin sulphate", "active_ingredient": "Streptomycin", "dose": "0.5 g/L", "method": "Nursery/transplant stage only", "interval_days": 7, "phi_days": 30, "caution": "Restricted in many countries; nursery use only to delay resistance."},
+        {"name": "Acibenzolar-S-methyl 50 % WG", "active_ingredient": "Acibenzolar-S-methyl", "dose": "0.2 g/L", "method": "Foliar spray from 2 weeks after transplant", "interval_days": 14, "phi_days": 14, "caution": "Activates plant defences; can slightly reduce vigour under stress."}
+      ],
+      "biological_organic": [
+        {"name": "Bacteriophage products", "type": "biocontrol", "dose": "As per label", "method": "Evening foliar spray", "notes": "Host-specific; UV-sensitive so apply at dusk."},
+        {"name": "Bacillus subtilis / B. amyloliquefaciens", "type": "biofungicide", "dose": "3 ml/L", "method": "Preventive spray every 7 days", "notes": "Organic certified; preventive only."},
+        {"name": "Hot water seed treatment", "type": "physical", "dose": "50 C for 25 minutes", "method": "Treat seed before sowing", "notes": "Eliminates seed-borne inoculum - the single best organic measure."},
+        {"name": "Neem oil", "type": "botanical", "dose": "5 ml/L", "method": "Foliar spray", "notes": "Suppressive."}
+      ],
+      "fertilizer": [
+        {"name": "Calcium nitrate", "purpose": "Strengthens cell walls against bacterial penetration and prevents blossom-end rot", "dose": "3-4 g/L foliar or 100 kg/ha soil", "timing": "From flowering, every 15 days"},
+        {"name": "Potassium sulphate", "purpose": "Improves fruit quality and disease tolerance", "dose": "60-80 kg K2O/ha", "timing": "Split during fruiting"},
+        {"name": "Avoid excess nitrogen", "purpose": "Lush growth is far more susceptible", "dose": "Split N applications", "timing": "Through the season"}
+      ],
+      "prevention": [
+        "Use certified pathogen-free seed, or hot-water treat your own seed",
+        "Rotate away from pepper, tomato and other solanaceous crops for 2-3 years",
+        "Switch from overhead to drip irrigation - this is the highest-impact change",
+        "Never work in the field when the foliage is wet",
+        "Remove and destroy crop debris immediately after harvest",
+        "Plant resistant varieties where available (Bs2/Bs3 gene lines)"
+      ],
+      "severity_actions": {
+        "Mild": ["Start weekly copper + mancozeb sprays immediately", "Stop overhead irrigation", "Remove the first affected leaves and stay out of the field when wet"],
+        "Moderate": ["Continue the copper + mancozeb programme and add acibenzolar-S-methyl", "Improve plant spacing and airflow", "Apply calcium foliar sprays"],
+        "Severe": ["Rogue out the worst plants to protect the rest of the field", "Maintain weekly sprays; expect suppression, not eradication", "Plan a 2-3 year rotation and switch to certified seed and drip irrigation"]
+      }
+    },
+
+    "Pepper,_bell___healthy": {
+      "crop": "Bell Pepper",
+      "disease": "Healthy",
+      "pathogen_type": "none",
+      "scientific_name": null,
+      "summary": "No disease symptoms detected.",
+      "symptoms": ["Deep green unblemished leaves", "No spots, water-soaking or wilting"],
+      "favourable_conditions": null,
+      "spread_rate": "none",
+      "yield_loss_pct": "0 %",
+      "chemical": [],
+      "biological_organic": [
+        {"name": "Trichoderma harzianum soil application", "type": "biocontrol", "dose": "2.5 kg/ha in FYM", "method": "Soil application at transplanting", "notes": "Protects against soil-borne root diseases."},
+        {"name": "Neem oil", "type": "botanical", "dose": "3 ml/L", "method": "Fortnightly preventive spray", "notes": "Deters aphids and thrips that vector viruses."}
+      ],
+      "fertilizer": [
+        {"name": "NPK 19:19:19", "purpose": "Balanced fertigation", "dose": "5 g/L weekly through drip", "timing": "Vegetative to fruiting"},
+        {"name": "Calcium nitrate", "purpose": "Prevents blossom-end rot", "dose": "3 g/L foliar", "timing": "From flowering, fortnightly"},
+        {"name": "Farmyard manure / vermicompost", "purpose": "Soil health", "dose": "20-25 t/ha FYM", "timing": "Before transplanting"}
+      ],
+      "prevention": [
+        "Use drip irrigation and plastic mulch",
+        "Maintain 2-3 year rotation away from solanaceous crops",
+        "Scout weekly, especially the undersides of leaves",
+        "Keep the field free of solanaceous weeds that host the same pathogens"
+      ],
+      "severity_actions": {
+        "Healthy": ["Continue routine monitoring", "Maintain the fertigation schedule", "Keep foliage dry"]
+      }
+    },
+
+    "Potato___Early_blight": {
+      "crop": "Potato",
+      "disease": "Early Blight",
+      "pathogen_type": "fungal",
+      "scientific_name": "Alternaria solani",
+      "summary": "A disease of ageing and stressed foliage. Unlike late blight it advances steadily rather than explosively, and good nitrogen nutrition genuinely slows it down.",
+      "symptoms": [
+        "Dark brown spots with concentric rings - the classic 'target board' pattern",
+        "Lesions surrounded by a yellow halo, starting on the oldest lower leaves",
+        "Progressive upward defoliation as spots merge",
+        "Dark, sunken, leathery lesions on tubers with a raised border"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 24,
+        "temp_opt_max_c": 29,
+        "temp_min_c": 15,
+        "temp_max_c": 35,
+        "humidity_min_pct": 80,
+        "leaf_wetness_hours": 5,
+        "rain_driven": true,
+        "wind_dispersed": true,
+        "notes": "Alternating wet and dry periods favour it most - repeated cycles of dew and drying. Attacks stressed, senescing and nutrient-deficient plants first."
+      },
+      "spread_rate": "moderate",
+      "yield_loss_pct": "20-30 % typical, up to 50 % in a stressed crop",
+      "chemical": [
+        {"name": "Chlorothalonil 75 % WP", "active_ingredient": "Chlorothalonil", "dose": "2 g/L", "method": "Protectant spray from first symptoms", "interval_days": 7, "phi_days": 7, "caution": "Excellent protectant; no curative action."},
+        {"name": "Mancozeb 75 % WP", "active_ingredient": "Mancozeb", "dose": "2.5 g/L", "method": "Protectant spray", "interval_days": 7, "phi_days": 15, "caution": "Rotate with a systemic."},
+        {"name": "Azoxystrobin 23 % SC", "active_ingredient": "Azoxystrobin", "dose": "1 ml/L", "method": "Foliar spray", "interval_days": 10, "phi_days": 7, "caution": "Alternaria resistance to strobilurins is common - never use alone repeatedly."},
+        {"name": "Difenoconazole 25 % EC", "active_ingredient": "Difenoconazole", "dose": "0.5 ml/L", "method": "Foliar spray", "interval_days": 10, "phi_days": 7, "caution": "Good curative activity."}
+      ],
+      "biological_organic": [
+        {"name": "Trichoderma harzianum", "type": "biocontrol", "dose": "5 g/L foliar; 2.5 kg/ha soil", "method": "Soil application + foliar spray", "notes": "Best used preventively."},
+        {"name": "Bacillus subtilis", "type": "biofungicide", "dose": "3 ml/L", "method": "Foliar spray every 7 days", "notes": "Organic certified."},
+        {"name": "Neem seed kernel extract 5 %", "type": "botanical", "dose": "50 g/L", "method": "Foliar spray", "notes": "Suppressive."},
+        {"name": "Copper oxychloride", "type": "mineral", "dose": "3 g/L", "method": "Protectant spray", "notes": "Permitted in organic systems with restrictions."}
+      ],
+      "fertilizer": [
+        {"name": "Adequate nitrogen (do not let the crop run out)", "purpose": "Nitrogen-deficient, senescing foliage is dramatically more susceptible - this is unusual among diseases", "dose": "Split N: 50 % basal, 50 % at earthing up", "timing": "Basal + earthing up"},
+        {"name": "Potassium sulphate", "purpose": "Improves tuber quality and general disease tolerance", "dose": "100-120 kg K2O/ha", "timing": "Basal"},
+        {"name": "Foliar NPK 19:19:19", "purpose": "Keeps the canopy green and actively growing", "dose": "5 g/L", "timing": "Every 15 days"}
+      ],
+      "prevention": [
+        "Maintain adequate nitrogen throughout the season - stressed crops get hit hardest",
+        "Rotate for 2-3 years away from potato and tomato",
+        "Destroy volunteer potatoes and solanaceous weeds",
+        "Irrigate in the morning so the canopy dries by evening",
+        "Hill soil well over the tubers to prevent spores washing down",
+        "Harvest only after the skin has fully set, and avoid bruising"
+      ],
+      "severity_actions": {
+        "Mild": ["Start a protectant (chlorothalonil or mancozeb) programme", "Check nitrogen status - top-dress if the crop looks pale", "Remove the lowest infected leaves"],
+        "Moderate": ["Alternate a systemic (difenoconazole/azoxystrobin) with a protectant every 7-10 days", "Apply foliar NPK to hold the canopy", "Ensure hilling is adequate to protect tubers"],
+        "Severe": ["Maintain 7-day sprays alternating modes of action", "Consider early haulm destruction if defoliation exceeds 50 % near maturity, to protect tubers", "Cure tubers properly and store cool and dry", "Plan rotation and certified seed for next season"]
+      }
+    },
+
+    "Potato___Late_blight": {
+      "crop": "Potato",
+      "disease": "Late Blight",
+      "pathogen_type": "fungal",
+      "scientific_name": "Phytophthora infestans (an oomycete)",
+      "summary": "The Irish Famine pathogen and still the most feared potato disease. Under cool wet conditions it can destroy a whole field within 7-10 days, so it must be treated as an emergency.",
+      "symptoms": [
+        "Pale green to dark brown water-soaked patches, usually starting at leaf tips and margins",
+        "A white fuzzy sporulating ring on the underside of the lesion in humid mornings",
+        "Rapid blackening of stems and complete collapse of the canopy",
+        "A distinctive foul smell in a badly affected field",
+        "Reddish-brown granular dry rot spreading from the tuber surface inward"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 10,
+        "temp_opt_max_c": 24,
+        "temp_min_c": 4,
+        "temp_max_c": 30,
+        "humidity_min_pct": 90,
+        "leaf_wetness_hours": 10,
+        "rain_driven": true,
+        "wind_dispersed": true,
+        "notes": "The classic Smith Period: two consecutive days with minimum temperature above 10 C and at least 11 h with relative humidity above 90 %. Cool, wet, overcast weather is the danger signal."
+      },
+      "spread_rate": "very_high",
+      "yield_loss_pct": "Up to 100 % - a field can be destroyed in 7-10 days",
+      "chemical": [
+        {"name": "Mancozeb 75 % WP", "active_ingredient": "Mancozeb", "dose": "2.5 g/L", "method": "Protectant spray BEFORE the blight period", "interval_days": 7, "phi_days": 15, "caution": "Protectant only - useless once lesions are widespread."},
+        {"name": "Cymoxanil 8 % + Mancozeb 64 % WP", "active_ingredient": "Cymoxanil + Mancozeb", "dose": "3 g/L", "method": "First curative spray at the appearance of symptoms", "interval_days": 7, "phi_days": 15, "caution": "Cymoxanil gives ~2 days of kick-back action."},
+        {"name": "Metalaxyl-M 4 % + Mancozeb 64 % WP", "active_ingredient": "Metalaxyl-M + Mancozeb", "dose": "2.5 g/L", "method": "Systemic curative spray", "interval_days": 10, "phi_days": 21, "caution": "Metalaxyl resistance is widespread - use at most 2-3 times per season and never alone."},
+        {"name": "Fluazinam 40 % SC", "active_ingredient": "Fluazinam", "dose": "1 ml/L", "method": "Foliar spray, particularly good at preventing tuber blight", "interval_days": 7, "phi_days": 7, "caution": "Excellent anti-sporulant."},
+        {"name": "Dimethomorph 50 % WP", "active_ingredient": "Dimethomorph", "dose": "1 g/L", "method": "Foliar spray in rotation", "interval_days": 7, "phi_days": 7, "caution": "Rotate modes of action strictly."}
+      ],
+      "biological_organic": [
+        {"name": "Copper oxychloride 50 % WP", "active_ingredient": "Copper", "type": "mineral", "dose": "3 g/L", "method": "Protectant spray every 5-7 days in wet weather", "notes": "The main organic option; needs frequent reapplication after rain."},
+        {"name": "Bacillus subtilis", "type": "biofungicide", "dose": "3 ml/L", "method": "Preventive spray", "notes": "Only supportive - not sufficient alone against late blight."},
+        {"name": "Bordeaux mixture 1 %", "type": "mineral", "dose": "10 g CuSO4 + 10 g lime/L", "method": "Protectant spray", "notes": "Traditional; watch for copper accumulation in soil."}
+      ],
+      "fertilizer": [
+        {"name": "Potassium sulphate", "purpose": "Potassium improves tissue resistance and tuber storage quality", "dose": "120-150 kg K2O/ha", "timing": "Basal"},
+        {"name": "Avoid late nitrogen", "purpose": "Late nitrogen keeps the canopy lush and green well into the high-risk period", "dose": "Complete N by earthing up", "timing": "Early season only"},
+        {"name": "Phosphite foliar sprays", "purpose": "Direct activity against oomycetes plus induced resistance", "dose": "2-3 ml/L", "timing": "Every 15 days during the risk period"}
+      ],
+      "prevention": [
+        "Use certified disease-free seed tubers - the commonest source of primary infection",
+        "Destroy all cull piles and volunteer potatoes before the season starts",
+        "Plant resistant varieties (Kufri Girija, Kufri Badshah, Sarpo Mira and similar)",
+        "Hill deeply so spores cannot wash down to the tubers",
+        "Follow a blight forecast (Smith Periods / Hutton Criteria) and spray BEFORE the risk period, not after",
+        "Destroy the haulm 2-3 weeks before harvest and wait for the skin to set",
+        "Never leave rejected tubers at the field edge"
+      ],
+      "severity_actions": {
+        "Mild": ["Treat as an emergency - apply a curative systemic (cymoxanil + mancozeb) immediately", "Remove and destroy infected plants; do not compost them", "Check the weather forecast and plan the next spray before the coming wet period"],
+        "Moderate": ["Alternate systemic curatives (metalaxyl-M, dimethomorph, fluazinam) on a strict 7-day cycle", "Stop overhead irrigation entirely", "Hill up soil to protect the tubers"],
+        "Severe": ["Destroy the haulm immediately to stop spores reaching the tubers - saving the tubers is now the objective", "Wait 2-3 weeks after haulm destruction before lifting", "Do not store tubers from an affected field with healthy stock; grade them out", "Plan certified seed, resistant varieties and a forecast-driven programme for next season"]
+      }
+    },
+
+    "Potato___healthy": {
+      "crop": "Potato",
+      "disease": "Healthy",
+      "pathogen_type": "none",
+      "scientific_name": null,
+      "summary": "No disease symptoms detected. Given how fast late blight moves, keep scouting on a strict schedule.",
+      "symptoms": ["Uniform green compound leaves", "No spots, water-soaking or wilting"],
+      "favourable_conditions": null,
+      "spread_rate": "none",
+      "yield_loss_pct": "0 %",
+      "chemical": [],
+      "biological_organic": [
+        {"name": "Trichoderma viride soil application", "type": "biocontrol", "dose": "2.5 kg/ha in 250 kg FYM", "method": "Soil application at planting", "notes": "Suppresses soil-borne pathogens."}
+      ],
+      "fertilizer": [
+        {"name": "NPK 150:100:120 kg/ha", "purpose": "Standard potato nutrition", "dose": "N split basal + earthing up; P and K basal", "timing": "Planting and earthing up"},
+        {"name": "Farmyard manure", "purpose": "Soil structure and moisture retention", "dose": "20-25 t/ha", "timing": "Before planting"},
+        {"name": "Magnesium sulphate", "purpose": "Prevents interveinal chlorosis often mistaken for disease", "dose": "5 g/L foliar", "timing": "As needed"}
+      ],
+      "prevention": [
+        "Scout at least twice a week during cool wet weather - late blight can appear and explode between visits",
+        "Track blight forecasts for your area and spray preventively ahead of risk periods",
+        "Hill up thoroughly",
+        "Destroy volunteers and cull piles"
+      ],
+      "severity_actions": {
+        "Healthy": ["Continue routine monitoring - twice weekly in cool wet weather", "Maintain preventive protectant sprays if a blight period is forecast", "Keep hilling adequate"]
+      }
+    },
+
+    "Raspberry___healthy": {
+      "crop": "Raspberry",
+      "disease": "Healthy",
+      "pathogen_type": "none",
+      "scientific_name": null,
+      "summary": "No disease symptoms detected.",
+      "symptoms": ["Healthy green compound leaves", "No spots, cane lesions or wilting"],
+      "favourable_conditions": null,
+      "spread_rate": "none",
+      "yield_loss_pct": "0 %",
+      "chemical": [],
+      "biological_organic": [
+        {"name": "Compost mulch", "type": "cultural", "dose": "5-8 cm layer", "method": "Apply along the row", "notes": "Moisture retention and weed suppression."},
+        {"name": "Neem oil", "type": "botanical", "dose": "3 ml/L", "method": "Preventive spray", "notes": "Deters cane borers and aphids."}
+      ],
+      "fertilizer": [
+        {"name": "NPK 10:10:10", "purpose": "Balanced maintenance", "dose": "50-80 g per metre of row", "timing": "Early spring"},
+        {"name": "Farmyard manure", "purpose": "Organic matter", "dose": "5 kg per metre of row", "timing": "Winter"},
+        {"name": "Ammonium sulphate", "purpose": "Nitrogen for cane growth", "dose": "30 g per plant", "timing": "Bud break"}
+      ],
+      "prevention": [
+        "Remove spent floricanes immediately after harvest",
+        "Thin canes to 4-6 per 30 cm of row for airflow",
+        "Use drip irrigation, never overhead",
+        "Control aphids that transmit raspberry viruses"
+      ],
+      "severity_actions": {
+        "Healthy": ["Continue routine monitoring", "Maintain cane thinning and post-harvest pruning", "Keep the planting weed-free"]
+      }
+    },
+
+    "Soybean___healthy": {
+      "crop": "Soybean",
+      "disease": "Healthy",
+      "pathogen_type": "none",
+      "scientific_name": null,
+      "summary": "No disease symptoms detected.",
+      "symptoms": ["Uniform green trifoliate leaves", "No lesions, pustules or mosaic"],
+      "favourable_conditions": null,
+      "spread_rate": "none",
+      "yield_loss_pct": "0 %",
+      "chemical": [],
+      "biological_organic": [
+        {"name": "Rhizobium japonicum seed inoculation", "type": "biofertilizer", "dose": "10 g/kg seed", "method": "Seed treatment before sowing", "notes": "Essential for nitrogen fixation - can replace most nitrogen fertiliser."},
+        {"name": "Trichoderma viride seed treatment", "type": "biocontrol", "dose": "4 g/kg seed", "method": "Seed treatment", "notes": "Protects against seedling blights."}
+      ],
+      "fertilizer": [
+        {"name": "NPK 20:60:40 kg/ha", "purpose": "Low nitrogen since the crop fixes its own; phosphorus supports nodulation", "dose": "Full basal", "timing": "At sowing"},
+        {"name": "Gypsum", "purpose": "Sulphur for oil and protein synthesis", "dose": "200-250 kg/ha", "timing": "Basal"},
+        {"name": "Farmyard manure", "purpose": "Soil health", "dose": "5-10 t/ha", "timing": "Before sowing"}
+      ],
+      "prevention": [
+        "Rotate with cereals to break disease cycles",
+        "Use certified seed treated with Rhizobium and a biocontrol agent",
+        "Maintain recommended spacing for airflow",
+        "Scout weekly from flowering onwards for rust and defoliators"
+      ],
+      "severity_actions": {
+        "Healthy": ["Continue routine monitoring", "Verify nodulation by digging a few plants at flowering", "Maintain the rotation plan"]
+      }
+    },
+
+    "Squash___Powdery_mildew": {
+      "crop": "Squash",
+      "disease": "Powdery Mildew",
+      "pathogen_type": "fungal",
+      "scientific_name": "Podosphaera xanthii (Sphaerotheca fuliginea)",
+      "summary": "Nearly universal on cucurbits late in the season. It does not need free water, so it appears in dry weather when other diseases do not.",
+      "symptoms": [
+        "White talc-like powdery spots, first on the underside of older, shaded leaves",
+        "Spots enlarge and merge until the leaf is completely coated",
+        "Leaves yellow, turn brown, become brittle and die",
+        "Loss of canopy exposes fruit to sunscald and reduces sugar content"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 20,
+        "temp_opt_max_c": 30,
+        "temp_min_c": 10,
+        "temp_max_c": 35,
+        "humidity_min_pct": 50,
+        "leaf_wetness_hours": 0,
+        "rain_driven": false,
+        "wind_dispersed": true,
+        "notes": "Needs high humidity but NOT free water - rain actually washes spores off. Dense shaded canopies and dry sunny days with humid nights are ideal."
+      },
+      "spread_rate": "very_high",
+      "yield_loss_pct": "20-40 % through reduced fruit size and quality",
+      "chemical": [
+        {"name": "Wettable sulphur 80 % WP", "active_ingredient": "Sulphur", "dose": "2-3 g/L", "method": "Foliar spray covering leaf undersides", "interval_days": 7, "phi_days": 1, "caution": "Do not apply above 30 C or on sulphur-sensitive cultivars."},
+        {"name": "Myclobutanil 10 % WP", "active_ingredient": "Myclobutanil", "dose": "1 g/L", "method": "Foliar spray", "interval_days": 10, "phi_days": 3, "caution": "Rotate FRAC groups - resistance builds quickly in this pathogen."},
+        {"name": "Azoxystrobin 23 % SC", "active_ingredient": "Azoxystrobin", "dose": "1 ml/L", "method": "Foliar spray", "interval_days": 10, "phi_days": 1, "caution": "Strobilurin resistance is common - maximum 2 sprays per season."},
+        {"name": "Difenoconazole 25 % EC", "active_ingredient": "Difenoconazole", "dose": "0.5 ml/L", "method": "Foliar spray", "interval_days": 10, "phi_days": 3, "caution": "Good curative action."}
+      ],
+      "biological_organic": [
+        {"name": "Potassium bicarbonate", "type": "mineral", "dose": "5 g/L + 2 ml/L horticultural oil", "method": "Foliar spray - collapses colonies on contact", "notes": "The most effective organic curative."},
+        {"name": "Milk spray (1:9)", "type": "home remedy", "dose": "100 ml milk/L water", "method": "Weekly spray in bright sunlight", "notes": "Well documented on cucurbits; the proteins act as an antiseptic in sunlight."},
+        {"name": "Bacillus subtilis QST 713", "type": "biofungicide", "dose": "3 ml/L", "method": "Preventive spray every 7 days", "notes": "Organic certified."},
+        {"name": "Neem oil", "type": "botanical", "dose": "5 ml/L", "method": "Evening spray", "notes": "Preventive and mildly curative."},
+        {"name": "Ampelomyces quisqualis", "type": "biocontrol", "dose": "As per label", "method": "Foliar spray", "notes": "A hyperparasite that specifically attacks powdery mildew."}
+      ],
+      "fertilizer": [
+        {"name": "Potassium silicate", "purpose": "Silicon deposits in the epidermis and physically hinders fungal penetration", "dose": "2 ml/L foliar", "timing": "Fortnightly from vining"},
+        {"name": "Balanced NPK - avoid excess nitrogen", "purpose": "Excess nitrogen creates dense, soft, highly susceptible canopy", "dose": "As per soil test", "timing": "Split applications"},
+        {"name": "Potassium sulphate", "purpose": "Fruit quality and plant tolerance", "dose": "60-80 kg K2O/ha", "timing": "At fruit set"}
+      ],
+      "prevention": [
+        "Plant resistant or tolerant varieties - widely available in squash and highly effective",
+        "Space plants generously and train vines for airflow",
+        "Remove the oldest, shaded lower leaves where infection always starts",
+        "Scout the undersides of older leaves weekly from vining onwards",
+        "Start preventive sprays at the very first colony, not after it spreads",
+        "Do not plant successive cucurbit crops adjacent to each other"
+      ],
+      "severity_actions": {
+        "Mild": ["Apply potassium bicarbonate or sulphur immediately - early treatment is very effective", "Remove the affected lower leaves", "Improve airflow by thinning the canopy"],
+        "Moderate": ["Alternate a systemic (myclobutanil/azoxystrobin) with a contact material every 7-10 days", "Continue removing badly infected leaves", "Reduce nitrogen"],
+        "Severe": ["Full alternating programme on a 7-day cycle, ensuring coverage of leaf undersides", "Accept that badly coated leaves will not recover - protect the new growth and the fruit", "Harvest fruit promptly to avoid sunscald", "Select resistant varieties next season"]
+      }
+    },
+
+    "Strawberry___Leaf_scorch": {
+      "crop": "Strawberry",
+      "disease": "Leaf Scorch",
+      "pathogen_type": "fungal",
+      "scientific_name": "Diplocarpon earlianum",
+      "summary": "Distinguished from leaf spot by the absence of a light-coloured centre - the purple blotches stay dark and merge to give a scorched appearance.",
+      "symptoms": [
+        "Numerous small irregular dark purple blotches on the upper leaf surface",
+        "Blotches merge; the leaf takes on a scorched, burnt look",
+        "Leaf margins curl upward and the leaf dries out",
+        "Lesions also appear on petioles, runners and fruit caps"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 20,
+        "temp_opt_max_c": 30,
+        "temp_min_c": 15,
+        "temp_max_c": 35,
+        "humidity_min_pct": 85,
+        "leaf_wetness_hours": 12,
+        "rain_driven": true,
+        "wind_dispersed": false,
+        "notes": "Warm wet weather with long leaf-wetness periods; splash-dispersed from infected debris and older leaves."
+      },
+      "spread_rate": "moderate",
+      "yield_loss_pct": "10-30 %, higher in matted-row systems",
+      "chemical": [
+        {"name": "Captan 50 % WP", "active_ingredient": "Captan", "dose": "2 g/L", "method": "Protectant spray from first symptoms", "interval_days": 10, "phi_days": 2, "caution": "Do not tank-mix with oils."},
+        {"name": "Myclobutanil 10 % WP", "active_ingredient": "Myclobutanil", "dose": "1 g/L", "method": "Foliar spray", "interval_days": 14, "phi_days": 3, "caution": "Also controls powdery mildew."},
+        {"name": "Copper oxychloride 50 % WP", "active_ingredient": "Copper", "dose": "3 g/L", "method": "Foliar spray", "interval_days": 10, "phi_days": 5, "caution": "Can cause phytotoxicity in cool wet weather."},
+        {"name": "Azoxystrobin 23 % SC", "active_ingredient": "Azoxystrobin", "dose": "1 ml/L", "method": "Foliar spray", "interval_days": 14, "phi_days": 1, "caution": "Rotate with a protectant."}
+      ],
+      "biological_organic": [
+        {"name": "Bacillus subtilis", "type": "biofungicide", "dose": "3 ml/L", "method": "Preventive spray every 7 days", "notes": "Organic certified."},
+        {"name": "Neem oil", "type": "botanical", "dose": "5 ml/L", "method": "Foliar spray", "notes": "Suppressive."},
+        {"name": "Compost tea", "type": "biological", "dose": "1:10 dilution", "method": "Foliar spray", "notes": "Introduces competitive microflora onto the leaf surface."}
+      ],
+      "fertilizer": [
+        {"name": "Balanced NPK 19:19:19", "purpose": "Supports new leaf production after scorching", "dose": "5 g/L fertigation weekly", "timing": "Through the growing season"},
+        {"name": "Calcium nitrate", "purpose": "Strengthens leaf tissue and improves fruit firmness", "dose": "3 g/L", "timing": "From flowering"},
+        {"name": "Farmyard manure / vermicompost", "purpose": "Soil health", "dose": "20 t/ha FYM", "timing": "Before planting"}
+      ],
+      "prevention": [
+        "Renovate matted-row plantings immediately after harvest - mow the old leaves and remove them",
+        "Plant certified disease-free runners",
+        "Use plastic mulch and drip irrigation to keep splashing and leaf wetness down",
+        "Space plants for airflow and control weeds",
+        "Choose resistant cultivars where available",
+        "Remove and destroy infected leaves and old debris"
+      ],
+      "severity_actions": {
+        "Mild": ["Remove affected leaves", "Start a captan or copper protectant programme", "Switch to drip irrigation if using overhead"],
+        "Moderate": ["Alternate a systemic with a protectant every 10-14 days", "Renovate the bed after harvest by mowing and removing old foliage", "Apply foliar nutrition to push new growth"],
+        "Severe": ["Full spray programme respecting PHIs", "Mow and remove all old foliage at renovation, then fertilise for regrowth", "Replant with certified runners if the bed is more than 3 years old"]
+      }
+    },
+
+    "Strawberry___healthy": {
+      "crop": "Strawberry",
+      "disease": "Healthy",
+      "pathogen_type": "none",
+      "scientific_name": null,
+      "summary": "No disease symptoms detected.",
+      "symptoms": ["Bright green trifoliate leaves", "No purple blotches, spots or wilting"],
+      "favourable_conditions": null,
+      "spread_rate": "none",
+      "yield_loss_pct": "0 %",
+      "chemical": [],
+      "biological_organic": [
+        {"name": "Trichoderma harzianum", "type": "biocontrol", "dose": "2.5 kg/ha in FYM", "method": "Soil application at planting", "notes": "Protects against crown and root rots."}
+      ],
+      "fertilizer": [
+        {"name": "NPK 19:19:19 fertigation", "purpose": "Balanced weekly nutrition", "dose": "5 g/L weekly", "timing": "Through the season"},
+        {"name": "Calcium nitrate", "purpose": "Fruit firmness and shelf life", "dose": "3 g/L", "timing": "From flowering"},
+        {"name": "Vermicompost", "purpose": "Soil biology and slow-release nutrition", "dose": "5 t/ha", "timing": "Before planting"}
+      ],
+      "prevention": [
+        "Use plastic mulch and drip irrigation",
+        "Renovate beds after harvest",
+        "Plant certified runners",
+        "Scout weekly for the first purple blotches"
+      ],
+      "severity_actions": {
+        "Healthy": ["Continue routine monitoring", "Maintain the fertigation programme", "Keep foliage dry with drip irrigation"]
+      }
+    },
+
+    "Tomato___Bacterial_spot": {
+      "crop": "Tomato",
+      "disease": "Bacterial Spot",
+      "pathogen_type": "bacterial",
+      "scientific_name": "Xanthomonas spp. (X. vesicatoria, X. perforans)",
+      "summary": "Seed-borne and splash-spread. Copper alone often fails because copper-tolerant strains dominate; tank-mixing with mancozeb is the standard fix.",
+      "symptoms": [
+        "Small water-soaked spots that become dark brown and angular, often with a yellow halo",
+        "Spots on leaves, stems and petioles; heavy leaf drop in severe cases",
+        "Raised scabby lesions on green fruit that later become sunken and crusty",
+        "Defoliation leading to sunscald on exposed fruit"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 24,
+        "temp_opt_max_c": 30,
+        "temp_min_c": 18,
+        "temp_max_c": 35,
+        "humidity_min_pct": 85,
+        "leaf_wetness_hours": 6,
+        "rain_driven": true,
+        "wind_dispersed": true,
+        "notes": "Warm weather with driving rain or overhead irrigation. Bacteria enter through stomata and wounds; working among wet plants spreads it rapidly."
+      },
+      "spread_rate": "very_high",
+      "yield_loss_pct": "20-50 %",
+      "chemical": [
+        {"name": "Copper hydroxide + Mancozeb", "active_ingredient": "Copper + Mancozeb", "dose": "2 g/L + 2 g/L", "method": "Foliar spray, preventively", "interval_days": 7, "phi_days": 5, "caution": "The mix is markedly better than copper alone against copper-tolerant strains."},
+        {"name": "Copper oxychloride 50 % WP", "active_ingredient": "Copper", "dose": "3 g/L", "method": "Foliar spray", "interval_days": 7, "phi_days": 3, "caution": "Watch for phytotoxicity in cool wet weather."},
+        {"name": "Acibenzolar-S-methyl 50 % WG", "active_ingredient": "Acibenzolar-S-methyl", "dose": "0.2 g/L", "method": "Foliar spray from 2 weeks after transplant", "interval_days": 14, "phi_days": 14, "caution": "Resistance inducer, use preventively."},
+        {"name": "Streptomycin sulphate", "active_ingredient": "Streptomycin", "dose": "0.5 g/L", "method": "Nursery stage only", "interval_days": 7, "phi_days": 30, "caution": "Restricted in many countries; nursery use only."}
+      ],
+      "biological_organic": [
+        {"name": "Hot water seed treatment", "type": "physical", "dose": "50 C for 25 minutes", "method": "Treat seed before sowing", "notes": "Removes seed-borne inoculum - the highest-value organic measure."},
+        {"name": "Bacillus amyloliquefaciens", "type": "biofungicide", "dose": "3 ml/L", "method": "Preventive spray every 7 days", "notes": "Organic certified."},
+        {"name": "Bacteriophage products", "type": "biocontrol", "dose": "As per label", "method": "Evening spray", "notes": "UV-sensitive; apply at dusk."},
+        {"name": "Copper + lime (Bordeaux)", "type": "mineral", "dose": "10 g CuSO4 + 10 g lime/L", "method": "Protectant spray", "notes": "Permitted in organic systems with limits."}
+      ],
+      "fertilizer": [
+        {"name": "Calcium nitrate", "purpose": "Strengthens cell walls; also prevents blossom-end rot", "dose": "3-4 g/L foliar", "timing": "From flowering, every 15 days"},
+        {"name": "Potassium sulphate", "purpose": "Improves fruit quality and stress tolerance", "dose": "80-100 kg K2O/ha", "timing": "Split during fruiting"},
+        {"name": "Avoid excess nitrogen", "purpose": "Soft lush growth is much more susceptible", "dose": "Split N applications", "timing": "Through the season"}
+      ],
+      "prevention": [
+        "Use certified pathogen-free seed or hot-water treat it yourself",
+        "Rotate 2-3 years away from tomato, pepper and other solanaceous crops",
+        "Switch from overhead irrigation to drip - the single most effective change",
+        "Stake and mulch to keep foliage off the soil",
+        "Never work among wet plants",
+        "Destroy crop debris immediately after harvest",
+        "Disinfect stakes, trays and tools between seasons"
+      ],
+      "severity_actions": {
+        "Mild": ["Start weekly copper + mancozeb sprays", "Stop overhead irrigation immediately", "Remove affected leaves and stay out of the field when wet"],
+        "Moderate": ["Continue weekly sprays and add acibenzolar-S-methyl", "Improve spacing and staking for airflow", "Apply calcium foliar sprays"],
+        "Severe": ["Rogue out the worst plants to protect the rest", "Maintain weekly sprays - expect suppression, not eradication", "Plan rotation, certified seed and drip irrigation for next season"]
+      }
+    },
+
+    "Tomato___Early_blight": {
+      "crop": "Tomato",
+      "disease": "Early Blight",
+      "pathogen_type": "fungal",
+      "scientific_name": "Alternaria solani / Alternaria linariae",
+      "summary": "Starts on the oldest leaves and works upward. Steady rather than explosive - keeping the plant well nourished genuinely slows it.",
+      "symptoms": [
+        "Dark brown spots with concentric rings - the classic target-board pattern",
+        "Yellow halo around each spot, on the oldest lower leaves first",
+        "Progressive defoliation from the bottom of the plant upward",
+        "Dark sunken lesions at the stem end of fruit; collar rot on seedlings"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 24,
+        "temp_opt_max_c": 29,
+        "temp_min_c": 15,
+        "temp_max_c": 35,
+        "humidity_min_pct": 80,
+        "leaf_wetness_hours": 5,
+        "rain_driven": true,
+        "wind_dispersed": true,
+        "notes": "Alternating wet-dry cycles favour it most. Attacks stressed, nutrient-poor and ageing foliage first."
+      },
+      "spread_rate": "moderate",
+      "yield_loss_pct": "20-40 %",
+      "chemical": [
+        {"name": "Chlorothalonil 75 % WP", "active_ingredient": "Chlorothalonil", "dose": "2 g/L", "method": "Protectant spray from first symptoms", "interval_days": 7, "phi_days": 7, "caution": "Protectant only."},
+        {"name": "Mancozeb 75 % WP", "active_ingredient": "Mancozeb", "dose": "2.5 g/L", "method": "Protectant spray", "interval_days": 7, "phi_days": 5, "caution": "Rotate with a systemic."},
+        {"name": "Difenoconazole 25 % EC", "active_ingredient": "Difenoconazole", "dose": "0.5 ml/L", "method": "Foliar spray", "interval_days": 10, "phi_days": 3, "caution": "Good curative activity."},
+        {"name": "Azoxystrobin 23 % SC", "active_ingredient": "Azoxystrobin", "dose": "1 ml/L", "method": "Foliar spray", "interval_days": 10, "phi_days": 1, "caution": "Alternaria resistance to strobilurins is common - never use alone repeatedly."}
+      ],
+      "biological_organic": [
+        {"name": "Trichoderma harzianum", "type": "biocontrol", "dose": "5 g/L foliar; 2.5 kg/ha soil", "method": "Soil + foliar application", "notes": "Preventive."},
+        {"name": "Bacillus subtilis", "type": "biofungicide", "dose": "3 ml/L", "method": "Spray every 7 days", "notes": "Organic certified."},
+        {"name": "Neem seed kernel extract 5 %", "type": "botanical", "dose": "50 g/L", "method": "Foliar spray", "notes": "Suppressive."},
+        {"name": "Copper oxychloride", "type": "mineral", "dose": "3 g/L", "method": "Protectant spray", "notes": "Permitted in organic systems with limits."}
+      ],
+      "fertilizer": [
+        {"name": "Balanced NPK with adequate nitrogen", "purpose": "Nitrogen-starved plants are markedly more susceptible", "dose": "5 g/L fertigation weekly", "timing": "Through the season"},
+        {"name": "Potassium sulphate", "purpose": "Improves tissue resistance and fruit quality", "dose": "80-100 kg K2O/ha", "timing": "Split during fruiting"},
+        {"name": "Foliar micronutrients", "purpose": "Keeps the canopy active", "dose": "2 g/L", "timing": "Fortnightly"}
+      ],
+      "prevention": [
+        "Mulch the soil surface to stop spores splashing onto the lowest leaves",
+        "Stake and prune the lower 30 cm of foliage for airflow",
+        "Rotate 2-3 years away from solanaceous crops",
+        "Drip irrigate in the morning so foliage dries",
+        "Remove and destroy crop debris",
+        "Use resistant varieties where available"
+      ],
+      "severity_actions": {
+        "Mild": ["Remove the lowest affected leaves and mulch the soil", "Begin protectant sprays (chlorothalonil or mancozeb)", "Check nitrogen status"],
+        "Moderate": ["Alternate a systemic with a protectant every 7-10 days", "Prune the lower canopy", "Apply foliar nutrition"],
+        "Severe": ["Maintain 7-day sprays alternating modes of action", "Remove badly defoliated lower growth", "Protect fruit from sunscald with shade netting if needed", "Plan rotation and resistant varieties"]
+      }
+    },
+
+    "Tomato___Late_blight": {
+      "crop": "Tomato",
+      "disease": "Late Blight",
+      "pathogen_type": "fungal",
+      "scientific_name": "Phytophthora infestans (an oomycete)",
+      "summary": "The most destructive tomato disease. In cool wet weather it can kill a plant in under a week - treat any detection as an emergency.",
+      "symptoms": [
+        "Large irregular greasy grey-green water-soaked patches on leaves, often starting at the tips",
+        "White fuzzy sporulation on the underside of lesions in humid mornings",
+        "Dark brown to black lesions girdling stems and petioles",
+        "Firm greasy brown blotches on green fruit that quickly rot",
+        "Whole-plant collapse within days in favourable weather"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 10,
+        "temp_opt_max_c": 24,
+        "temp_min_c": 4,
+        "temp_max_c": 30,
+        "humidity_min_pct": 90,
+        "leaf_wetness_hours": 10,
+        "rain_driven": true,
+        "wind_dispersed": true,
+        "notes": "Cool nights, humidity above 90 % and extended leaf wetness. Sporangia travel kilometres on wind, so neighbouring outbreaks matter."
+      },
+      "spread_rate": "very_high",
+      "yield_loss_pct": "Up to 100 % within 1-2 weeks",
+      "chemical": [
+        {"name": "Cymoxanil 8 % + Mancozeb 64 % WP", "active_ingredient": "Cymoxanil + Mancozeb", "dose": "3 g/L", "method": "First curative spray at symptom appearance", "interval_days": 7, "phi_days": 5, "caution": "Cymoxanil gives ~2 days of kick-back."},
+        {"name": "Metalaxyl-M 4 % + Mancozeb 64 % WP", "active_ingredient": "Metalaxyl-M + Mancozeb", "dose": "2.5 g/L", "method": "Systemic curative spray", "interval_days": 10, "phi_days": 7, "caution": "Resistance is widespread - at most 2-3 uses per season, never alone."},
+        {"name": "Mancozeb 75 % WP", "active_ingredient": "Mancozeb", "dose": "2.5 g/L", "method": "Protectant spray ahead of risk periods", "interval_days": 7, "phi_days": 5, "caution": "Protectant only."},
+        {"name": "Dimethomorph 50 % WP", "active_ingredient": "Dimethomorph", "dose": "1 g/L", "method": "Foliar spray in rotation", "interval_days": 7, "phi_days": 3, "caution": "Rotate strictly."},
+        {"name": "Fluopicolide + Propamocarb", "active_ingredient": "Mixture", "dose": "2 ml/L", "method": "Systemic curative spray", "interval_days": 7, "phi_days": 4, "caution": "Excellent oomycete activity."}
+      ],
+      "biological_organic": [
+        {"name": "Copper oxychloride 50 % WP", "type": "mineral", "dose": "3 g/L", "method": "Protectant spray every 5-7 days in wet weather", "notes": "The main organic option; reapply after rain."},
+        {"name": "Bordeaux mixture 1 %", "type": "mineral", "dose": "10 g CuSO4 + 10 g lime/L", "method": "Protectant spray", "notes": "Traditional standard."},
+        {"name": "Bacillus subtilis", "type": "biofungicide", "dose": "3 ml/L", "method": "Preventive spray", "notes": "Supportive only - not sufficient alone."}
+      ],
+      "fertilizer": [
+        {"name": "Potassium phosphite", "purpose": "Direct oomycete activity plus induced resistance", "dose": "2-3 ml/L foliar", "timing": "Every 15 days during risk periods"},
+        {"name": "Potassium sulphate", "purpose": "Tissue strength", "dose": "80-100 kg K2O/ha", "timing": "Split during fruiting"},
+        {"name": "Avoid excess nitrogen in cool wet weather", "purpose": "Lush growth plus cool wet weather is the worst combination", "dose": "Reduce N during risk periods", "timing": "As needed"}
+      ],
+      "prevention": [
+        "Use certified disease-free transplants; inspect them before planting",
+        "Never plant tomatoes next to potatoes - they share the pathogen",
+        "Destroy volunteer tomato and potato plants and cull piles",
+        "Follow blight forecasts and spray protectants BEFORE the risk period",
+        "Stake, prune and space plants widely so the canopy dries fast",
+        "Drip irrigate in the morning only",
+        "Remove and destroy (do not compost) infected plants immediately",
+        "Grow resistant varieties (Mountain Magic, Defiant PhR and similar)"
+      ],
+      "severity_actions": {
+        "Mild": ["Treat as an emergency - apply cymoxanil + mancozeb today", "Remove and destroy infected plants; bag them, do not compost", "Check the forecast and pre-spray before the next wet period"],
+        "Moderate": ["Alternate systemic curatives on a strict 7-day cycle", "Stop overhead irrigation entirely", "Increase spacing by removing alternate plants if the canopy is dense"],
+        "Severe": ["Remove and destroy severely affected plants to protect the remainder", "Harvest all usable green fruit and ripen it indoors", "If the whole field is collapsing, terminate the crop to stop spore production reaching neighbours", "Do not plant tomato or potato in that field next season"]
+      }
+    },
+
+    "Tomato___Leaf_Mold": {
+      "crop": "Tomato",
+      "disease": "Leaf Mold",
+      "pathogen_type": "fungal",
+      "scientific_name": "Passalora fulva (Fulvia fulva / Cladosporium fulvum)",
+      "summary": "Almost exclusively a greenhouse and polyhouse problem. Ventilation and humidity control matter more than fungicide.",
+      "symptoms": [
+        "Pale green to yellow diffuse spots on the upper leaf surface with no defined margin",
+        "Olive-green to greyish-brown velvety mould on the corresponding underside",
+        "Leaves curl, wither and drop, starting with the oldest",
+        "Rare fruit infection - a dark leathery rot at the stem end"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 22,
+        "temp_opt_max_c": 24,
+        "temp_min_c": 10,
+        "temp_max_c": 30,
+        "humidity_min_pct": 85,
+        "leaf_wetness_hours": 4,
+        "rain_driven": false,
+        "wind_dispersed": true,
+        "notes": "Needs relative humidity above 85 % - below that it essentially stops. This makes ventilation the primary control."
+      },
+      "spread_rate": "high",
+      "yield_loss_pct": "10-30 % in protected cultivation",
+      "chemical": [
+        {"name": "Chlorothalonil 75 % WP", "active_ingredient": "Chlorothalonil", "dose": "2 g/L", "method": "Foliar spray covering leaf undersides", "interval_days": 7, "phi_days": 7, "caution": "Check greenhouse registration."},
+        {"name": "Mancozeb 75 % WP", "active_ingredient": "Mancozeb", "dose": "2.5 g/L", "method": "Protectant spray", "interval_days": 7, "phi_days": 5, "caution": "Protectant only."},
+        {"name": "Difenoconazole 25 % EC", "active_ingredient": "Difenoconazole", "dose": "0.5 ml/L", "method": "Foliar spray", "interval_days": 10, "phi_days": 3, "caution": "Systemic curative."},
+        {"name": "Copper oxychloride 50 % WP", "active_ingredient": "Copper", "dose": "3 g/L", "method": "Foliar spray", "interval_days": 7, "phi_days": 3, "caution": "Watch for phytotoxicity in enclosed structures."}
+      ],
+      "biological_organic": [
+        {"name": "Bacillus subtilis", "type": "biofungicide", "dose": "3 ml/L", "method": "Preventive spray every 7 days", "notes": "Organic certified."},
+        {"name": "Potassium bicarbonate", "type": "mineral", "dose": "5 g/L", "method": "Foliar spray", "notes": "Alters leaf-surface pH against the fungus."},
+        {"name": "Neem oil", "type": "botanical", "dose": "5 ml/L", "method": "Evening spray", "notes": "Suppressive."}
+      ],
+      "fertilizer": [
+        {"name": "Balanced fertigation NPK 19:19:19", "purpose": "Steady nutrition without lush growth", "dose": "5 g/L weekly", "timing": "Through the season"},
+        {"name": "Calcium nitrate", "purpose": "Cell-wall strength", "dose": "3 g/L", "timing": "From flowering"},
+        {"name": "Reduce nitrogen in humid periods", "purpose": "Dense soft canopy traps humidity", "dose": "Reduce N", "timing": "During humid weather"}
+      ],
+      "prevention": [
+        "Ventilate the greenhouse aggressively - keeping RH below 85 % essentially stops the disease",
+        "Heat and vent in the evening to avoid condensation on the leaves overnight",
+        "Increase plant spacing and prune lower leaves for airflow",
+        "Grow resistant hybrids carrying Cf resistance genes - widely available",
+        "Remove and destroy infected leaves and all crop debris",
+        "Disinfect the structure between crops",
+        "Use drip irrigation, never overhead"
+      ],
+      "severity_actions": {
+        "Mild": ["Increase ventilation immediately - this is the primary control", "Remove infected lower leaves", "Start a preventive spray covering leaf undersides"],
+        "Moderate": ["Add a systemic (difenoconazole) on a 10-day cycle", "Prune to open the canopy and reduce plant density", "Run heating plus venting in the evening to prevent condensation"],
+        "Severe": ["Full spray programme with attention to leaf undersides", "Strip badly affected foliage", "Overhaul greenhouse climate control", "Switch to Cf-resistant hybrids for the next crop"]
+      }
+    },
+
+    "Tomato___Septoria_leaf_spot": {
+      "crop": "Tomato",
+      "disease": "Septoria Leaf Spot",
+      "pathogen_type": "fungal",
+      "scientific_name": "Septoria lycopersici",
+      "summary": "Distinguished from early blight by many small circular spots with grey centres and tiny black pycnidia - and no concentric rings.",
+      "symptoms": [
+        "Numerous small (1-3 mm) circular spots with grey-tan centres and dark brown margins",
+        "Tiny black pycnidia visible in the spot centres with a hand lens - the diagnostic feature",
+        "Starts on the lowest leaves and moves steadily upward",
+        "Heavy defoliation exposing fruit to sunscald; fruit itself is rarely infected"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 20,
+        "temp_opt_max_c": 25,
+        "temp_min_c": 15,
+        "temp_max_c": 30,
+        "humidity_min_pct": 90,
+        "leaf_wetness_hours": 6,
+        "rain_driven": true,
+        "wind_dispersed": false,
+        "notes": "Moderate temperatures with prolonged wetness. Spores are splash-dispersed, so mulch is unusually effective."
+      },
+      "spread_rate": "high",
+      "yield_loss_pct": "20-40 % through defoliation and sunscald",
+      "chemical": [
+        {"name": "Chlorothalonil 75 % WP", "active_ingredient": "Chlorothalonil", "dose": "2 g/L", "method": "Protectant spray from first symptoms", "interval_days": 7, "phi_days": 7, "caution": "The standard material for Septoria."},
+        {"name": "Mancozeb 75 % WP", "active_ingredient": "Mancozeb", "dose": "2.5 g/L", "method": "Protectant spray", "interval_days": 7, "phi_days": 5, "caution": "Rotate with a systemic."},
+        {"name": "Copper oxychloride 50 % WP", "active_ingredient": "Copper", "dose": "3 g/L", "method": "Foliar spray", "interval_days": 7, "phi_days": 3, "caution": "Also gives some bacterial-disease suppression."},
+        {"name": "Azoxystrobin 23 % SC", "active_ingredient": "Azoxystrobin", "dose": "1 ml/L", "method": "Foliar spray", "interval_days": 10, "phi_days": 1, "caution": "Limit to 2 sprays per season."}
+      ],
+      "biological_organic": [
+        {"name": "Bacillus subtilis", "type": "biofungicide", "dose": "3 ml/L", "method": "Preventive spray every 7 days", "notes": "Organic certified."},
+        {"name": "Copper + lime (Bordeaux)", "type": "mineral", "dose": "10 g CuSO4 + 10 g lime/L", "method": "Protectant spray", "notes": "Traditional organic option."},
+        {"name": "Neem oil", "type": "botanical", "dose": "5 ml/L", "method": "Foliar spray", "notes": "Suppressive."},
+        {"name": "Straw or plastic mulch", "type": "cultural", "dose": "5-8 cm straw layer", "method": "Cover the soil surface", "notes": "Physically blocks splash dispersal - highly effective for this disease."}
+      ],
+      "fertilizer": [
+        {"name": "Balanced NPK fertigation", "purpose": "Maintains canopy vigour under defoliation pressure", "dose": "5 g/L weekly", "timing": "Through the season"},
+        {"name": "Potassium sulphate", "purpose": "Fruit quality and stress tolerance", "dose": "80 kg K2O/ha", "timing": "Split during fruiting"},
+        {"name": "Foliar calcium", "purpose": "Cell-wall strength", "dose": "3 g/L", "timing": "Fortnightly"}
+      ],
+      "prevention": [
+        "Mulch heavily with straw or plastic - splash dispersal is the main spread mechanism",
+        "Remove the lowest leaves up to 30 cm and keep foliage off the soil",
+        "Rotate 2-3 years away from tomato",
+        "Destroy crop debris and solanaceous weeds (nightshade, horsenettle) that host the fungus",
+        "Drip irrigate in the morning",
+        "Stake plants and space them for airflow"
+      ],
+      "severity_actions": {
+        "Mild": ["Remove the affected lower leaves and mulch immediately", "Start chlorothalonil or copper sprays", "Stop overhead irrigation"],
+        "Moderate": ["Weekly protectant sprays, alternating with azoxystrobin", "Continue removing infected foliage from the bottom up", "Maintain fertigation"],
+        "Severe": ["Full 7-day spray programme", "Strip badly infected lower canopy but keep enough leaves to shade the fruit", "Shade-net if sunscald is developing", "Plan rotation, mulching and debris destruction for next season"]
+      }
+    },
+
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "crop": "Tomato",
+      "disease": "Two-Spotted Spider Mite",
+      "pathogen_type": "pest",
+      "scientific_name": "Tetranychus urticae",
+      "summary": "A pest, not a pathogen - so fungicides do nothing. It explodes in hot dry weather and is often triggered by broad-spectrum insecticides that kill its natural enemies.",
+      "symptoms": [
+        "Fine pale stippling (tiny yellow-white dots) on the upper leaf surface",
+        "Fine silken webbing on leaf undersides and between leaves and stems",
+        "Leaves bronze, dry out and drop",
+        "Tiny moving specks visible on the underside with a hand lens - two dark spots on a pale body"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 27,
+        "temp_opt_max_c": 35,
+        "temp_min_c": 12,
+        "temp_max_c": 40,
+        "humidity_min_pct": 0,
+        "leaf_wetness_hours": 0,
+        "rain_driven": false,
+        "wind_dispersed": true,
+        "notes": "The reverse of the fungal pattern: hot, dry, dusty conditions with LOW humidity favour it. Rain and overhead irrigation suppress it. A generation can complete in 5-7 days at 30 C."
+      },
+      "spread_rate": "very_high",
+      "yield_loss_pct": "20-60 % in a hot dry season",
+      "chemical": [
+        {"name": "Abamectin 1.8 % EC", "active_ingredient": "Abamectin", "dose": "0.5 ml/L", "method": "Foliar spray with thorough coverage of leaf undersides", "interval_days": 14, "phi_days": 7, "caution": "Translaminar; rotate to avoid resistance."},
+        {"name": "Spiromesifen 22.9 % SC", "active_ingredient": "Spiromesifen", "dose": "1 ml/L", "method": "Foliar spray", "interval_days": 14, "phi_days": 5, "caution": "Targets eggs and juveniles; safe for many beneficials."},
+        {"name": "Bifenazate 48 % SC", "active_ingredient": "Bifenazate", "dose": "0.5 ml/L", "method": "Foliar spray", "interval_days": 14, "phi_days": 3, "caution": "Selective miticide, gentle on predators."},
+        {"name": "Fenpyroximate 5 % EC", "active_ingredient": "Fenpyroximate", "dose": "1.5 ml/L", "method": "Foliar spray", "interval_days": 14, "phi_days": 5, "caution": "Rotate modes of action strictly - mites develop resistance very fast."}
+      ],
+      "biological_organic": [
+        {"name": "Phytoseiulus persimilis (predatory mite)", "type": "biocontrol", "dose": "2-10 per plant depending on infestation", "method": "Release onto infested plants", "notes": "The most effective biological control; can clear an infestation in 2-3 weeks."},
+        {"name": "Neem oil (azadirachtin)", "type": "botanical", "dose": "5 ml/L", "method": "Spray leaf undersides in the evening", "notes": "Repellent and growth-disrupting; needs repeat applications."},
+        {"name": "Insecticidal soap / potassium soap", "type": "contact", "dose": "10 ml/L", "method": "Spray undersides thoroughly", "notes": "Contact kill only - coverage is everything."},
+        {"name": "Water spray", "type": "physical", "dose": "Forceful jet", "method": "Hose down leaf undersides in the morning", "notes": "Raises humidity and physically dislodges mites - simple and surprisingly effective."},
+        {"name": "Amblyseius californicus", "type": "biocontrol", "dose": "As per supplier", "method": "Preventive release", "notes": "Tolerates hotter, drier conditions than P. persimilis."}
+      ],
+      "fertilizer": [
+        {"name": "Avoid excess nitrogen", "purpose": "High-nitrogen foliage boosts mite reproduction rates measurably", "dose": "Split N applications", "timing": "Through the season"},
+        {"name": "Silicon (potassium silicate)", "purpose": "Toughens leaf tissue against mite feeding", "dose": "2 ml/L foliar", "timing": "Fortnightly"},
+        {"name": "Balanced potassium", "purpose": "General plant stress tolerance", "dose": "80 kg K2O/ha", "timing": "Split"}
+      ],
+      "prevention": [
+        "Avoid broad-spectrum insecticides (pyrethroids, carbaryl) - they kill predators and trigger mite outbreaks",
+        "Keep humidity up and dust down; dusty field edges and roadsides are classic hot spots",
+        "Irrigate adequately - drought-stressed plants are far more attractive to mites",
+        "Scout leaf undersides weekly with a hand lens in hot dry weather",
+        "Control weeds that harbour mites around the field",
+        "Release predatory mites preventively in protected cultivation"
+      ],
+      "severity_actions": {
+        "Mild": ["Hose down leaf undersides with a forceful water jet", "Release Phytoseiulus persimilis", "Remove the most infested leaves", "Check irrigation adequacy"],
+        "Moderate": ["Apply a selective miticide (bifenazate or spiromesifen) with thorough underside coverage", "Continue predator releases", "Raise humidity where possible"],
+        "Severe": ["Rotate two different miticide modes of action 14 days apart to break the life cycle", "Remove and destroy heavily webbed foliage", "Do not use pyrethroids - they will make it worse", "Review the whole spray programme for predator-killing products"]
+      }
+    },
+
+    "Tomato___Target_Spot": {
+      "crop": "Tomato",
+      "disease": "Target Spot",
+      "pathogen_type": "fungal",
+      "scientific_name": "Corynespora cassiicola",
+      "summary": "Easily confused with early blight, but lesions are usually smaller with a distinct pale centre, and it attacks the whole canopy rather than starting only at the bottom.",
+      "symptoms": [
+        "Small brown spots that enlarge into lesions with concentric rings and a light tan centre",
+        "Lesions on leaves, stems and petioles throughout the canopy",
+        "Sunken circular brown lesions with a cracked centre on fruit",
+        "Rapid defoliation in warm humid weather"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 20,
+        "temp_opt_max_c": 30,
+        "temp_min_c": 16,
+        "temp_max_c": 35,
+        "humidity_min_pct": 90,
+        "leaf_wetness_hours": 8,
+        "rain_driven": true,
+        "wind_dispersed": true,
+        "notes": "Warm, humid, rainy conditions; especially damaging in the tropics and in protected cultivation."
+      },
+      "spread_rate": "high",
+      "yield_loss_pct": "20-40 %",
+      "chemical": [
+        {"name": "Azoxystrobin 23 % SC", "active_ingredient": "Azoxystrobin", "dose": "1 ml/L", "method": "Foliar spray from first symptoms", "interval_days": 10, "phi_days": 1, "caution": "Limit to 2 consecutive sprays."},
+        {"name": "Chlorothalonil 75 % WP", "active_ingredient": "Chlorothalonil", "dose": "2 g/L", "method": "Protectant spray", "interval_days": 7, "phi_days": 7, "caution": "Protectant only."},
+        {"name": "Mancozeb 75 % WP", "active_ingredient": "Mancozeb", "dose": "2.5 g/L", "method": "Protectant spray", "interval_days": 7, "phi_days": 5, "caution": "Rotate with a systemic."},
+        {"name": "Difenoconazole 25 % EC", "active_ingredient": "Difenoconazole", "dose": "0.5 ml/L", "method": "Foliar spray", "interval_days": 10, "phi_days": 3, "caution": "Curative activity."}
+      ],
+      "biological_organic": [
+        {"name": "Bacillus subtilis", "type": "biofungicide", "dose": "3 ml/L", "method": "Preventive spray every 7 days", "notes": "Organic certified."},
+        {"name": "Trichoderma harzianum", "type": "biocontrol", "dose": "5 g/L", "method": "Foliar and soil application", "notes": "Preventive."},
+        {"name": "Copper oxychloride", "type": "mineral", "dose": "3 g/L", "method": "Protectant spray", "notes": "Permitted in organic systems with limits."}
+      ],
+      "fertilizer": [
+        {"name": "Balanced NPK fertigation", "purpose": "Maintains canopy under defoliation pressure", "dose": "5 g/L weekly", "timing": "Through the season"},
+        {"name": "Potassium sulphate", "purpose": "Fruit quality and tolerance", "dose": "80-100 kg K2O/ha", "timing": "Split"},
+        {"name": "Calcium nitrate", "purpose": "Cell-wall strength", "dose": "3 g/L foliar", "timing": "From flowering"}
+      ],
+      "prevention": [
+        "Rotate away from tomato, cucumber and papaya - all hosts of C. cassiicola",
+        "Stake and prune for airflow; avoid dense canopies",
+        "Drip irrigate in the morning",
+        "Remove and destroy infected debris promptly",
+        "Scout the mid-canopy, not just the lower leaves"
+      ],
+      "severity_actions": {
+        "Mild": ["Remove affected leaves", "Start a protectant programme", "Improve airflow by pruning"],
+        "Moderate": ["Alternate azoxystrobin or difenoconazole with a protectant every 7-10 days", "Maintain balanced nutrition"],
+        "Severe": ["Full 7-day alternating programme", "Strip badly infected foliage while retaining fruit shade", "Plan rotation and improved spacing"]
+      }
+    },
+
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "crop": "Tomato",
+      "disease": "Tomato Yellow Leaf Curl Virus (TYLCV)",
+      "pathogen_type": "viral",
+      "scientific_name": "Tomato yellow leaf curl virus (Begomovirus), vectored by Bemisia tabaci",
+      "summary": "There is no cure for a virus-infected plant. Everything depends on controlling the whitefly vector, using resistant varieties and removing infected plants.",
+      "symptoms": [
+        "Severe upward curling and cupping of leaflet margins",
+        "Marked yellowing of leaf margins and interveinal areas",
+        "Leaves become small, thick, leathery and crumpled",
+        "Severe stunting with a bushy appearance from shortened internodes",
+        "Flower drop and almost no fruit set if infected when young"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 25,
+        "temp_opt_max_c": 32,
+        "temp_min_c": 18,
+        "temp_max_c": 38,
+        "humidity_min_pct": 50,
+        "leaf_wetness_hours": 0,
+        "rain_driven": false,
+        "wind_dispersed": true,
+        "notes": "Spread depends on whitefly populations, which peak in hot dry weather. Not directly weather-transmitted - the risk model tracks vector-favourable conditions."
+      },
+      "spread_rate": "very_high",
+      "yield_loss_pct": "Up to 100 % if plants are infected before flowering",
+      "chemical": [
+        {"name": "Imidacloprid 17.8 % SL", "active_ingredient": "Imidacloprid", "dose": "0.3 ml/L foliar or soil drench at transplant", "method": "Soil drench at transplanting gives 4-6 weeks of protection", "interval_days": 30, "phi_days": 21, "caution": "Targets the whitefly vector only. Rotate groups; resistance is common."},
+        {"name": "Spiromesifen 22.9 % SC", "active_ingredient": "Spiromesifen", "dose": "1 ml/L", "method": "Foliar spray covering leaf undersides", "interval_days": 15, "phi_days": 5, "caution": "Effective on whitefly nymphs."},
+        {"name": "Pyriproxyfen 10 % EC", "active_ingredient": "Pyriproxyfen", "dose": "1 ml/L", "method": "Foliar spray", "interval_days": 15, "phi_days": 7, "caution": "Insect growth regulator - use in rotation."},
+        {"name": "Diafenthiuron 50 % WP", "active_ingredient": "Diafenthiuron", "dose": "1 g/L", "method": "Foliar spray", "interval_days": 15, "phi_days": 7, "caution": "Rotate with a different mode of action."}
+      ],
+      "biological_organic": [
+        {"name": "Yellow sticky traps", "type": "physical", "dose": "40-100 traps/ha", "method": "Place just above the canopy", "notes": "Both monitoring and mass trapping."},
+        {"name": "Encarsia formosa / Eretmocerus spp.", "type": "biocontrol", "dose": "As per supplier", "method": "Release in protected cultivation", "notes": "Parasitoid wasps of whitefly."},
+        {"name": "Neem oil (azadirachtin)", "type": "botanical", "dose": "5 ml/L", "method": "Spray leaf undersides", "notes": "Repellent and anti-feedant against whitefly."},
+        {"name": "Reflective silver plastic mulch", "type": "physical", "dose": "Full bed coverage", "method": "Lay before transplanting", "notes": "Disorients incoming whiteflies - one of the most effective non-chemical measures."},
+        {"name": "50-mesh insect-proof netting", "type": "physical", "dose": "Cover nursery and tunnels", "method": "Exclude whiteflies from young plants", "notes": "Protecting the first 4-6 weeks matters most."}
+      ],
+      "fertilizer": [
+        {"name": "Balanced nutrition", "purpose": "Cannot cure the virus but helps a late-infected plant carry its existing fruit", "dose": "5 g/L NPK 19:19:19 weekly", "timing": "Through the season"},
+        {"name": "Micronutrient sprays", "purpose": "Supports plants under virus stress", "dose": "2 g/L", "timing": "Fortnightly"}
+      ],
+      "prevention": [
+        "Grow resistant/tolerant hybrids carrying Ty-1, Ty-2 or Ty-3 genes - by far the most effective measure",
+        "Raise seedlings under 50-mesh insect-proof net; the nursery is where most infection starts",
+        "Use reflective silver mulch to repel incoming whiteflies",
+        "Remove and destroy infected plants immediately - bag them in the field rather than carrying them out open",
+        "Keep a tomato-free period between crops to break the vector cycle",
+        "Control weeds and volunteer solanaceous hosts around the field",
+        "Do not plant a new crop next to an old, whitefly-infested one"
+      ],
+      "severity_actions": {
+        "Mild": ["Remove and destroy the infected plant immediately - it will not recover and is now a source for the whole field", "Intensify whitefly control on the surrounding plants", "Install yellow sticky traps to gauge vector pressure"],
+        "Moderate": ["Rogue out all symptomatic plants", "Rotate whitefly insecticides on a 15-day cycle", "Add reflective mulch if not already used"],
+        "Severe": ["If a large share of the field is infected before flowering, terminate the crop - it will not yield", "Destroy all plant residue and observe a host-free period", "Replant only with Ty-gene resistant hybrids raised under net"]
+      }
+    },
+
+    "Tomato___Tomato_mosaic_virus": {
+      "crop": "Tomato",
+      "disease": "Tomato Mosaic Virus (ToMV)",
+      "pathogen_type": "viral",
+      "scientific_name": "Tomato mosaic virus (Tobamovirus)",
+      "summary": "Spread mechanically by hands, tools, clothing and even tobacco products - not by insects. Extremely stable: it survives for years in dry debris and on surfaces, so hygiene is the whole control strategy.",
+      "symptoms": [
+        "Light and dark green mosaic mottling of the leaves",
+        "Leaves may be distorted, narrow and fern-like ('fernleaf')",
+        "Mild stunting and reduced vigour",
+        "Internal browning of the fruit wall and uneven ripening",
+        "Symptoms are often masked in hot weather and reappear when it cools"
+      ],
+      "favourable_conditions": {
+        "temp_opt_min_c": 20,
+        "temp_opt_max_c": 27,
+        "temp_min_c": 15,
+        "temp_max_c": 32,
+        "humidity_min_pct": 0,
+        "leaf_wetness_hours": 0,
+        "rain_driven": false,
+        "wind_dispersed": false,
+        "notes": "Transmission is mechanical and not weather-driven. Weather only affects symptom expression - high temperatures mask symptoms without curing the plant."
+      },
+      "spread_rate": "high",
+      "yield_loss_pct": "10-30 %, higher when plants are infected young",
+      "chemical": [
+        {"name": "No chemical control exists for plant viruses", "active_ingredient": null, "dose": "-", "method": "Not applicable", "interval_days": 0, "phi_days": 0, "caution": "Any product sold as a virus 'cure' is ineffective. Manage by sanitation and resistant varieties."}
+      ],
+      "biological_organic": [
+        {"name": "Skim milk hand and tool dip", "type": "physical", "dose": "20 % skim milk solution", "method": "Dip hands and tools before and between handling plants", "notes": "Milk proteins inactivate tobamoviruses - a classic and genuinely effective practice."},
+        {"name": "Trisodium phosphate 10 %", "type": "disinfectant", "dose": "100 g/L", "method": "Soak tools, stakes and trays for 1 minute", "notes": "One of the few disinfectants reliably effective against this very stable virus."},
+        {"name": "Hot water seed treatment", "type": "physical", "dose": "70 C dry heat for 4 days, or 52 C water for 30 min", "method": "Treat seed before sowing", "notes": "Eliminates seed-borne infection."}
+      ],
+      "fertilizer": [
+        {"name": "Balanced nutrition", "purpose": "Cannot cure the virus but keeps infected plants productive", "dose": "5 g/L NPK 19:19:19 weekly", "timing": "Through the season"},
+        {"name": "Micronutrient sprays", "purpose": "Reduces additional stress", "dose": "2 g/L", "timing": "Fortnightly"}
+      ],
+      "prevention": [
+        "Grow resistant varieties carrying the Tm-2a gene - the most reliable protection",
+        "Wash hands with soap and dip in milk solution before handling plants",
+        "Ban smoking and all tobacco products in and near the crop - cigarettes commonly carry tobamoviruses",
+        "Disinfect stakes, trays, knives and clippers with trisodium phosphate between plants and seasons",
+        "Use certified virus-free seed or treat your own with dry heat",
+        "Rogue out infected plants early and wash hands immediately afterwards",
+        "Avoid handling plants unnecessarily, and work through healthy plants first"
+      ],
+      "severity_actions": {
+        "Mild": ["Remove and bag the infected plants; wash hands and tools immediately afterwards", "Ban tobacco use around the crop", "Start the milk-dip hygiene protocol"],
+        "Moderate": ["Rogue out all symptomatic plants", "Disinfect every stake, tray and tool with trisodium phosphate", "Keep detailed records of which rows were handled when"],
+        "Severe": ["If the majority of the crop is infected, terminate it and disinfect the entire structure and all equipment", "Do not save seed from an infected crop", "Replant only with Tm-2a resistant varieties and certified seed"]
+      }
+    },
+
+    "Tomato___healthy": {
+      "crop": "Tomato",
+      "disease": "Healthy",
+      "pathogen_type": "none",
+      "scientific_name": null,
+      "summary": "No disease symptoms detected. Tomato is susceptible to many diseases, so keep the preventive routine going.",
+      "symptoms": ["Uniform green compound leaves", "No spots, curling, mottling or wilting"],
+      "favourable_conditions": null,
+      "spread_rate": "none",
+      "yield_loss_pct": "0 %",
+      "chemical": [],
+      "biological_organic": [
+        {"name": "Trichoderma harzianum", "type": "biocontrol", "dose": "2.5 kg/ha in FYM", "method": "Soil application at transplanting", "notes": "Protects against soil-borne wilts."},
+        {"name": "Neem oil", "type": "botanical", "dose": "3 ml/L", "method": "Fortnightly preventive spray", "notes": "Deters whitefly and aphid vectors."},
+        {"name": "Yellow sticky traps", "type": "physical", "dose": "40 traps/ha", "method": "Place above the canopy", "notes": "Early warning for whitefly."}
+      ],
+      "fertilizer": [
+        {"name": "NPK 19:19:19 fertigation", "purpose": "Balanced weekly nutrition", "dose": "5 g/L weekly", "timing": "Vegetative through fruiting"},
+        {"name": "Calcium nitrate", "purpose": "Prevents blossom-end rot", "dose": "3 g/L foliar", "timing": "From flowering, fortnightly"},
+        {"name": "Farmyard manure / vermicompost", "purpose": "Soil health", "dose": "20-25 t/ha FYM", "timing": "Before transplanting"},
+        {"name": "Potassium sulphate", "purpose": "Fruit quality, colour and firmness", "dose": "80 kg K2O/ha", "timing": "Split during fruiting"}
+      ],
+      "prevention": [
+        "Stake, mulch and drip irrigate - these three together prevent most tomato foliar disease",
+        "Scout twice weekly, especially in cool wet weather (late blight) and hot dry weather (mites, whitefly)",
+        "Rotate 2-3 years away from solanaceous crops",
+        "Remove the lowest 30 cm of foliage as the plant grows",
+        "Keep the field free of solanaceous weeds"
+      ],
+      "severity_actions": {
+        "Healthy": ["Continue routine monitoring twice weekly", "Maintain the fertigation and calcium schedule", "Keep mulch and staking in good order", "Apply preventive protectant sprays if a wet period is forecast"]
+      }
+    }
+  }
+}

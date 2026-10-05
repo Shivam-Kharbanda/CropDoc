@@ -1,0 +1,48 @@
+# Secrets and machine-specific settings (create backend/.env from backend/.env.example)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend (recreate with `npm ci` and `npm run build`)
+node_modules/
+dist/
+npm-debug.log*
+
+# Leaf photos uploaded through the app (the folder is recreated on startup)
+backend/uploads/
+
+# Datasets are several GB - download and prepare them as described in README.md
+ml/data/*
+!ml/data/demo/
+
+# Training outputs - only the small demo model is committed (the backend falls back to it)
+ml/runs/*
+!ml/runs/demo/
+*.pt
+*.pth
+*.onnx
+!ml/runs/demo/best.pt
+events.out.tfevents.*
+*.log
+
+# Outside material, not part of this project
+/reference repo/
+*.zip
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

@@ -1,0 +1,71 @@
+{
+  "classes": [
+    "Corn_(maize)___Common_rust_",
+    "Grape___healthy",
+    "Potato___Early_blight",
+    "Potato___healthy",
+    "Squash___Powdery_mildew",
+    "Tomato___Late_blight",
+    "Tomato___Tomato_mosaic_virus",
+    "Tomato___healthy"
+  ],
+  "num_classes": 8,
+  "metadata": {
+    "Corn_(maize)___Common_rust_": {
+      "crop": "Corn (maize)",
+      "disease": "Common Rust",
+      "pretty": "Corn (maize) - Common Rust",
+      "healthy": false,
+      "pathogen_type": "fungal"
+    },
+    "Grape___healthy": {
+      "crop": "Grape",
+      "disease": "Healthy",
+      "pretty": "Grape - Healthy",
+      "healthy": true,
+      "pathogen_type": "none"
+    },
+    "Potato___Early_blight": {
+      "crop": "Potato",
+      "disease": "Early Blight",
+      "pretty": "Potato - Early Blight",
+      "healthy": false,
+      "pathogen_type": "fungal"
+    },
+    "Potato___healthy": {
+      "crop": "Potato",
+      "disease": "Healthy",
+      "pretty": "Potato - Healthy",
+      "healthy": true,
+      "pathogen_type": "none"
+    },
+    "Squash___Powdery_mildew": {
+      "crop": "Squash",
+      "disease": "Powdery Mildew",
+      "pretty": "Squash - Powdery Mildew",
+      "healthy": false,
+      "pathogen_type": "fungal"
+    },
+    "Tomato___Late_blight": {
+      "crop": "Tomato",
+      "disease": "Late Blight",
+      "pretty": "Tomato - Late Blight",
+      "healthy": false,
+      "pathogen_type": "fungal"
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "crop": "Tomato",
+      "disease": "Tomato Mosaic Virus",
+      "pretty": "Tomato - Tomato Mosaic Virus",
+      "healthy": false,
+      "pathogen_type": "viral"
+    },
+    "Tomato___healthy": {
+      "crop": "Tomato",
+      "disease": "Healthy",
+      "pretty": "Tomato - Healthy",
+      "healthy": true,
+      "pathogen_type": "none"
+    }
+  }
+}

@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#ffdbcb",
+            "primary": "#00652c",
+            "on-secondary-fixed-variant": "#7a3000",
+            "surface-container-high": "#e2e7ff",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#fd925b",
+            "on-tertiary-fixed-variant": "#00504a",
+            "on-error-container": "#93000a",
+            "tertiary": "#00625b",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f2f3ff",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#c5fff7",
+            "surface-dim": "#d2d9f4",
+            "on-tertiary-fixed": "#00201d",
+            "tertiary-fixed-dim": "#80d5cb",
+            "surface-container-highest": "#dae2fd",
+            "on-secondary-container": "#712c00",
+            "secondary": "#9a4614",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "background": "#faf8ff",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#3f493f",
+            "surface-variant": "#dae2fd",
+            "outline": "#6f7a6e",
+            "on-primary-fixed-variant": "#005323",
+            "on-primary-container": "#d3ffd5",
+            "tertiary-container": "#1b7c74",
+            "inverse-surface": "#283044",
+            "surface-container": "#eaedff",
+            "primary-fixed-dim": "#79db8d",
+            "surface-tint": "#006d30",
+            "primary-container": "#15803d",
+            "on-primary-fixed": "#00210a",
+            "on-background": "#131b2e",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#341000",
+            "inverse-on-surface": "#eef0ff",
+            "on-surface": "#131b2e",
+            "tertiary-fixed": "#9cf2e8",
+            "surface": "#faf8ff",
+            "secondary-fixed-dim": "#ffb693",
+            "outline-variant": "#becabc",
+            "primary-fixed": "#95f8a7",
+            "inverse-primary": "#79db8d",
+            "surface-bright": "#faf8ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-2xl": "3rem",
+            "space-lg": "1.5rem",
+            "margin-tablet": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter-tablet": "1.5rem",
+            "gutter-desktop": "2rem",
+            "margin-desktop": "3rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-mobile": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "metric-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "label-mono": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "metric-xl": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "headline-sm": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600"}],
+            "display-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "metric-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.005em", "fontWeight": "400"}],
+            "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+            "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+            "label-mono": ["13px", {"lineHeight": "18px", "letterSpacing": "0.03em", "fontWeight": "500"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "metric-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+            "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary/10 selection:text-primary">
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-md transition-all">
+<div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop">
+<div class="h-16 flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md shrink-0">
+<a class="flex items-center gap-2.5 transition-opacity hover:opacity-90" data-path="scan-leaf" href="#">
+<img alt="CropDoc Emblem" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA52OGrrS2TqxyXAIAiDGbVsz-z17jywsC3uumUx-_UDCIXZnQacK2PLZz_xvItA6KFlki-RXGGtWZDJYvH_2ZjpLw1cOLyHloGm4zWvp6AGzMHA6xhQZSvcOOpyTo_R9YRwdlXr7mhGhWfsLcylk0zTX9g_TGIrS0mT8OVLW7AV_DuhYRr3ZS7zxeLWv8fOHh1KAUinJrGM8arLWe2CrWjDAGL59AXg6AvmsOMwA4e89uFE7_FGHv4"/>
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none font-bold">CropDoc</span>
+<span class="font-label-mono text-[11px] text-primary font-semibold tracking-wider uppercase leading-none">Clinical</span>
+</div>
+</a>
+</div>
+<nav class="hidden xl:flex items-center gap-1 p-1 bg-surface-container-low/60 rounded-full" data-active-classes="bg-surface-container-lowest text-primary font-semibold shadow-[0_1px_4px_rgba(0,0,0,0.06)]">
+<a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="scan-leaf" href="#">Scan Leaf</a>
+<a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="diagnosis-result" href="#">Diagnosis Result</a>
+<a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="treatment-and-plan" href="#">Treatment &amp; Plan</a>
+<a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="weather-and-risk" href="#">Weather &amp; Risk</a>
+<a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="dashboard" href="#">Dashboard</a>
+<a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="scan-history" href="#">Scan History</a>
+<a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="disease-library" href="#">Disease Library</a>
+</nav>
+<div class="flex items-center gap-space-sm sm:gap-space-md shrink-0">
+<div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span>Salinas Valley • 68°F Fair</span>
+</div>
+<div class="relative group">
+<button class="flex items-center gap-2 p-1 pl-1.5 rounded-full hover:bg-surface-container-low transition-all" type="button">
+<img alt="Sarah Lin" class="w-7 h-7 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDimdBfdIWn4lQN9JOUiYaDIhmjfgqi3Y3_HFALAEzSNIH8zIdIjtDB2dDfGZFfKIg3-pZ2VBy_yvBP-ldjVpFcYY7TeT7LUHAfOZU-Qw5PK_urKmoFUbpZgJHiiBnBy4kE_4vXUWuQimoBBZIyZxTKw1mb57TYmQILjtQgarUhS3YtldrRdqHG86kWv8gxFQj8PW3mSLwjZGzGWb4lktTcrIUig54RDpdztB3t2EiiLApc76msZQ9a"/>
+<span class="hidden sm:inline font-label-md text-label-md text-on-surface font-medium">Sarah Lin</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span>
+</button>
+<div class="absolute right-0 top-full mt-2 w-52 rounded-xl bg-surface-container-lowest shadow-[0_8px_24px_-4px_rgba(15,23,42,0.12)] p-1.5 hidden group-hover:block group-focus-within:block z-50">
+<div class="px-3 py-2">
+<p class="font-label-sm text-label-sm text-on-surface font-semibold">Sarah Lin</p>
+<p class="font-label-mono text-[11px] text-on-surface-variant">Lead Agronomist</p>
+</div>
+<div class="h-px bg-surface-container-high my-1"></div>
+<a class="flex items-center gap-2 px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" data-path="dashboard" href="#">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">grid_view</span>Dashboard
+              </a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" data-path="scan-history" href="#">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">history</span>Activity Log
+              </a>
+<div class="h-px bg-surface-container-high my-1"></div>
+<a class="flex items-center gap-2 px-3 py-2 rounded-lg font-label-md text-label-md text-error hover:bg-error-container/30 transition-colors" data-path="sign-out" href="#">
+<span class="material-symbols-outlined text-[18px]">logout</span>Sign Out
+              </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="w-full pt-16 bg-surface min-h-[calc(100vh-140px)]">
+<div class="flex flex-col w-full">
+<div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop py-space-lg space-y-space-xl">
+<!-- Top Action Row & Location Switcher -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-label-mono text-label-sm uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            Real-Time Bio-Meteorology
+          </span>
+<span class="text-on-surface-variant font-label-mono text-label-sm">Node #SV-902A</span>
+</div>
+<h1 class="font-display text-display text-on-surface tracking-tight">Weather &amp; Spread Risk</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Microclimate spore dispersion models &amp; chemical application suitability</p>
+</div>
+<!-- Location Picker Dropdown & Quick Actions -->
+<div class="flex items-center gap-space-sm">
+<div class="relative inline-block text-left" id="node-selector-container">
+<button class="flex items-center gap-3 px-4 py-2.5 bg-surface-container-lowest shadow-sm rounded-xl text-on-surface font-label-md text-label-md hover:bg-surface-container-low transition-colors" id="node-menu-btn" type="button">
+<span class="material-symbols-outlined text-primary text-[20px]">sensors</span>
+<div class="text-left">
+<span class="block text-on-surface font-semibold leading-tight">Salinas Valley, CA</span>
+<span class="block font-label-mono text-[11px] text-on-surface-variant">Zone 4 • Block C (Solanaceae)</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] ml-1">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-72 bg-surface-container-lowest rounded-xl shadow-xl z-30 p-2 space-y-1" id="node-dropdown">
+<div class="px-3 py-2 text-on-surface-variant font-label-mono text-[11px] uppercase tracking-wider">Field Stations</div>
+<button class="w-full text-left px-3 py-2 rounded-lg bg-surface-container-low flex items-center justify-between text-on-surface font-label-md text-label-md">
+<div>
+<span class="font-semibold block">Salinas Valley • Block C</span>
+<span class="text-on-surface-variant font-label-mono text-label-sm">Active • In-canopy probes</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded-lg hover:bg-surface-container-low flex items-center justify-between text-on-surface-variant font-label-md text-label-md transition-colors">
+<div>
+<span class="font-semibold block text-on-surface">Watsonville Coastal Plot</span>
+<span class="text-on-surface-variant font-label-mono text-label-sm">8.4 mi away • High fog band</span>
+</div>
+</button>
+<button class="w-full text-left px-3 py-2 rounded-lg hover:bg-surface-container-low flex items-center justify-between text-on-surface-variant font-label-md text-label-md transition-colors">
+<div>
+<span class="font-semibold block text-on-surface">Chualar Bench Node 14</span>
+<span class="text-on-surface-variant font-label-mono text-label-sm">14.1 mi away • Arid valley floor</span>
+</div>
+</button>
+</div>
+</div>
+<button class="p-2.5 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-low shadow-sm transition-colors" title="Sync telemetry">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">sync</span>
+</button>
+</div>
+</div>
+<!-- Hero Diagnostic Spread Overview: Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Primary Gauge: Early Blight Infection Pressure (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-secondary-container/10 filter blur-3xl pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between gap-space-sm mb-4">
+<div class="flex items-center gap-2">
+<span class="p-2 rounded-xl bg-error-container/40 text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">coronavirus</span>
+</span>
+<div>
+<span class="font-label-mono text-label-sm uppercase tracking-wider text-on-surface-variant">Pathogen Inoculum Threat</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Early Blight (Alternaria solani)</h3>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container/50 text-on-error-container font-label-md text-label-md font-bold">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+              Severe Risk
+            </span>
+</div>
+<!-- Gauge and Key Sensor Values -->
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-space-md items-center my-space-md">
+<!-- Semicircular SVG Gauge -->
+<div class="sm:col-span-6 flex flex-col items-center justify-center relative">
+<div class="relative w-48 h-28 flex items-center justify-center">
+<svg class="w-48 h-28 transform overflow-visible" viewbox="0 0 200 110">
+<!-- Track -->
+<path class="text-surface-container-high" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="16"></path>
+<!-- Score Progress Arc (78%) -> Dasharray 251.32. Offset: 251.32 * (1 - 0.78) = 55.29 -->
+<path class="text-secondary transition-all duration-1000 ease-out" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="currentColor" stroke-dasharray="251.32" stroke-dashoffset="55.29" stroke-linecap="round" stroke-width="16"></path>
+</svg>
+<div class="absolute bottom-1 left-0 right-0 flex flex-col items-center text-center">
+<span class="font-metric-xl text-metric-xl text-on-surface font-extrabold leading-none">78</span>
+<span class="font-label-mono text-[11px] text-on-surface-variant uppercase tracking-wider mt-0.5">Spread Index / 100</span>
+</div>
+</div>
+<p class="font-label-md text-label-md text-secondary font-semibold mt-2 text-center">Critical Vector Escalation</p>
+</div>
+<!-- Foliar Telemetry Snapshot -->
+<div class="sm:col-span-6 space-y-2.5 bg-surface-container-low p-space-md rounded-xl">
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">humidity_percentage</span>
+                  Canopy Rel. Humidity
+                </span>
+<span class="font-headline-sm text-headline-sm text-error font-bold">84%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-error h-1.5 rounded-full" style="width: 84%"></div>
+</div>
+<div class="flex items-center justify-between text-on-surface pt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">water_drop</span>
+                  Leaf Wetness Period
+                </span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">7.2 hrs</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 60%"></div>
+</div>
+<div class="flex items-center justify-between text-on-surface pt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">air</span>
+                  Average Foliar Drift
+                </span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">3.2 mph • WNW</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Prognosis Warning Callout (Severity Bar Style) -->
+<div class="mt-2 p-3.5 rounded-xl bg-error-container/30 flex items-start gap-3">
+<span class="material-symbols-outlined text-error text-[22px] shrink-0 mt-0.5">warning</span>
+<div class="space-y-0.5">
+<p class="font-label-md text-label-md text-on-surface font-bold">Favorable spore germination conditions expected over next 48 hours.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Continuous night temperatures above 62°F paired with prolonged maritime marine layer will accelerate fungal hyphae penetration in lower crop canopies.</p>
+</div>
+</div>
+</div>
+<!-- Live Microclimate Telemetry Tiles (5 cols) -->
+<div class="lg:col-span-5 grid grid-cols-2 gap-space-md">
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-label-sm uppercase tracking-wider text-on-surface-variant">Micro Temp</span>
+<span class="p-1.5 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[20px]">thermostat</span>
+</span>
+</div>
+<div class="my-2">
+<span class="font-metric-xl text-metric-xl text-on-surface font-bold">68.4°F</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Dew point: 61.2°F</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +2.1° vs 24h avg
+          </span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-label-sm uppercase tracking-wider text-on-surface-variant">Wind &amp; Gusts</span>
+<span class="p-1.5 rounded-lg bg-tertiary/10 text-tertiary">
+<span class="material-symbols-outlined text-[20px]">air</span>
+</span>
+</div>
+<div class="my-2">
+<span class="font-metric-xl text-metric-xl text-on-surface font-bold">3.8 <span class="text-headline-sm font-normal">mph</span></span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Peak Gust: 6.1 mph</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Low chemical drift
+          </span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-label-sm uppercase tracking-wider text-on-surface-variant">Solar Radiation</span>
+<span class="p-1.5 rounded-lg bg-secondary-fixed/50 text-secondary">
+<span class="material-symbols-outlined text-[20px]">wb_sunny</span>
+</span>
+</div>
+<div class="my-2">
+<span class="font-metric-xl text-metric-xl text-on-surface font-bold">640 <span class="text-headline-sm font-normal">W/m²</span></span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">UV Index: 6.2 (Moderate)</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Photodegradation: Low</span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-label-sm uppercase tracking-wider text-on-surface-variant">Barometric Trend</span>
+<span class="p-1.5 rounded-lg bg-surface-container-high text-on-surface">
+<span class="material-symbols-outlined text-[20px]">compress</span>
+</span>
+</div>
+<div class="my-2">
+<span class="font-metric-xl text-metric-xl text-on-surface font-bold">29.98 <span class="text-headline-sm font-normal">inHg</span></span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Stable Marine High</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">remove</span> No front incoming
+          </span>
+</div>
+</div>
+</div>
+<!-- 5-Day Microclimate & Infection Outlook -->
+<div class="space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">5-Day Microclimate &amp; Infection Outlook</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Epidemiological spore models based on tomcast DSV (Disease Severity Values)</p>
+</div>
+<div class="flex items-center gap-3 font-label-mono text-[11px] text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span> Low (0-2 DSV)</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span> Mod (3-5 DSV)</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-secondary"></span> High (6-8 DSV)</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-error"></span> Severe (&gt;8 DSV)</span>
+</div>
+</div>
+<!-- Horizontal Forecast Cards Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-space-md">
+<!-- Day 1: Today -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1 bg-error"></div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">Today, May 14</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-mono text-[11px]">Day 1</span>
+</div>
+<div class="flex items-center gap-3 my-3">
+<div class="p-2.5 rounded-xl bg-surface-container-low text-tertiary">
+<span class="material-symbols-outlined text-[28px]">foggy</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface font-bold">69° <span class="text-on-surface-variant font-normal text-body-sm">/ 54°</span></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">AM Coastal Fog</span>
+</div>
+</div>
+<div class="space-y-2 py-2 text-on-surface font-body-sm text-body-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary">humidity_percentage</span> Humidity
+                </span>
+<span class="font-semibold font-label-mono">84%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">water_drop</span> Leaf Wetness
+                </span>
+<span class="font-semibold font-label-mono">7.2 hrs</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">air</span> Wind (Avg)
+                </span>
+<span class="font-semibold font-label-mono">3.8 mph</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 bg-error-container/30 -mx-space-md -mb-space-md p-space-md rounded-b-2xl">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-[11px] uppercase tracking-wider text-on-error-container font-semibold">Spread Level</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error text-on-error font-label-sm text-[11px] font-bold">
+                Severe
+              </span>
+</div>
+<p class="font-label-mono text-[11px] text-on-error-container mt-1">9.2 Accum. DSV Units</p>
+</div>
+</div>
+<!-- Day 2: Tomorrow -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1 bg-secondary"></div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">Wed, May 15</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-mono text-[11px]">Day 2</span>
+</div>
+<div class="flex items-center gap-3 my-3">
+<div class="p-2.5 rounded-xl bg-surface-container-low text-secondary-container">
+<span class="material-symbols-outlined text-[28px]">partly_cloudy_day</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface font-bold">72° <span class="text-on-surface-variant font-normal text-body-sm">/ 56°</span></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Filtered Haze</span>
+</div>
+</div>
+<div class="space-y-2 py-2 text-on-surface font-body-sm text-body-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary">humidity_percentage</span> Humidity
+                </span>
+<span class="font-semibold font-label-mono">79%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">water_drop</span> Leaf Wetness
+                </span>
+<span class="font-semibold font-label-mono">5.8 hrs</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">air</span> Wind (Avg)
+                </span>
+<span class="font-semibold font-label-mono">4.2 mph</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 bg-secondary-fixed/40 -mx-space-md -mb-space-md p-space-md rounded-b-2xl">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-[11px] uppercase tracking-wider text-on-secondary-fixed-variant font-semibold">Spread Level</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label-sm text-[11px] font-bold">
+                High
+              </span>
+</div>
+<p class="font-label-mono text-[11px] text-on-secondary-fixed-variant mt-1">7.4 Accum. DSV Units</p>
+</div>
+</div>
+<!-- Day 3: Thursday -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1 bg-secondary-container"></div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">Thu, May 16</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-mono text-[11px]">Day 3</span>
+</div>
+<div class="flex items-center gap-3 my-3">
+<div class="p-2.5 rounded-xl bg-surface-container-low text-tertiary">
+<span class="material-symbols-outlined text-[28px]">wb_sunny</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface font-bold">75° <span class="text-on-surface-variant font-normal text-body-sm">/ 53°</span></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Breezy &amp; Clear</span>
+</div>
+</div>
+<div class="space-y-2 py-2 text-on-surface font-body-sm text-body-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary">humidity_percentage</span> Humidity
+                </span>
+<span class="font-semibold font-label-mono">62%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">water_drop</span> Leaf Wetness
+                </span>
+<span class="font-semibold font-label-mono">3.1 hrs</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">air</span> Wind (Avg)
+                </span>
+<span class="font-semibold font-label-mono">7.5 mph</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 bg-secondary-fixed/30 -mx-space-md -mb-space-md p-space-md rounded-b-2xl">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-[11px] uppercase tracking-wider text-on-secondary-fixed-variant font-semibold">Spread Level</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold">
+                Moderate
+              </span>
+</div>
+<p class="font-label-mono text-[11px] text-on-secondary-fixed-variant mt-1">4.1 Accum. DSV Units</p>
+</div>
+</div>
+<!-- Day 4: Friday -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">Fri, May 17</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-mono text-[11px]">Day 4</span>
+</div>
+<div class="flex items-center gap-3 my-3">
+<div class="p-2.5 rounded-xl bg-surface-container-low text-primary">
+<span class="material-symbols-outlined text-[28px]">wb_sunny</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface font-bold">78° <span class="text-on-surface-variant font-normal text-body-sm">/ 52°</span></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Dry &amp; Sunny</span>
+</div>
+</div>
+<div class="space-y-2 py-2 text-on-surface font-body-sm text-body-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary">humidity_percentage</span> Humidity
+                </span>
+<span class="font-semibold font-label-mono">48%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">water_drop</span> Leaf Wetness
+                </span>
+<span class="font-semibold font-label-mono">1.2 hrs</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">air</span> Wind (Avg)
+                </span>
+<span class="font-semibold font-label-mono">6.0 mph</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 bg-primary-container/20 -mx-space-md -mb-space-md p-space-md rounded-b-2xl">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-[11px] uppercase tracking-wider text-primary font-semibold">Spread Level</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[11px] font-bold">
+                Low
+              </span>
+</div>
+<p class="font-label-mono text-[11px] text-primary font-medium mt-1">1.8 Accum. DSV Units</p>
+</div>
+</div>
+<!-- Day 5: Saturday -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">Sat, May 18</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-mono text-[11px]">Day 5</span>
+</div>
+<div class="flex items-center gap-3 my-3">
+<div class="p-2.5 rounded-xl bg-surface-container-low text-primary">
+<span class="material-symbols-outlined text-[28px]">wb_sunny</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface font-bold">76° <span class="text-text-on-surface-variant font-normal text-body-sm">/ 51°</span></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Warm Inland</span>
+</div>
+</div>
+<div class="space-y-2 py-2 text-on-surface font-body-sm text-body-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary">humidity_percentage</span> Humidity
+                </span>
+<span class="font-semibold font-label-mono">50%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">water_drop</span> Leaf Wetness
+                </span>
+<span class="font-semibold font-label-mono">1.5 hrs</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">air</span> Wind (Avg)
+                </span>
+<span class="font-semibold font-label-mono">4.9 mph</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 bg-primary-container/20 -mx-space-md -mb-space-md p-space-md rounded-b-2xl">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-[11px] uppercase tracking-wider text-primary font-semibold">Spread Level</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[11px] font-bold">
+                Low
+              </span>
+</div>
+<p class="font-label-mono text-[11px] text-primary font-medium mt-1">1.5 Accum. DSV Units</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Optimal Field Application Windows & Chemical Spray Planning -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Visual Timeline / Windows (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<div class="flex items-center gap-2">
+<span class="p-1.5 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[20px]">agriculture</span>
+</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Optimal Field Application Windows</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Automated green-band scheduling for bio-fungicide adherence</p>
+</div>
+<span class="inline-flex items-center gap-1 text-primary font-label-mono text-label-sm bg-primary/10 px-2.5 py-1 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Drift Risk: Low
+          </span>
+</div>
+<!-- 24-Hour Horizon Visual Timeline Bar -->
+<div class="bg-surface-container-low p-space-md rounded-xl space-y-3">
+<div class="flex justify-between items-center text-on-surface-variant font-label-mono text-label-sm">
+<span>Today 12:00 PM</span>
+<span>6:00 PM</span>
+<span>12:00 AM</span>
+<span>6:00 AM</span>
+<span>Tomorrow 12:00 PM</span>
+</div>
+<!-- Color segmented timeline representation -->
+<div class="relative w-full h-8 bg-surface-container rounded-lg flex overflow-hidden">
+<!-- 12pm - 3:30pm: Sub-optimal / high temp -->
+<div class="h-full bg-surface-container-high w-[18%] flex items-center justify-center text-[10px] text-on-surface-variant font-label-mono" title="Windy (8mph)">Marginal</div>
+<!-- 3:30pm - 6:30pm: PRIME OPTIMAL GREEN WINDOW -->
+<div class="h-full bg-primary-container text-on-primary font-label-sm text-[11px] font-bold w-[22%] flex items-center justify-center gap-1 shadow-inner cursor-pointer" title="Optimal Application Window: 3:30 PM - 6:30 PM">
+<span class="material-symbols-outlined text-[14px]">check</span> Prime Window
+            </div>
+<!-- 6:30pm - 8pm: Dew formation start -->
+<div class="h-full bg-secondary-fixed w-[12%] flex items-center justify-center text-[10px] text-on-secondary-fixed font-label-mono">Dew Rise</div>
+<!-- 8pm - 7am: Wet leaves / Night inversions (Avoid) -->
+<div class="h-full bg-surface-container-high w-[34%] flex items-center justify-center text-[10px] text-on-surface-variant font-label-mono">Night / Saturated Leaf</div>
+<!-- 7am - 12pm: Dry-out phase -->
+<div class="h-full bg-surface-container-low w-[14%] flex items-center justify-center text-[10px] text-on-surface-variant font-label-mono">Dry Out</div>
+</div>
+<div class="flex flex-wrap items-center gap-4 text-on-surface-variant font-label-mono text-[11px]">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded bg-primary-container"></span> Recommended (Fungicide / Biocontrol)
+            </div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded bg-secondary-fixed"></span> Sub-optimal / Wash-off Risk
+            </div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded bg-surface-container-high"></span> Prohibited (High Drift / Wet foliage)
+            </div>
+</div>
+</div>
+<!-- Featured Window Highlight Card -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-start gap-3">
+<span class="p-2.5 rounded-full bg-primary text-on-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">timer</span>
+</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Tuesday 3:30 PM – 6:30 PM</span>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-mono text-[11px] font-semibold">3 Hour Window</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Calm winds &lt; 4 mph • Foliar surface dry • Translocation completed before dusk dew fall.</p>
+</div>
+</div>
+<button class="shrink-0 px-4 py-2 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary/90 transition-all flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">event_available</span>
+            Log Schedule
+          </button>
+</div>
+</div>
+<!-- Regional Advisory Callout (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col justify-between">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="p-2 rounded-xl bg-secondary-fixed text-secondary">
+<span class="material-symbols-outlined text-[20px]">campaign</span>
+</span>
+<div>
+<span class="font-label-mono text-label-sm uppercase tracking-wider text-on-surface-variant">Regional Bio-Advisory</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">UC Davis Extension</h3>
+</div>
+</div>
+<span class="font-label-mono text-[11px] text-on-surface-variant">Monterey Cty #25-04</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-2">
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+<strong class="font-semibold text-secondary">Alert for Salinas &amp; Pajaro Valleys:</strong> Late night coastal marine incursions have lengthened leaf wetness periods past 7 hours. Early Blight spore counts in airborne traps have increased by <strong>34%</strong> across solanaceous blocks.
+            </p>
+<div class="pt-2 space-y-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_small</span>
+<span>Apply protectant copper hydroxide or FRAC 7/11 rotations before Thursday morning.</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_small</span>
+<span>Adjust overhead pivot timing to cease by 1:00 PM to ensure foliage dry-down.</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<a class="font-label-md text-label-md text-primary font-semibold hover:underline inline-flex items-center gap-1" href="#">
+            Read Full UC IPM Guideline
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<span class="font-label-mono text-[11px] text-on-surface-variant">Updated 3h ago</span>
+</div>
+</div>
+</div>
+<!-- Spore Dispersion Trajectory & Microclimate Map -->
+<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-2">
+<span class="p-1.5 rounded-lg bg-tertiary/10 text-tertiary">
+<span class="material-symbols-outlined text-[20px]">grain</span>
+</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Canopy Plume &amp; Dispersion Vector Simulation</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Predicted downwind spore trajectory based on Salinas micro-valley wind corridors</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-mono text-label-sm">Resolution: 50m In-Canopy</span>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">layers</span> Overlay Risk
+          </button>
+</div>
+</div>
+<!-- Map with data-location for automated API hook -->
+<div class="relative w-full h-80 rounded-xl overflow-hidden bg-surface-container-high shadow-inner">
+<div class="w-full h-full bg-cover bg-center" data-location="Salinas Valley, CA" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCGe5k3E2XSeFJEwoDTCj8xIJobUA19GwlEF-JemZYBz_fY9v84R44z_VLlE_Y1k7CzfdJqcCv6R4cbWVoKSJtQyPaTeq9Y4FwozLkewIQZyu73ZqZxHYun-eiGmDG1ZqX7SzjX7x7upWGBjov-Bdb3z8UuNeLzkJg1rzlKCg0tU1yyjda_RM8jDoDkkB3DtRWvHaUcY8gPWUNbqRnqO8QBEsrxAiAZqaaHeTThv7JxYmOcj0aewe2o')">
+<!-- Glassmorphic Map Inset Legend & Telemetry Overlay -->
+<div class="absolute bottom-4 left-4 p-space-md rounded-xl bg-surface-container-lowest/90 backdrop-blur-md shadow-md max-w-xs space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold">Salinas Sector 4-C</span>
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Primary Inoculum Hotspot: Row 24-38. Wind plume drift direction 112° (ESE).</p>
+<div class="flex items-center gap-2 pt-1 font-label-mono text-[11px] text-on-surface-variant">
+<span>Risk Boundary: 4.8 Acres</span>
+<span>•</span>
+<span>18 Host Blocks</span>
+</div>
+</div>
+<!-- Secondary HUD Pin on Map -->
+<div class="absolute top-6 right-6 p-2 rounded-xl bg-surface-container-lowest/95 backdrop-blur-md shadow-md text-on-surface flex items-center gap-2 font-label-mono text-label-sm">
+<span class="material-symbols-outlined text-tertiary text-[18px]">explore</span>
+<span>Wind Corridor: Salinas Marine Channel</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+    // Lightweight toggle for the location node dropdown
+    const nodeBtn = document.getElementById('node-menu-btn');
+    const nodeDropdown = document.getElementById('node-dropdown');
+    if (nodeBtn && nodeDropdown) {
+      nodeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        nodeDropdown.classList.toggle('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        if (!nodeDropdown.contains(e.target) && !nodeBtn.contains(e.target)) {
+          nodeDropdown.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</div>
+</main>
+<footer class="w-full bg-surface-container-lowest text-on-surface-variant border-t border-surface-container-high/60">
+<div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop py-space-lg">
+<div class="flex flex-col md:flex-row items-center justify-between gap-space-md text-center md:text-left">
+<div class="flex items-center gap-2 text-on-surface font-headline-sm text-label-md">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>CropDoc Diagnostics</span>
+<span class="text-on-surface-variant text-label-sm font-normal">• Precision Agronomy Engine</span>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-x-space-lg gap-y-2">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="disease-library" href="#">Disease Compendium</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="weather-and-risk" href="#">Spread Models</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="treatment-and-plan" href="#">Treatment Protocols</a>
+</div>
+<p class="font-body-sm text-label-sm text-on-surface-variant">© 2025 CropDoc. Clinical field decision support.</p>
+</div>
+</div>
+</footer>
+</body></html>

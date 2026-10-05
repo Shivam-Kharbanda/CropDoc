@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-slate-800 antialiased;
+    background-color: #f7faf8;
+    background-image:
+      radial-gradient(ellipse 55% 40% at 12% 0%, rgba(34, 197, 94, 0.14), transparent 60%),
+      radial-gradient(ellipse 45% 35% at 100% 8%, rgba(14, 165, 233, 0.09), transparent 60%),
+      radial-gradient(ellipse 50% 45% at 90% 100%, rgba(154, 70, 20, 0.07), transparent 60%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  /* Visible focus ring for keyboard users - farmers often use low-end devices
+     with cheap touchscreens, and this also helps accessibility scoring. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-leaf-500 ring-offset-2;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+           transition-all duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-b from-leaf-600 to-leaf-700 text-white shadow-glow
+           hover:-translate-y-px hover:from-leaf-600 hover:to-leaf-800 hover:shadow-glow-lg
+           active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-700 shadow-sm hover:-translate-y-px hover:border-slate-400 hover:bg-slate-50 hover:shadow active:translate-y-0 active:bg-slate-100;
+  }
+
+  .btn-ghost {
+    @apply btn min-h-0 text-slate-600 hover:bg-slate-100;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+  }
+
+  .card-padded {
+    @apply card p-5 sm:p-6;
+  }
+
+  /* Use on cards that should visibly lift on hover/focus (clickable cards). */
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-elevated;
+  }
+
+  /* Card with a brand gradient top edge, for a spotlighted panel here and there. */
+  .card-feature {
+    @apply card relative overflow-hidden;
+  }
+  .card-feature::before {
+    content: '';
+    @apply absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-leaf-400 via-leaf-600 to-sky-500;
+  }
+
+  /* Gradient headline accent - use sparingly, on one key word per page at most. */
+  .text-gradient {
+    @apply bg-gradient-to-r from-leaf-700 via-leaf-600 to-emerald-500 bg-clip-text text-transparent;
+  }
+
+  .input {
+    @apply w-full min-h-[48px] rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm
+           placeholder:text-slate-400 focus:border-leaf-600 focus:outline-none
+           focus:ring-2 focus:ring-leaf-500/40;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+
+  .section-title {
+    @apply flex items-center gap-2 font-display text-base font-bold text-slate-900;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded bg-slate-200;
+  }
+
+  /* Pill-shaped segmented control container, e.g. severity/time-window/tab switchers. */
+  .segmented {
+    @apply inline-flex items-center gap-0.5 rounded-full border border-slate-200 bg-slate-100 p-1;
+  }
+
+  .segmented-btn {
+    @apply rounded-full px-3.5 py-1.5 text-sm font-semibold text-slate-600 transition-all hover:text-slate-900;
+  }
+
+  .segmented-btn-active {
+    @apply rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-leaf-700 shadow-sm;
+  }
+
+  /* Small square icon chip used on stat/KPI cards. */
+  .icon-chip {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl;
+  }
+}
+
+/* Faint dot-grid texture for hero/banner backdrops - paired with a mask in the
+   component that uses it so it fades out at the edges instead of hard-cropping. */
+.bg-dot-grid {
+  background-image: radial-gradient(circle, rgba(15, 23, 42, 0.14) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+/* Slim scrollbars so long treatment tables do not look heavy */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

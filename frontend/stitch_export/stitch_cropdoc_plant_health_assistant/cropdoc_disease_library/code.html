@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"outline-variant":"#becabc","on-primary-container":"#d3ffd5","on-tertiary-container":"#c5fff7","surface-dim":"#d2d9f4","secondary-container":"#fd925b","inverse-primary":"#79db8d","surface":"#faf8ff","on-error-container":"#93000a","surface-container-low":"#f2f3ff","surface-container-lowest":"#ffffff","on-tertiary":"#ffffff","inverse-surface":"#283044","on-primary":"#ffffff","outline":"#6f7a6e","surface-container-highest":"#dae2fd","on-error":"#ffffff","surface-variant":"#dae2fd","surface-container-high":"#e2e7ff","error-container":"#ffdad6","surface-bright":"#faf8ff","on-background":"#131b2e","on-surface-variant":"#3f493f","tertiary-fixed":"#9cf2e8","error":"#ba1a1a","background":"#faf8ff","tertiary-fixed-dim":"#80d5cb","on-secondary":"#ffffff","primary-container":"#15803d","tertiary-container":"#1b7c74","primary-fixed":"#95f8a7","inverse-on-surface":"#eef0ff","tertiary":"#00625b","on-secondary-fixed":"#341000","on-primary-fixed-variant":"#005323","on-primary-fixed":"#00210a","secondary-fixed-dim":"#ffb693","on-tertiary-fixed":"#00201d","on-secondary-container":"#712c00","on-surface":"#131b2e","primary":"#00652c","primary-fixed-dim":"#79db8d","surface-container":"#eaedff","secondary-fixed":"#ffdbcb","secondary":"#9a4614","surface-tint":"#006d30","on-secondary-fixed-variant":"#7a3000","on-tertiary-fixed-variant":"#00504a"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-2xl":"3rem","space-md":"1rem","gutter-tablet":"1.5rem","gutter-desktop":"2rem","margin-desktop":"3rem","gutter":"1rem","space-xs":"0.25rem","space-lg":"1.5rem","margin":"1rem","space-xl":"2rem","margin-tablet":"2rem"},"fontFamily":{"body-md":["Inter"],"headline-sm":["Plus Jakarta Sans"],"label-sm":["Inter"],"metric-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"display":["Plus Jakarta Sans"],"label-md":["Inter"],"headline-lg":["Plus Jakarta Sans"],"display-mobile":["Plus Jakarta Sans"],"label-mono":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"body-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"metric-xl":["Plus Jakarta Sans"]},"fontSize":{"body-md":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"600"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"metric-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-sm":["14px",{"lineHeight":"20px","letterSpacing":"0.005em","fontWeight":"400"}],"display":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"800"}],"label-md":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"700"}],"display-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"800"}],"label-mono":["13px",{"lineHeight":"18px","letterSpacing":"0.03em","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-lg":["18px",{"lineHeight":"28px","letterSpacing":"-0.005em","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"metric-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.03em","fontWeight":"800"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop"><div class="h-20 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md shrink-0"><a class="flex items-center gap-space-sm" data-path="scan-and-detect" href="#"><img alt="CropDoc Emblem Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA52OGrrS2TqxyXAIAiDGbVsz-z17jywsC3uumUx-_UDCIXZnQacK2PLZz_xvItA6KFlki-RXGGtWZDJYvH_2ZjpLw1cOLyHloGm4zWvp6AGzMHA6xhQZSvcOOpyTo_R9YRwdlXr7mhGhWfsLcylk0zTX9g_TGIrS0mT8OVLW7AV_DuhYRr3ZS7zxeLWv8fOHh1KAUinJrGM8arLWe2CrWjDAGL59AXg6AvmsOMwA4e89uFE7_FGHv4"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">CropDoc</span><span class="font-label-mono text-label-mono text-primary font-semibold tracking-wider uppercase text-[10px] leading-tight">Clinical Agronomy</span></div></a><span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">AI Field Health</span></div><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm rounded-lg"><a class="px-3 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg" data-path="scan-and-detect" href="#">Scan &amp; Detect</a><a class="px-3 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg" data-path="dashboard" href="#">Dashboard</a><a class="px-3 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg" data-path="scan-history" href="#">Scan History</a><a aria-current="page" class="px-3 py-2 transition-colors bg-primary-container text-on-primary-container font-headline-sm rounded-lg" data-path="disease-library" href="#">Disease Library</a><a class="px-3 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg" data-path="weather-and-spread-risk" href="#">Weather &amp; Spread Risk</a></nav><div class="flex items-center gap-space-sm sm:gap-space-md shrink-0"><div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-tertiary">near_me</span><span class="font-label-sm text-label-sm">Salinas Valley, CA • 68°F Partly Cloudy</span></div><span class="inline-flex items-center px-2 py-1 rounded-full bg-surface-container-high text-on-surface font-label-mono text-label-mono"><span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span>Field Node 04</span><button aria-label="Notifications" class="relative p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button><div class="relative group"><button class="flex items-center gap-space-sm pl-1 pr-2 py-1 rounded-full hover:bg-surface-container transition-all" type="button"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDimdBfdIWn4lQN9JOUiYaDIhmjfgqi3Y3_HFALAEzSNIH8zIdIjtDB2dDfGZFfKIg3-pZ2VBy_yvBP-ldjVpFcYY7TeT7LUHAfOZU-Qw5PK_urKmoFUbpZgJHiiBnBy4kE_4vXUWuQimoBBZIyZxTKw1mb57TYmQILjtQgarUhS3YtldrRdqHG86kWv8gxFQj8PW3mSLwjZGzGWb4lktTcrIUig54RDpdztB3t2EiiLApc76msZQ9a"/><div class="hidden sm:flex flex-col text-left"><span class="font-headline-sm text-label-md text-on-surface leading-tight">Sarah Lin</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Lead Agronomist</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span></button><div class="absolute right-0 top-full mt-2 w-56 rounded-xl bg-surface-container-lowest shadow-[0_12px_32px_-4px_rgba(15,23,42,0.16)] py-2 hidden group-hover:block group-focus-within:block z-50"><div class="px-4 py-2 border-b border-surface-container-high"><p class="font-label-sm text-label-sm text-on-surface font-bold">Salinas Experimental Station</p><p class="font-label-mono text-label-mono text-on-surface-variant text-[11px]">Guest Mode: Certified Pro</p></div><a class="flex items-center px-4 py-2 font-label-md text-label-md text-on-surface hover:bg-surface-container transition-colors" data-path="user-profile-and-settings" href="#"><span class="material-symbols-outlined mr-2 text-[18px] text-on-surface-variant">person</span>Profile &amp; Settings</a><a class="flex items-center px-4 py-2 font-label-md text-label-md text-on-surface hover:bg-surface-container transition-colors" data-path="farm-selector" href="#"><span class="material-symbols-outlined mr-2 text-[18px] text-on-surface-variant">swap_horiz</span>Switch Farm</a><div class="my-1 border-t border-surface-container-high"></div><a class="flex items-center px-4 py-2 font-label-md text-label-md text-error hover:bg-error-container hover:text-on-error-container transition-colors" data-path="sign-out" href="#"><span class="material-symbols-outlined mr-2 text-[18px]">logout</span>Sign Out</a></div></div></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-200px)]"><div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop pt-space-md"><aside class="w-full rounded-xl bg-secondary-fixed text-on-secondary-fixed p-space-md flex items-start justify-between gap-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] mb-space-lg"><div class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-[20px] text-secondary mt-0.5 shrink-0">warning</span><div><p class="font-headline-sm text-headline-sm text-on-secondary-fixed">Field Advisory: Elevated Late Blight Risk</p><p class="font-body-sm text-body-sm text-on-secondary-fixed-variant">Coastal valley sensors report 84% relative humidity. Recommended preventive scouting within next 24 hours.</p></div></div><button aria-label="Dismiss alert" class="p-1 text-on-secondary-fixed hover:bg-secondary-container hover:text-on-secondary-container rounded-lg transition-colors shrink-0" onclick="this.parentElement.remove()" type="button"><span class="material-symbols-outlined text-[18px]">close</span></button></aside></div><div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop pb-space-2xl"><div class="flex flex-col w-full">
+<!-- Explorer Header Section -->
+<section class="relative w-full rounded-2xl bg-surface-container-low p-space-lg md:p-space-xl overflow-hidden shadow-sm">
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+<div class="absolute right-1/4 -bottom-20 w-64 h-64 rounded-full bg-secondary-container/10 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-space-md max-w-4xl">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label-mono text-label-mono uppercase tracking-wider">Clinical Index • ISO 11783 Validated</span>
+<span class="flex items-center gap-1 font-label-mono text-label-mono text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Updated Today
+        </span>
+</div>
+<div>
+<h1 class="font-display text-display text-on-surface tracking-tight">Crop Disease &amp; Pathology Compendium</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2 max-w-3xl leading-relaxed">
+          Searchable diagnostic reference for 120+ common agricultural blights, wilts, viruses, and physiological disorders calibrated for high-precision field inspection.
+        </p>
+</div>
+<!-- Search Input Toolbar -->
+<div class="relative mt-space-sm w-full">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant text-[24px]">search</span>
+<input class="w-full h-14 pl-12 pr-28 rounded-xl bg-surface-container-lowest text-on-surface font-body-md placeholder:text-on-surface-variant/70 shadow-sm focus:outline-none focus:bg-surface-bright transition-all" id="compendium-search" placeholder="Search by disease name, scientific pathogen, or crop (e.g., Early Blight, Alternaria, Tomato)..." type="text"/>
+<button class="absolute right-3 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-colors" onclick="document.getElementById('compendium-search').value=''; applyFilters();" type="button">
+            Clear
+          </button>
+</div>
+</div>
+<!-- Crop Filter Chips -->
+<div class="flex flex-col gap-space-xs mt-space-xs">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider text-[11px]">Primary Crop Family</span>
+<div class="flex flex-wrap items-center gap-2" id="crop-filters">
+<button class="crop-btn active-chip px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary text-on-primary transition-all shadow-sm" data-crop="all" onclick="selectCropFilter(this)" type="button">All Crops (124)</button>
+<button class="crop-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all shadow-sm" data-crop="tomatoes" onclick="selectCropFilter(this)" type="button">Tomatoes (28)</button>
+<button class="crop-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all shadow-sm" data-crop="peppers" onclick="selectCropFilter(this)" type="button">Peppers (19)</button>
+<button class="crop-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all shadow-sm" data-crop="potatoes" onclick="selectCropFilter(this)" type="button">Potatoes (22)</button>
+<button class="crop-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all shadow-sm" data-crop="cucurbits" onclick="selectCropFilter(this)" type="button">Cucurbits (18)</button>
+<button class="crop-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all shadow-sm" data-crop="brassicas" onclick="selectCropFilter(this)" type="button">Brassicas (15)</button>
+<button class="crop-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all shadow-sm" data-crop="berries" onclick="selectCropFilter(this)" type="button">Berries (22)</button>
+</div>
+</div>
+<!-- Pathogen Filter Pills -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider text-[11px]">Etiological Vector / Pathogen Type</span>
+<div class="flex flex-wrap items-center gap-2" id="pathogen-filters">
+<button class="path-btn active-pill px-3 py-1 rounded-full font-label-sm text-label-sm bg-inverse-surface text-inverse-on-surface transition-all" data-pathogen="all" onclick="selectPathogenFilter(this)" type="button">All Types</button>
+<button class="path-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" data-pathogen="fungal" onclick="selectPathogenFilter(this)" type="button">Fungal</button>
+<button class="path-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" data-pathogen="bacterial" onclick="selectPathogenFilter(this)" type="button">Bacterial</button>
+<button class="path-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" data-pathogen="viral" onclick="selectPathogenFilter(this)" type="button">Viral</button>
+<button class="path-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" data-pathogen="oomycete" onclick="selectPathogenFilter(this)" type="button">Oomycete</button>
+<button class="path-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" data-pathogen="nematode" onclick="selectPathogenFilter(this)" type="button">Nematode</button>
+<button class="path-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" data-pathogen="abiotic" onclick="selectPathogenFilter(this)" type="button">Abiotic</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Interactive Pathology Deep Dive Section -->
+<section class="mt-space-xl w-full rounded-2xl bg-surface-container-lowest p-space-lg md:p-space-xl shadow-md">
+<div class="flex flex-col lg:flex-row gap-space-xl items-start">
+<!-- Left Column: Taxonomic Details & Visual Identification -->
+<div class="w-full lg:w-5/12 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Focus Case Study
+          </span>
+<span class="font-label-mono text-label-mono text-on-surface-variant text-[12px]">Index: AS-SOL-092</span>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Deep Dive: Early Blight (Alternaria solani) in Solanaceae</h2>
+<div class="flex items-center gap-2 mt-1 font-label-mono text-label-mono text-tertiary">
+<span>Phylum Ascomycota</span>
+<span>•</span>
+<span>Family Pleosporaceae</span>
+</div>
+</div>
+<!-- Macro Inspection Plate -->
+<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close-up clinical macro photography of a Solanum lycopersicum leaf exhibiting Early Blight caused by Alternaria solani. Clear dark concentric rings forming target-board bullseye patterns on the leaf surface, surrounded by bright yellow chlorotic halos in bright morning daylight with vivid botanical detail and crisp leaf veins." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2-41bB5hTqfJPU7aRNoRf9zXr6jkAOhaOTRg8IovGsyB621SYaqFISzMBIfqjB8XmN99m0h9UCWRY9rkz0WHJkc7n_zb3q5QoqlNRGG165MZcyFAeZl1eHGlAlhu0WTOjr9NFV1-3X840ZfGl0C_kJwtQrq5-4BzSVm27N5He7vGn22FvUZJmuKnrx3HigAB7c2nrFMqpPcc6TUOIK1NJue4U8TCJWTiG_VUFh7JGLg7EY_7w70pl"/>
+<div class="absolute bottom-3 left-3 right-3 p-3 rounded-lg bg-inverse-surface/85 backdrop-blur-md text-inverse-on-surface flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-inverse-primary text-[20px]">biotech</span>
+<span class="font-label-sm text-label-sm">Conidiophore spore chains detected</span>
+</div>
+<span class="font-label-mono text-label-mono text-inverse-primary text-[11px]">40x Field Optic</span>
+</div>
+</div>
+<!-- Environmental & Spread Conditions -->
+<div class="rounded-xl bg-surface-container-low p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center gap-2 text-on-surface font-headline-sm text-headline-sm">
+<span class="material-symbols-outlined text-tertiary text-[20px]">thermostat</span>
+<span>Favorable Climatic Window</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Temperatures between 75°F–85°F (24°C–29°C), prolonged leaf wetness, high relative humidity (&gt;80%), and repeated dew or overhead sprinkler irrigation.
+          </p>
+<div class="grid grid-cols-2 gap-2 pt-2">
+<div class="p-2 rounded-lg bg-surface-container-lowest">
+<span class="block font-label-mono text-label-mono text-on-surface-variant text-[11px]">Incubation Period</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">48–72 Hours</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-lowest">
+<span class="block font-label-mono text-label-mono text-on-surface-variant text-[11px]">Overwintering Host</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Crop Debris / Seed</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Live Severity Calibrator & Clinical Remediation -->
+<div class="w-full lg:w-7/12 flex flex-col gap-space-lg">
+<!-- Interactive Severity Selector Module -->
+<div class="rounded-xl bg-surface-container-low p-space-md md:p-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Field Severity Staging Selector</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Adjust observed canopy foliage penetration to tune treatment protocol in real-time:</p>
+</div>
+<span class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold" id="severity-live-badge">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Moderate (15–35%)
+            </span>
+</div>
+<div class="grid grid-cols-3 gap-2 sm:gap-3" id="severity-buttons">
+<button class="flex flex-col items-center justify-center p-3 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-all" id="sev-btn-mild" onclick="setSeverity('mild')" type="button">
+<span class="font-headline-sm text-headline-sm">Mild</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant text-[12px]">&lt;15% Canopy</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 rounded-xl bg-primary text-on-primary shadow-sm transition-all" id="sev-btn-moderate" onclick="setSeverity('moderate')" type="button">
+<span class="font-headline-sm text-headline-sm">Moderate</span>
+<span class="font-label-mono text-label-mono text-on-primary-container text-[12px]">15–35% Canopy</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-all" id="sev-btn-severe" onclick="setSeverity('severe')" type="button">
+<span class="font-headline-sm text-headline-sm">Severe</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant text-[12px]">35%+ Canopy</span>
+</button>
+</div>
+<!-- Dynamic Treatment Callout Card -->
+<div class="rounded-xl bg-secondary-fixed text-on-secondary-fixed p-space-md transition-all" id="treatment-card">
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[24px] text-secondary mt-0.5 shrink-0" id="treatment-icon">medical_services</span>
+<div class="flex flex-col gap-1 w-full">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-secondary-fixed" id="treatment-title">Moderate Infection Protocol (Threshold Action)</span>
+<span class="font-label-mono text-label-mono px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[11px]" id="treatment-tag">FRAC Class Rotation</span>
+</div>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant leading-relaxed" id="treatment-desc">
+                  Bio-fungicide rotation (Bacillus amyloliquefaciens strain D747), combined with Chlorothalonil protectant application on 7-day cadence. Restrict overhead fertigation to dawn hours to promote rapid canopy drying.
+                </p>
+<div class="flex flex-wrap items-center gap-2 mt-2 pt-2">
+<span class="font-label-mono text-label-mono text-on-secondary-fixed text-[12px] font-semibold">Recommended Chemical / Biological:</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface font-label-mono text-label-mono text-[11px]" id="treatment-chem-1">B. amyloliquefaciens</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface font-label-mono text-label-mono text-[11px]" id="treatment-chem-2">Chlorothalonil (Bravo WeatherStik)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Morphology & Diagnostic Markers -->
+<div class="flex flex-col gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Key Symptoms &amp; Diagnostic Morphology</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Circular brown to black target-board bullseye spots, dark concentric rings, yellow chlorotic halo. Starts on senescence lower leaves, progresses upward under warm humid conditions. Lesions may coalesce, leading to total leaf collapse and sunscald vulnerability on fruit.
+          </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm mt-2">
+<div class="p-space-sm rounded-xl bg-surface-container-low flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5 shrink-0">check_circle</span>
+<div>
+<span class="block font-headline-sm text-label-md text-on-surface">Bullseye Target Pattern</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Concentric fungal ridges distinguishable with 10x hand lens.</span>
+</div>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5 shrink-0">check_circle</span>
+<div>
+<span class="block font-headline-sm text-label-md text-on-surface">Basal-to-Apical Gradient</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Ascending leaf trajectory; older canopy foliage compromised first.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Tray -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<button class="h-12 px-6 rounded-xl bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label-md text-label-md flex items-center gap-2 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span>Download Field Prescription (PDF)</span>
+</button>
+<button class="h-12 px-4 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">camera</span>
+<span>Verify Live With Scanner</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section Divider / Catalog Header -->
+<div class="mt-space-2xl mb-space-md flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-mono text-label-mono text-primary font-bold uppercase tracking-wider">Diagnostic Archive</span>
+<span class="text-on-surface-variant">•</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant" id="catalog-count-label">Showing 8 of 124 Diseases</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Browsable Disease Catalog</h2>
+</div>
+<!-- Quick Sort Selection -->
+<div class="flex items-center gap-2 self-start md:self-auto">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sort by:</span>
+<select class="h-10 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm focus:outline-none cursor-pointer">
+<option>Agronomic Severity (High to Low)</option>
+<option>Pathogen Class (A to Z)</option>
+<option>Host Crop Popularity</option>
+<option>Recently Logged in Salinas Valley</option>
+</select>
+</div>
+</div>
+<!-- Disease Catalog Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md" id="disease-grid">
+<!-- Card 1: Tomato Early Blight -->
+<article class="disease-card flex flex-col rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all overflow-hidden" data-crop="tomatoes potatoes" data-name="Tomato Early Blight Alternaria solani" data-pathogen="fungal">
+<div class="relative w-full h-44 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" data-alt="Agronomic photograph of tomato foliage infected with early blight caused by Alternaria solani showing dark spots with concentric circles surrounded by chlorotic yellow halos under bright natural farm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnfSkjWI8w_tNddQFQ2Yv-blJfLyT76uQgPihbGE-7tFRTUHkddQgi14LIRdN-KnrzuUJO69Ei95SCKMpaon8Yj7e8e9qlYkhbhtAx59a5vcTELjQljYv_KRSqgH41sKjXZQL8BPD-6A9m2Q_Eo9ohXjtESfkVg8M_q_1FtjuHHL27Yh6t8RLrLkgjIk0LOE2otIghY_wNPZAhAxnajDG4pHWzva-1MhEl0Nebq-jQsC4TJ5P8r5Pc"/>
+<div class="absolute top-2.5 left-2.5">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-label-sm text-label-sm font-semibold shadow-sm">
+            Solanaceae
+          </span>
+</div>
+<div class="absolute top-2.5 right-2.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-mono text-label-mono text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Mod Risk
+          </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono text-[11px]">Fungal</span>
+<span class="text-on-surface-variant font-label-mono text-label-mono text-[11px]">Wind • Rain Splash</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Tomato Early Blight</h3>
+<p class="font-label-mono text-label-mono text-primary text-[12px]">Alternaria solani</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">
+            Target-board necrotic rings surrounded by distinct yellow halos on lower vegetative tiers.
+          </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tomatoes, Potatoes</span>
+<button class="h-9 px-3 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm text-on-surface transition-colors flex items-center gap-1" onclick="openDrawer('Tomato Early Blight', 'Alternaria solani', 'Fungal', 'Moderate')" type="button">
+<span>Guide</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2: Tomato Late Blight -->
+<article class="disease-card flex flex-col rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all overflow-hidden" data-crop="tomatoes potatoes" data-name="Tomato Late Blight Phytophthora infestans" data-pathogen="oomycete">
+<div class="relative w-full h-44 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" data-alt="Agronomic photograph of tomato leaf devastated by Late Blight Phytophthora infestans showing dark water-soaked lesions with white fuzzy mold sporulation on the underside in damp humid conditions." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAwj8dQsAx7mN4WKF3LxhtSh3QSOS5uclpfNsPbqw3aSQlWUGYmsQUfRD37Pw0C2FR8thC2HeNrax634q_I22bQ448nbJvP9VXg9loFF2FPJlPl88wqB0qSHEbDoi278j4nOKGzErxQSiqQnsoI0SGykDbLUQkjenAyq-SY3GWAT582kLqZdFHofwOCCKOKsDx_dZYsmaDOjvDMESCHjoV_DqepW6cndEhrBiG1sdayP0QzSz0VdDd"/>
+<div class="absolute top-2.5 left-2.5">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-label-sm text-label-sm font-semibold shadow-sm">
+            Solanaceae
+          </span>
+</div>
+<div class="absolute top-2.5 right-2.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Severe Risk
+          </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono text-[11px]">Oomycete</span>
+<span class="text-on-surface-variant font-label-mono text-label-mono text-[11px]">Airborne Spores</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Tomato Late Blight</h3>
+<p class="font-label-mono text-label-mono text-primary text-[12px]">Phytophthora infestans</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">
+            Rapid water-soaked lesions turning greasy purple-brown with white sporulation on leaf underside.
+          </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tomatoes, Potatoes</span>
+<button class="h-9 px-3 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm text-on-surface transition-colors flex items-center gap-1" onclick="openDrawer('Tomato Late Blight', 'Phytophthora infestans', 'Oomycete', 'Severe')" type="button">
+<span>Guide</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3: Bacterial Leaf Spot -->
+<article class="disease-card flex flex-col rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all overflow-hidden" data-crop="peppers tomatoes" data-name="Bacterial Leaf Spot Xanthomonas campestris pv vesicatoria" data-pathogen="bacterial">
+<div class="relative w-full h-44 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" data-alt="Agronomic photograph of bell pepper foliage infected with Bacterial Leaf Spot Xanthomonas campestris showing small dark angular water-soaked lesions that dry up and turn brown on green leaves in midday sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIqwHkO4DeZThRpiQ1GGuyKxgiV8rGhOZnQR5RzqlNe11n9VH71o3kB3HIGflyYCdxafxQceyfVmCrU7S80ZMTYTiQ5MI4sfkEGk4E5_XscGw7SAyAS5hu3fX1FgFagXpm2Uci_0q6R3M1CWFSpSwYJLWP6hUPzkO8BAHJI4XH5gVDQdCEPbWGFxGuC2PxPwYfSuQM5U98lakbj72W3i75aGGvNkim7XkSYGyxmN22moSDouamLvJ6"/>
+<div class="absolute top-2.5 left-2.5">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-label-sm text-label-sm font-semibold shadow-sm">
+            Peppers &amp; Tomatoes
+          </span>
+</div>
+<div class="absolute top-2.5 right-2.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-mono text-label-mono text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Mod Risk
+          </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono text-[11px]">Bacterial</span>
+<span class="text-on-surface-variant font-label-mono text-label-mono text-[11px]">Seed • Water Splatter</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Bacterial Leaf Spot</h3>
+<p class="font-label-mono text-label-mono text-primary text-[12px]">Xanthomonas spp.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">
+            Small circular to angular water-soaked spots with raised blisters on pepper leaves and fruit.
+          </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Peppers, Tomatoes</span>
+<button class="h-9 px-3 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm text-on-surface transition-colors flex items-center gap-1" onclick="openDrawer('Bacterial Leaf Spot', 'Xanthomonas spp.', 'Bacterial', 'Moderate')" type="button">
+<span>Guide</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 4: Powdery Mildew -->
+<article class="disease-card flex flex-col rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all overflow-hidden" data-crop="cucurbits" data-name="Powdery Mildew Podosphaera xanthii Cucurbits" data-pathogen="fungal">
+<div class="relative w-full h-44 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" data-alt="Agronomic photograph of zucchini squash leaf afflicted with Powdery Mildew Podosphaera xanthii displaying chalky white talcum powder-like fungal patches spreading over wide green textured leaves." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZTcf8Ptz_R4LnhzThha714MMQlYLbSCH5wG5URIGCCvfgUBC6-NhLaR_zIp9oOt4aODF6OB2-zTxa4gBBapOdDDkEt_jk1KTRqXdztAncocAT1PNUaH7hm-xSSwkalWcexMo0f_ouerGgSVR17KFmmjSW_h0YcYbxwdFoV1K-3OyCyMbzXZ-y7m47J01uM5Q9ScYO_iGWHhh_hQ3i8cbF1H5KidsC03LT07Tn7KYgk0CRvQ6TB_Hk"/>
+<div class="absolute top-2.5 left-2.5">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-label-sm text-label-sm font-semibold shadow-sm">
+            Cucurbits
+          </span>
+</div>
+<div class="absolute top-2.5 right-2.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-mono text-label-mono text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Mild / Mod
+          </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono text-[11px]">Fungal</span>
+<span class="text-on-surface-variant font-label-mono text-label-mono text-[11px]">Wind Currents</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Powdery Mildew</h3>
+<p class="font-label-mono text-label-mono text-primary text-[12px]">Podosphaera xanthii</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">
+            White talcum-powder-like patches coating upper surface of cucumber, squash, and melon leaves.
+          </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Melons, Squash, Cucumbers</span>
+<button class="h-9 px-3 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm text-on-surface transition-colors flex items-center gap-1" onclick="openDrawer('Powdery Mildew', 'Podosphaera xanthii', 'Fungal', 'Mild')" type="button">
+<span>Guide</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 5: Fusarium Wilt -->
+<article class="disease-card flex flex-col rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all overflow-hidden" data-crop="tomatoes" data-name="Fusarium Wilt Fusarium oxysporum Vascular" data-pathogen="fungal">
+<div class="relative w-full h-44 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" data-alt="Agronomic photograph of tomato plant infected with Fusarium oxysporum showing asymmetric one-sided yellowing of branches and vascular browning inside split stem tissue under agricultural diagnostic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaeSPSJwu1paN2kpjd-Zzqtc6D5RLzMMcBLq6KqpE7JahxACFmz8hKl_lUdmGjMxvuxws2aRXBrtbBBSMPYuE--kM41TuhQdqK1PjuRhkcZlLJtK2SvE53kN-Wz3FMdWNYuNCL9FTHQ7SfueGhrtZhX8cCLNZdZY855hPgkidiyvgqrE-JNJPKZsEvNmnwYMerKsKE9R_zBf9oVehjCH0T7lemD_64NZx-dFhUZk25JdWsyNYnnB2G"/>
+<div class="absolute top-2.5 left-2.5">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-label-sm text-label-sm font-semibold shadow-sm">
+            Vascular System
+          </span>
+</div>
+<div class="absolute top-2.5 right-2.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Severe Risk
+          </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono text-[11px]">Fungal</span>
+<span class="text-on-surface-variant font-label-mono text-label-mono text-[11px]">Soilborne • Roots</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Fusarium Wilt</h3>
+<p class="font-label-mono text-label-mono text-primary text-[12px]">Fusarium oxysporum</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">
+            Golden yellowing often isolated to one side of the plant, accompanied by severe xylem browning.
+          </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tomatoes, Legumes</span>
+<button class="h-9 px-3 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm text-on-surface transition-colors flex items-center gap-1" onclick="openDrawer('Fusarium Wilt', 'Fusarium oxysporum', 'Fungal', 'Severe')" type="button">
+<span>Guide</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 6: Tomato Yellow Leaf Curl Virus -->
+<article class="disease-card flex flex-col rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all overflow-hidden" data-crop="tomatoes" data-name="Tomato Yellow Leaf Curl Virus TYLCV Begomovirus" data-pathogen="viral">
+<div class="relative w-full h-44 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" data-alt="Agronomic photograph of tomato terminal shoots infected with Tomato Yellow Leaf Curl Virus TYLCV displaying severe upward leaf curling, cupping, yellow interveinal chlorosis, and stunted bushy growth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNFv7FS9XbG4cVEo13CLxJk_arkL02CpXmKv6K1SAqjAsid_fgFUqhlMebdDrHdzwSUXJEp4cgNLpj3HzldxHRDOQuEjl6dBYdpY37hQvM5z5XVZeiUv4lMgA_VR9UiXcC2c-34nW_WyDZS_voh4JAP8Em1cl4J3qitkF8kdE4FimvZGtWTcYTDWIqYVEv613Cj-YvX7exVXUCejblovHsAWLWEiIVA9oMXqbYcx1uYzCBj8cxikCs"/>
+<div class="absolute top-2.5 left-2.5">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-label-sm text-label-sm font-semibold shadow-sm">
+            Solanaceae
+          </span>
+</div>
+<div class="absolute top-2.5 right-2.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> High Risk
+          </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono text-[11px]">Viral</span>
+<span class="text-on-surface-variant font-label-mono text-label-mono text-[11px]">Bemisia tabaci (Whitefly)</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Tomato Yellow Leaf Curl</h3>
+<p class="font-label-mono text-label-mono text-primary text-[12px]">TYLCV (Begomovirus)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">
+            Extreme upward cupping, dwarfed leaf margins, pronounced floral abscission preventing fruit set.
+          </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tomatoes, Peppers</span>
+<button class="h-9 px-3 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm text-on-surface transition-colors flex items-center gap-1" onclick="openDrawer('Tomato Yellow Leaf Curl', 'TYLCV', 'Viral', 'Severe')" type="button">
+<span>Guide</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 7: Corn Common Rust -->
+<article class="disease-card flex flex-col rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all overflow-hidden" data-crop="all" data-name="Corn Common Rust Puccinia sorghi Fungal" data-pathogen="fungal">
+<div class="relative w-full h-44 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" data-alt="Agronomic photograph of Zea mays sweet corn blade speckled with cinnamon-brown powdery pustules of Common Rust Puccinia sorghi erupting through both upper and lower epidermal leaf surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpr57QXHPXeRINQosIxC6Y8b4In8OPhPgz3OLxmG2A39TKZxCjRjqKwv_G-fahsMVA04VeFgr6jnM1ODaSh06vTH2zjHUrminOBD8Wj3mOI7gt52MHt7JQQLq-IZd_8Bz6lE5a03GdQfC_W1K2VPIYfe0-_B_2wFueck4uX2DuNqtDbg9Ef7I0mZena4qG29ezyom5YKtYOxgpaBPqCyujeEi-bo4dv29XPHYMcUqCKllx5u1WkmXy"/>
+<div class="absolute top-2.5 left-2.5">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-label-sm text-label-sm font-semibold shadow-sm">
+            Poaceae / Cereals
+          </span>
+</div>
+<div class="absolute top-2.5 right-2.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-mono text-label-mono text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Mod Risk
+          </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono text-[11px]">Fungal</span>
+<span class="text-on-surface-variant font-label-mono text-label-mono text-[11px]">Windblown Urediniospores</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Corn Common Rust</h3>
+<p class="font-label-mono text-label-mono text-primary text-[12px]">Puccinia sorghi</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">
+            Golden-brown to cinnamon pustules appearing on both upper and lower leaf surfaces.
+          </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sweet Corn, Maize</span>
+<button class="h-9 px-3 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm text-on-surface transition-colors flex items-center gap-1" onclick="openDrawer('Corn Common Rust', 'Puccinia sorghi', 'Fungal', 'Moderate')" type="button">
+<span>Guide</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 8: Apple Scab -->
+<article class="disease-card flex flex-col rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all overflow-hidden" data-crop="berries" data-name="Apple Scab Venturia inaequalis Fruit Rosaceae" data-pathogen="fungal">
+<div class="relative w-full h-44 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" data-alt="Agronomic photograph of Malus domestica apple fruit and leaves exhibiting olive-green to velvety brown velvety scab lesions caused by Venturia inaequalis under crisp orchard morning sun." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOZV-LW93u_LRhsGJhJVZkZD27Zcqtqb1u4FbisIyZkWEO3KOt6EAcbru-nW5uQDttZD5TiO_1wBQIwXOK9QgOnS_H6gKwQjtvy5_TRdf4M5_b352xkk5RicvKOQP5_m7_aO9g8wg4W5476ZOOvhYe60hX5X35QHiKRTsuZzk9TGroy6VfGVGIoIK3UtW1Q8AVolLzwC64EcyJ75DL7WqVo4JBB-b31PUernMZESHvpXtZej-FEWtb"/>
+<div class="absolute top-2.5 left-2.5">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-label-sm text-label-sm font-semibold shadow-sm">
+            Rosaceae / Tree Fruit
+          </span>
+</div>
+<div class="absolute top-2.5 right-2.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-mono text-label-mono text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Moderate
+          </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono text-[11px]">Fungal</span>
+<span class="text-on-surface-variant font-label-mono text-label-mono text-[11px]">Ascospores • Rain</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Apple Scab</h3>
+<p class="font-label-mono text-label-mono text-primary text-[12px]">Venturia inaequalis</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">
+            Olive-green velvety spots progressing to dark corky lesions on fruit cuticle and foliage.
+          </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Apples, Pears, Berry Shrubs</span>
+<button class="h-9 px-3 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm text-on-surface transition-colors flex items-center gap-1" onclick="openDrawer('Apple Scab', 'Venturia inaequalis', 'Fungal', 'Moderate')" type="button">
+<span>Guide</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Interactive Slide-Over Treatment Modal / Tray -->
+<div class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-200" id="treatment-drawer">
+<div class="absolute inset-0 bg-inverse-surface/40 backdrop-blur-sm pointer-events-auto" onclick="closeDrawer()"></div>
+<div class="absolute right-0 top-0 bottom-0 w-full max-w-lg bg-surface-container-lowest shadow-2xl p-space-lg flex flex-col justify-between overflow-y-auto pointer-events-auto transform translate-x-full transition-transform duration-300" id="drawer-panel">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">verified</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Agronomic Clinical Dossier</span>
+</div>
+<button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" onclick="closeDrawer()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono text-[11px]" id="drawer-pathogen">Fungal Pathogen</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mt-1" id="drawer-title">Tomato Early Blight</h3>
+<p class="font-label-mono text-label-mono text-primary text-[13px]" id="drawer-sci">Alternaria solani</p>
+</div>
+<div class="rounded-xl bg-surface-container-low p-space-md flex flex-col gap-2">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase text-[11px]">Regulatory Warning &amp; Resistance Notice</span>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+            Ensure rotational stewardship across differing FRAC fungicide action groups to avoid single-site resistance development in fungal strains.
+          </p>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">Recommended Clinical Protocols</span>
+<div class="p-3 rounded-xl bg-surface-container flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface">Phase 1: Mechanical Sanitation</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Prune infected lowermost leaf sets at first visual sighting; flame-sterilize shear blades between blocks.</p>
+</div>
+<div class="p-3 rounded-xl bg-surface-container flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface">Phase 2: Targeted Protective Barrier</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Apply preventative copper octanoate or copper sulfate pentahydrate before forecast rainfall events.</p>
+</div>
+<div class="p-3 rounded-xl bg-surface-container flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface">Phase 3: Systemic Eradication</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">For high-pressure blocks, deploy FRAC Group 11 or 7 chemistry with 7-10 day application intervals.</p>
+</div>
+</div>
+</div>
+<div class="pt-space-md border-t border-surface-container-high flex gap-2">
+<button class="flex-1 h-12 rounded-xl bg-primary text-on-primary font-label-md text-label-md shadow-sm" onclick="closeDrawer()" type="button">
+          Acknowledge &amp; Save
+        </button>
+<button class="h-12 px-4 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md" onclick="window.print()" type="button">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // State variables
+  let currentCrop = 'all';
+  let currentPathogen = 'all';
+
+  // Severity Data Structure for the Deep Dive Section
+  const severityProtocols = {
+    mild: {
+      label: 'Mild (<15%)',
+      btnClass: 'bg-primary text-on-primary shadow-sm',
+      inactiveBtnClass: 'bg-surface-container-lowest text-on-surface hover:bg-surface-container',
+      badgeClass: 'bg-primary-container text-on-primary-container',
+      badgeDot: 'bg-primary',
+      cardClass: 'bg-surface-container-high text-on-surface',
+      icon: 'spa',
+      iconClass: 'text-primary',
+      title: 'Mild Infection Protocol (Preventative Focus)',
+      tag: 'Sanitation & Pruning',
+      desc: 'Cultural pruning of the lower 2 leaves, copper octanoate preventative barrier spray, improve row spacing to elevate air circulation and accelerate canopy dry times.',
+      chem1: 'Copper Octanoate (Soap)',
+      chem2: 'Row Density Spacing Optimization'
+    },
+    moderate: {
+      label: 'Moderate (15–35%)',
+      btnClass: 'bg-primary text-on-primary shadow-sm',
+      inactiveBtnClass: 'bg-surface-container-lowest text-on-surface hover:bg-surface-container',
+      badgeClass: 'bg-secondary-fixed text-on-secondary-fixed',
+      badgeDot: 'bg-secondary',
+      cardClass: 'bg-secondary-fixed text-on-secondary-fixed',
+      icon: 'medical_services',
+      iconClass: 'text-secondary',
+      title: 'Moderate Infection Protocol (Threshold Action)',
+      tag: 'FRAC Class Rotation',
+      desc: 'Bio-fungicide rotation (Bacillus amyloliquefaciens strain D747), combined with Chlorothalonil protectant application on 7-day cadence. Restrict overhead fertigation to dawn hours to promote rapid canopy drying.',
+      chem1: 'B. amyloliquefaciens',
+      chem2: 'Chlorothalonil (Bravo WeatherStik)'
+    },
+    severe: {
+      label: 'Severe (35%+)',
+      btnClass: 'bg-primary text-on-primary shadow-sm',
+      inactiveBtnClass: 'bg-surface-container-lowest text-on-surface hover:bg-surface-container',
+      badgeClass: 'bg-error-container text-on-error-container',
+      badgeDot: 'bg-error',
+      cardClass: 'bg-error-container text-on-error-container',
+      icon: 'crisis_alert',
+      iconClass: 'text-error',
+      title: 'Severe Infection Protocol (Emergency Intervention)',
+      tag: 'Systemic Eradication',
+      desc: 'Immediate systemic FRAC Group 11 (Azoxystrobin) or Group 7 (Boscalid) chemical curative intervention. Immediate destruction and solarization of severely infected vines to suppress spore bank.',
+      chem1: 'Azoxystrobin (Quadris)',
+      chem2: 'Boscalid (Endura) + Bio-Destruction'
+    }
+  };
+
+  function setSeverity(tier) {
+    const data = severityProtocols[tier];
+    if (!data) return;
+
+    // Reset button states
+    ['mild', 'moderate', 'severe'].forEach(key => {
+      const btn = document.getElementById(`sev-btn-${key}`);
+      if (btn) {
+        if (key === tier) {
+          btn.className = `flex flex-col items-center justify-center p-3 rounded-xl ${data.btnClass} transition-all`;
+        } else {
+          btn.className = `flex flex-col items-center justify-center p-3 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-all`;
+        }
+      }
+    });
+
+    // Update Badge
+    const badge = document.getElementById('severity-live-badge');
+    if (badge) {
+      badge.className = `self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${data.badgeClass} font-label-sm text-label-sm font-bold`;
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full ${data.badgeDot}"></span> ${data.label}`;
+    }
+
+    // Update Card
+    const card = document.getElementById('treatment-card');
+    if (card) {
+      card.className = `rounded-xl ${data.cardClass} p-space-md transition-all`;
+    }
+
+    // Update Text
+    document.getElementById('treatment-title').innerText = data.title;
+    document.getElementById('treatment-tag').innerText = data.tag;
+    document.getElementById('treatment-desc').innerText = data.desc;
+    document.getElementById('treatment-chem-1').innerText = data.chem1;
+    document.getElementById('treatment-chem-2').innerText = data.chem2;
+
+    const iconElem = document.getElementById('treatment-icon');
+    if (iconElem) {
+      iconElem.innerText = data.icon;
+      iconElem.className = `material-symbols-outlined text-[24px] ${data.iconClass} mt-0.5 shrink-0`;
+    }
+  }
+
+  // Filter Buttons Handling
+  function selectCropFilter(element) {
+    document.querySelectorAll('.crop-btn').forEach(btn => {
+      btn.className = 'crop-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all shadow-sm';
+    });
+    element.className = 'crop-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary text-on-primary transition-all shadow-sm';
+    currentCrop = element.getAttribute('data-crop');
+    applyFilters();
+  }
+
+  function selectPathogenFilter(element) {
+    document.querySelectorAll('.path-btn').forEach(btn => {
+      btn.className = 'path-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface transition-all';
+    });
+    element.className = 'path-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-inverse-surface text-inverse-on-surface transition-all';
+    currentPathogen = element.getAttribute('data-pathogen');
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const query = (document.getElementById('compendium-search').value || '').toLowerCase().trim();
+    const cards = document.querySelectorAll('.disease-card');
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const cardCrop = card.getAttribute('data-crop') || '';
+      const cardPathogen = card.getAttribute('data-pathogen') || '';
+      const cardName = card.getAttribute('data-name') || '';
+
+      const matchesCrop = (currentCrop === 'all') || cardCrop.includes(currentCrop);
+      const matchesPathogen = (currentPathogen === 'all') || cardPathogen.includes(currentPathogen);
+      const matchesQuery = !query || cardName.toLowerCase().includes(query);
+
+      if (matchesCrop && matchesPathogen && matchesQuery) {
+        card.style.display = 'flex';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    const countLabel = document.getElementById('catalog-count-label');
+    if (countLabel) {
+      countLabel.innerText = `Showing ${visibleCount} of 124 Diseases`;
+    }
+  }
+
+  // Live Search listener
+  const searchInput = document.getElementById('compendium-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilters);
+  }
+
+  // Modal / Drawer behavior
+  function openDrawer(name, scientific, pathogen, risk) {
+    const drawer = document.getElementById('treatment-drawer');
+    const panel = document.getElementById('drawer-panel');
+    
+    document.getElementById('drawer-title').innerText = name;
+    document.getElementById('drawer-sci').innerText = scientific;
+    document.getElementById('drawer-pathogen').innerText = `${pathogen} Class Pathogen &bull; ${risk} Severity Tier`;
+    
+    drawer.classList.remove('opacity-0', 'pointer-events-none');
+    panel.classList.remove('translate-x-full');
+  }
+
+  function closeDrawer() {
+    const drawer = document.getElementById('treatment-drawer');
+    const panel = document.getElementById('drawer-panel');
+    
+    panel.classList.add('translate-x-full');
+    drawer.classList.add('opacity-0');
+    setTimeout(() => {
+      drawer.classList.add('pointer-events-none');
+    }, 200);
+  }
+</script></div></main><footer class="w-full bg-surface-container-low text-on-surface-variant"><div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop py-space-xl"><div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)] mb-space-xl"><div class="flex items-start gap-space-md"><span class="material-symbols-outlined text-primary text-[24px] mt-0.5 shrink-0">verified_user</span><div><h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Decision Support Notice</h4><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">CropDoc provides AI-assisted diagnostic guidance based on visual leaf symptomology and local weather models. Always verify severe or high-consequence treatments with your local university extension office or certified crop advisor before broad application.</p></div></div></div><div class="flex flex-col md:flex-row items-center justify-between gap-space-lg pb-space-lg border-b border-surface-container-highest"><div class="flex flex-wrap items-center justify-center md:justify-start gap-x-space-lg gap-y-space-sm"><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="disease-library" href="#">Disease Index</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="university-extension-partners" href="#">University Extension Partners</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="offline-field-guide" href="#">Offline Field Guide</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="api-and-agronomy-data" href="#">API &amp; Agronomy Data</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="privacy-and-farmer-data-rights" href="#">Privacy &amp; Farmer Data Rights</a></div><div class="flex items-center gap-space-sm font-label-mono text-label-mono text-on-surface-variant"><span class="inline-block w-2 h-2 rounded-full bg-primary"></span><span>Model v2.4-field online</span></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-sm font-body-sm text-body-sm text-on-surface-variant"><p>© 2025 CropDoc AgroSciences Inc. Version 2.4-field. All agronomic rights reserved.</p><p class="font-label-mono text-label-mono">ISO 11783 (ISOBUS) Telemetry Compatible</p></div></div></footer></body></html>

@@ -1,0 +1,57 @@
+# CPU-feasible variant of efficientnet_b0.yaml: same dataset, augmentation and
+# architecture, with a smaller input and a short staged schedule.
+# Measured on a Ryzen 7 5700U (8 cores, no GPU): full fine-tuning runs at
+# ~5 img/s at 224 px vs ~10.5 img/s at 160 px, so the 25-epoch GPU recipe would
+# need ~2 days while this schedule (1 frozen + 2 full epochs) needs ~2.5 h.
+# Run:  python -m cropdoc.train --config configs/efficientnet_b0_cpu.yaml
+data:
+  root: data/PlantVillage
+  extra_roots: []
+  image_size: 160
+  val_split: 0.15
+  test_split: 0.15
+  use_predefined_splits: true
+  batch_size: 32
+  num_workers: 2
+  pin_memory: false
+  balance_classes: true
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+augmentation:
+  horizontal_flip: 0.5
+  vertical_flip: 0.2
+  rotation_degrees: 25.0
+  color_jitter: 0.2
+  random_resized_crop_scale: [0.7, 1.0]
+  gaussian_blur: 0.1
+  random_erasing: 0.15
+
+model:
+  name: efficientnet_b0
+  pretrained: true
+  dropout: 0.3
+  freeze_backbone_epochs: 1
+
+optim:
+  epochs: 3
+  lr: 0.001
+  backbone_lr: 0.0002
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler: cosine
+  warmup_epochs: 1
+  label_smoothing: 0.1
+  grad_clip: 1.0
+  amp: false
+  early_stopping_patience: 0
+  monitor: val_f1_macro
+
+runtime:
+  seed: 42
+  device: auto
+  output_dir: runs/efficientnet_b0
+  experiment_name: cropdoc-effb0-cpu
+  log_every: 25
+  tensorboard: true
+  save_last: true

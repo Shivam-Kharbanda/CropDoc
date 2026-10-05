@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#ffdbcb",
+            "primary": "#00652c",
+            "on-secondary-fixed-variant": "#7a3000",
+            "surface-container-high": "#e2e7ff",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#fd925b",
+            "on-tertiary-fixed-variant": "#00504a",
+            "on-error-container": "#93000a",
+            "tertiary": "#00625b",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f2f3ff",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#c5fff7",
+            "surface-dim": "#d2d9f4",
+            "on-tertiary-fixed": "#00201d",
+            "tertiary-fixed-dim": "#80d5cb",
+            "surface-container-highest": "#dae2fd",
+            "on-secondary-container": "#712c00",
+            "secondary": "#9a4614",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "background": "#faf8ff",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#3f493f",
+            "surface-variant": "#dae2fd",
+            "outline": "#6f7a6e",
+            "on-primary-fixed-variant": "#005323",
+            "on-primary-container": "#d3ffd5",
+            "tertiary-container": "#1b7c74",
+            "inverse-surface": "#283044",
+            "surface-container": "#eaedff",
+            "primary-fixed-dim": "#79db8d",
+            "surface-tint": "#006d30",
+            "primary-container": "#15803d",
+            "on-primary-fixed": "#00210a",
+            "on-background": "#131b2e",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#341000",
+            "inverse-on-surface": "#eef0ff",
+            "on-surface": "#131b2e",
+            "tertiary-fixed": "#9cf2e8",
+            "surface": "#faf8ff",
+            "secondary-fixed-dim": "#ffb693",
+            "outline-variant": "#becabc",
+            "primary-fixed": "#95f8a7",
+            "inverse-primary": "#79db8d",
+            "surface-bright": "#faf8ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-2xl": "3rem",
+            "space-lg": "1.5rem",
+            "margin-tablet": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter-tablet": "1.5rem",
+            "gutter-desktop": "2rem",
+            "margin-desktop": "3rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-mobile": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "metric-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "label-mono": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "metric-xl": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "headline-sm": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600"}],
+            "display-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "metric-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.005em", "fontWeight": "400"}],
+            "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+            "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+            "label-mono": ["13px", {"lineHeight": "18px", "letterSpacing": "0.03em", "fontWeight": "500"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "metric-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+            "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary/10 selection:text-primary">
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-md transition-all">
+<div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop">
+<div class="h-16 flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md shrink-0">
+<a class="flex items-center gap-2.5 transition-opacity hover:opacity-90" data-path="scan-leaf" href="#">
+<img alt="CropDoc Emblem" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA52OGrrS2TqxyXAIAiDGbVsz-z17jywsC3uumUx-_UDCIXZnQacK2PLZz_xvItA6KFlki-RXGGtWZDJYvH_2ZjpLw1cOLyHloGm4zWvp6AGzMHA6xhQZSvcOOpyTo_R9YRwdlXr7mhGhWfsLcylk0zTX9g_TGIrS0mT8OVLW7AV_DuhYRr3ZS7zxeLWv8fOHh1KAUinJrGM8arLWe2CrWjDAGL59AXg6AvmsOMwA4e89uFE7_FGHv4"/>
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none font-bold">CropDoc</span>
+<span class="font-label-mono text-[11px] text-primary font-semibold tracking-wider uppercase leading-none">Clinical</span>
+</div>
+</a>
+</div>
+<nav class="hidden xl:flex items-center gap-1 p-1 bg-surface-container-low/60 rounded-full" data-active-classes="bg-surface-container-lowest text-primary font-semibold shadow-[0_1px_4px_rgba(0,0,0,0.06)]">
+<a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="scan-leaf" href="#">Scan Leaf</a>
+<a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="diagnosis-result" href="#">Diagnosis Result</a>
+<a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="treatment-and-plan" href="#">Treatment &amp; Plan</a>
+<a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="weather-and-risk" href="#">Weather &amp; Risk</a>
+<a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="dashboard" href="#">Dashboard</a>
+<a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="scan-history" href="#">Scan History</a>
+<a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="disease-library" href="#">Disease Library</a>
+</nav>
+<div class="flex items-center gap-space-sm sm:gap-space-md shrink-0">
+<div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span>Salinas Valley • 68°F Fair</span>
+</div>
+<div class="relative group">
+<button class="flex items-center gap-2 p-1 pl-1.5 rounded-full hover:bg-surface-container-low transition-all" type="button">
+<img alt="Sarah Lin" class="w-7 h-7 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDimdBfdIWn4lQN9JOUiYaDIhmjfgqi3Y3_HFALAEzSNIH8zIdIjtDB2dDfGZFfKIg3-pZ2VBy_yvBP-ldjVpFcYY7TeT7LUHAfOZU-Qw5PK_urKmoFUbpZgJHiiBnBy4kE_4vXUWuQimoBBZIyZxTKw1mb57TYmQILjtQgarUhS3YtldrRdqHG86kWv8gxFQj8PW3mSLwjZGzGWb4lktTcrIUig54RDpdztB3t2EiiLApc76msZQ9a"/>
+<span class="hidden sm:inline font-label-md text-label-md text-on-surface font-medium">Sarah Lin</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span>
+</button>
+<div class="absolute right-0 top-full mt-2 w-52 rounded-xl bg-surface-container-lowest shadow-[0_8px_24px_-4px_rgba(15,23,42,0.12)] p-1.5 hidden group-hover:block group-focus-within:block z-50">
+<div class="px-3 py-2">
+<p class="font-label-sm text-label-sm text-on-surface font-semibold">Sarah Lin</p>
+<p class="font-label-mono text-[11px] text-on-surface-variant">Lead Agronomist</p>
+</div>
+<div class="h-px bg-surface-container-high my-1"></div>
+<a class="flex items-center gap-2 px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" data-path="dashboard" href="#">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">grid_view</span>Dashboard
+              </a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" data-path="scan-history" href="#">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">history</span>Activity Log
+              </a>
+<div class="h-px bg-surface-container-high my-1"></div>
+<a class="flex items-center gap-2 px-3 py-2 rounded-lg font-label-md text-label-md text-error hover:bg-error-container/30 transition-colors" data-path="sign-out" href="#">
+<span class="material-symbols-outlined text-[18px]">logout</span>Sign Out
+              </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="w-full pt-16 bg-surface min-h-[calc(100vh-140px)]">
+<div class="flex flex-col w-full">
+<!-- Top Prescription Header Banner -->
+<section class="w-full bg-surface-container-lowest shadow-sm py-space-lg">
+<div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<!-- Diagnostic Summary Identifier -->
+<div class="flex flex-col gap-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-label-sm uppercase tracking-wide">
+              Rx #EB-84029-TOM
+            </span>
+<span class="px-3 py-1 rounded-full bg-secondary-fixed/50 text-secondary font-label-sm text-label-sm flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+              Moderate Severity • 38% Foliar Coverage
+            </span>
+<span class="font-label-mono text-label-sm text-on-surface-variant">
+              Target: <strong class="text-on-surface">Solanum lycopersicum (Tomato)</strong>
+</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+            Treatment &amp; Care Protocol: <span class="text-primary font-bold">Alternaria solani (Early Blight)</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+            Certified agronomist intervention protocol. Prioritizes targeted bio-fungicide suppression, canopy airflow pruning, and strict spore sanitation across Block 4A.
+          </p>
+</div>
+<!-- Action Prescriptions -->
+<div class="flex items-center gap-3 shrink-0">
+<button class="h-12 px-4 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all flex items-center gap-2 shadow-sm" id="btnPrintRx" onclick="window.print()">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">print</span>
+<span>Print Rx</span>
+</button>
+<button class="h-12 px-5 rounded-xl bg-primary hover:bg-primary-container active:scale-[0.98] text-on-primary font-label-md text-label-md transition-all flex items-center gap-2 shadow-md" id="btnDispatchRig" onclick="dispatchOperator()">
+<span class="material-symbols-outlined text-[20px]">send</span>
+<span>Send to Spray Rig Operator</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Navigation Sub-Bar (Segmented Control) -->
+<section class="w-full bg-surface-container-low/80 sticky top-16 z-30 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] backdrop-blur-md">
+<div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop">
+<div class="flex items-center gap-2 py-2.5 overflow-x-auto no-scrollbar" id="protocolTabs">
+<button class="tab-btn active px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-primary shadow-sm font-semibold whitespace-nowrap transition-all" onclick="switchTab('all')">
+          Complete Protocol
+        </button>
+<button class="tab-btn px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-all" onclick="switchTab('immediate')">
+          Immediate Actions (Today)
+        </button>
+<button class="tab-btn px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-all" onclick="switchTab('bio')">
+          Organic &amp; Bio Solutions
+        </button>
+<button class="tab-btn px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-all" onclick="switchTab('chemical')">
+          Conventional Chemicals
+        </button>
+<button class="tab-btn px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-all" onclick="switchTab('prevention')">
+          Long-Term Prevention
+        </button>
+</div>
+</div>
+</section>
+<!-- Main Diagnostic Treatment Content -->
+<div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop py-space-xl flex flex-col gap-space-xl">
+<!-- Dispatch Toast (Hidden by default) -->
+<div class="hidden p-4 rounded-xl bg-primary text-on-primary shadow-lg flex items-center justify-between transition-all" id="dispatchNotification">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-2xl">check_circle</span>
+<div>
+<p class="font-headline-sm text-headline-sm font-bold">Prescription Dispatched Successfully</p>
+<p class="font-body-sm text-body-sm text-on-primary-container">Transmitted to Rig unit #04 (Operator: Marcus Vance). Tank mix auto-calculated for 4.2 acres.</p>
+</div>
+</div>
+<button class="p-1 rounded-lg hover:bg-white/10 text-on-primary" onclick="this.parentElement.classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Section 1: Immediate Action Checklist & Field Telemetry Grid -->
+<div class="tab-section grid grid-cols-1 lg:grid-cols-12 gap-space-lg" id="section-immediate">
+<!-- Interactive Checklist Card (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-mono text-label-sm uppercase tracking-wider text-secondary font-bold">Phase 1 • Immediate Execution</span>
+</div>
+<span class="font-label-mono text-label-sm bg-surface-container-low px-3 py-1 rounded-full text-on-surface font-semibold" id="completedCounter">
+              0 of 3 Completed
+            </span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Immediate Field Action Checklist</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            Prioritize spore arrest before afternoon temperature peak. These physical countermeasures curb concentric ring germination without chemical lag.
+          </p>
+<!-- The Checklist Items -->
+<div class="flex flex-col gap-3">
+<!-- Item 1 -->
+<label class="group flex items-start gap-4 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all cursor-pointer select-none">
+<input class="checklist-item mt-1 w-5 h-5 rounded text-primary focus:ring-primary accent-primary cursor-pointer" onchange="updateChecklist()" type="checkbox"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold group-hover:text-primary transition-colors">
+                    1. Prune and dispose of lower affected leaves
+                  </span>
+<span class="font-label-mono text-[11px] px-2 py-0.5 rounded bg-error-container text-on-error-container font-semibold">Critical</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Sever foliage displaying concentric target lesions below 12 inches from ground grade. Seal directly into polyethylene haul bags—<strong>never compost infected residue</strong>.
+                </p>
+</div>
+</label>
+<!-- Item 2 -->
+<label class="group flex items-start gap-4 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all cursor-pointer select-none">
+<input class="checklist-item mt-1 w-5 h-5 rounded text-primary focus:ring-primary accent-primary cursor-pointer" onchange="updateChecklist()" type="checkbox"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold group-hover:text-primary transition-colors">
+                    2. Sanitize cutting tools between vine rows
+                  </span>
+<span class="font-label-mono text-[11px] px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-semibold">Biosecurity</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Dip shears in a 70% isopropyl alcohol bath or 10% quaternary ammonium solution between each planting bed to prevent mechanical spore transfer.
+                </p>
+</div>
+</label>
+<!-- Item 3 -->
+<label class="group flex items-start gap-4 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all cursor-pointer select-none">
+<input class="checklist-item mt-1 w-5 h-5 rounded text-primary focus:ring-primary accent-primary cursor-pointer" onchange="updateChecklist()" type="checkbox"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold group-hover:text-primary transition-colors">
+                    3. Terminate overhead sprinkler cycles
+                  </span>
+<span class="font-label-mono text-[11px] px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-semibold">Irrigation</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Transition Zone 4A strictly to sub-surface drip irrigation. Avoid foliar wetting past 15:00 hours to eliminate free-moisture leaf dwelling periods (&gt;4 hours triggers sporulation).
+                </p>
+</div>
+</label>
+</div>
+</div>
+<!-- Inline Guidance Tip -->
+<div class="mt-6 pt-4 border-t-0 bg-primary/5 rounded-xl p-3.5 flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined shrink-0 text-2xl">verified</span>
+<p class="font-label-md text-label-md">
+            Field testing indicates manual lower pruning alone drops Alternaria microclimate moisture pressure by <strong>42%</strong> over 48 hours.
+          </p>
+</div>
+</div>
+<!-- Right Column: Visual Pathology & Leaf Inspection Callout (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<!-- Leaf Target Specimen Photo -->
+<div class="relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="relative h-56 w-full">
+<img class="w-full h-full object-cover" data-alt="Close up clinical macro photography of a greenhouse tomato leaf showing clear early blight concentric ring lesions with yellow chlorotic halo, high resolution botanical diagnostic photography, soft diffused natural daylight, rich chlorophyll greens and earth brown necrotic fungal tissue." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwtoJUXYJrUHwF7GUpvV0hIdCm7nmRcQYnYaNrJgOQhlCOfE-IRlvscFXhbgYBnRtAwktg-nWALDeBSotWuiMBwQC1UyIUYqCHbJqMSV2w59sm-jmgPEjkTcNZjM5BAgAB2EMhVjiBqk6btxaXD7Zsi6DxLXA4kJPV2tM_FrLN68r_o5TG-_isIBAyN2DjkEjFmiIv7kA72qfdK3WnfnHcI3p1kke6mEsV6oMGoEbDqMjVIVad2eEU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent"></div>
+<div class="absolute top-3 left-3 bg-inverse-surface/90 text-inverse-on-surface px-3 py-1 rounded-full font-label-mono text-label-sm backdrop-blur-sm flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+              Specimen ID #84029-A
+            </div>
+<div class="absolute bottom-3 left-3 right-3 text-on-tertiary">
+<p class="font-label-mono text-[11px] text-tertiary-fixed tracking-wider uppercase">Pathogen Signature</p>
+<h3 class="font-headline-sm text-headline-sm font-bold">Target-Board Concentric Rings</h3>
+</div>
+</div>
+<div class="p-4 bg-surface-container-lowest flex flex-col gap-3">
+<div class="grid grid-cols-2 gap-2 text-center">
+<div class="p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-label-mono text-[11px] text-on-surface-variant block">Defoliation Risk</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">Moderate (Tier 2)</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-label-mono text-[11px] text-on-surface-variant block">Canopy Penetration</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Tier 1 (&lt;14in)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Lesions confined currently to basal foliage. Apex flower clusters and crown stems remain uncompromised.
+            </p>
+</div>
+</div>
+<!-- Micro-Sensor Telemetry Widget -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-label-sm text-on-surface-variant uppercase font-semibold">Field Environment Index</span>
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-[11px] font-bold">Spore Warning</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<div>
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface">71.4°F</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant">Ambient Temp</span>
+</div>
+<div class="h-8 w-px bg-surface-container-high"></div>
+<div>
+<span class="font-headline-lg text-headline-lg font-bold text-secondary">82%</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant">Canopy RH</span>
+</div>
+<div class="h-8 w-px bg-surface-container-high"></div>
+<div>
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface">4.8h</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant">Leaf Wetness</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Treatment Comparison Matrix Cards -->
+<div class="tab-section flex flex-col gap-4" id="section-treatment-matrix">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-2">
+<div>
+<span class="font-label-mono text-label-sm text-primary font-bold tracking-wider uppercase">Pathogen Control Options</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Treatment Comparison Matrix</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+          Calibrated application rates engineered for early-stage Solanaceae foliage. Select according to field certification prerequisites.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Card 1: Organic / Biological (Serenade ASO) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative group hover:shadow-md transition-shadow">
+<div class="flex flex-col gap-4">
+<!-- Header Badges -->
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-primary-container text-on-primary font-label-mono text-label-sm font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">eco</span>
+                Organic / Biological (OMRI Listed)
+              </span>
+<span class="font-label-mono text-label-sm text-primary font-bold">FRAC Code BM02</span>
+</div>
+<!-- Title & Active Agent -->
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-bold">Bacillus amyloliquefaciens</h3>
+<p class="font-label-md text-label-md text-primary font-medium">Serenade® ASO Biofungicide</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Naturally colonizes plant leaf surfaces, producing lipopeptide bio-surfactants that puncture Alternaria spore membranes and activate systemic plant defenses.
+            </p>
+<!-- Key Metric Pills -->
+<div class="grid grid-cols-3 gap-2 py-2">
+<div class="p-3 rounded-lg bg-surface-container-low text-center">
+<span class="font-label-mono text-[11px] text-on-surface-variant block uppercase">Pre-Harvest (PHI)</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">0 Days</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low text-center">
+<span class="font-label-mono text-[11px] text-on-surface-variant block uppercase">Re-Entry (REI)</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">4 Hours</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low text-center">
+<span class="font-label-mono text-[11px] text-on-surface-variant block uppercase">Pollinator Impact</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Zero Toxic</span>
+</div>
+</div>
+<!-- Prescribed Application Parameters -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-2">
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant font-medium">Dosage Rate:</span>
+<span class="font-headline-sm text-on-surface font-bold">2.0 - 4.0 qts / 100 gal</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant font-medium">Application Window:</span>
+<span class="font-headline-sm text-on-surface font-bold">Morning (06:00 - 09:30)</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant font-medium">Surfactant Adjuvant:</span>
+<span class="font-headline-sm text-on-surface font-bold">Non-ionic spreader (0.125% v/v)</span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-primary">thumb_up</span> Recommended First-Line
+            </span>
+<button class="h-11 px-5 rounded-lg bg-surface-container hover:bg-primary hover:text-on-primary font-label-md text-label-md text-primary font-semibold transition-all" onclick="selectProtocol('Biofungicide (Serenade ASO)')">
+              Apply to Schedule
+            </button>
+</div>
+</div>
+<!-- Card 2: Targeted Conventional Fungicide (Azoxystrobin / Copper) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative group hover:shadow-md transition-shadow">
+<div class="flex flex-col gap-4">
+<!-- Header Badges -->
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-mono text-label-sm font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">science</span>
+                Targeted Conventional (Curative)
+              </span>
+<span class="font-label-mono text-label-sm text-secondary font-bold">FRAC Code 11 + M01</span>
+</div>
+<!-- Title & Active Agent -->
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-bold">Azoxystrobin + Copper Octanoate</h3>
+<p class="font-label-md text-label-md text-secondary font-medium">Quadris® Top or Cueva Copper</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Strobilurin broad-spectrum systemic fungicide paired with protective copper ions. Disrupts fungal respiration and arrests mycelial growth within leaf mesophyll tissue.
+            </p>
+<!-- Key Metric Pills -->
+<div class="grid grid-cols-3 gap-2 py-2">
+<div class="p-3 rounded-lg bg-surface-container-low text-center">
+<span class="font-label-mono text-[11px] text-on-surface-variant block uppercase">Pre-Harvest (PHI)</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">1 Day</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low text-center">
+<span class="font-label-mono text-[11px] text-on-surface-variant block uppercase">Re-Entry (REI)</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">4 Hours</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low text-center">
+<span class="font-label-mono text-[11px] text-on-surface-variant block uppercase">Washoff Resistance</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">2.5 hrs</span>
+</div>
+</div>
+<!-- Prescribed Application Parameters -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-2">
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant font-medium">Dosage Rate:</span>
+<span class="font-headline-sm text-on-surface font-bold">2.0 - 2.5 oz / gal</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant font-medium">Max Annual Rotation:</span>
+<span class="font-headline-sm text-on-surface font-bold">2 consecutive sprays (Resistance lock)</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant font-medium">Buffer Zone:</span>
+<span class="font-headline-sm text-on-surface font-bold">25 ft aquatic runoff barrier</span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-secondary">error_outline</span> Reserve for Spreading Influx
+            </span>
+<button class="h-11 px-5 rounded-lg bg-surface-container hover:bg-secondary hover:text-on-secondary font-label-md text-label-md text-secondary font-semibold transition-all" onclick="selectProtocol('Targeted Azoxystrobin')">
+              Apply to Schedule
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Calculated Spray Schedule Timeline -->
+<div class="tab-section bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-6" id="section-schedule">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<span class="font-label-mono text-label-sm text-primary font-bold tracking-wider uppercase">Temporal Treatment Roadmap</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Calculated 14-Day Spray &amp; Inspection Schedule</h2>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-mono text-label-sm text-on-surface-variant font-medium">Today is Day 1 (Execution Target)</span>
+</div>
+</div>
+<!-- Chronological Visual Steps -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+<!-- Step 1 -->
+<div class="flex flex-col gap-3 p-5 rounded-xl bg-surface-container-low border-none relative">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded bg-secondary text-on-secondary font-label-mono text-label-sm font-bold">
+              DAY 1 • TODAY
+            </span>
+<span class="material-symbols-outlined text-secondary text-2xl">content_cut</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">Mechanical Sanitation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Complete baseline pruning across all 18 rows of Block 4A. Bag infected plant material. Switch off perimeter mist sprinklers.
+          </p>
+<div class="mt-auto pt-3">
+<div class="flex items-center justify-between text-[12px] font-label-mono text-on-surface-variant">
+<span>Status: In Progress</span>
+<span class="text-secondary font-bold">0% Completed</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high mt-1.5 overflow-hidden">
+<div class="h-full bg-secondary w-0"></div>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col gap-3 p-5 rounded-xl bg-surface-container-low border-none relative">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded bg-primary text-on-primary font-label-mono text-label-sm font-bold">
+              DAY 3 • MORNING SPRAY
+            </span>
+<span class="material-symbols-outlined text-primary text-2xl">pest_control</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">First Bio-Fungicide Cover</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Apply Serenade ASO at 3.0 qts/100 gal. Target underside of upper and mid-tier leaves prior to 09:30 AM wind pickup (&lt;6 mph).
+          </p>
+<div class="mt-auto pt-3">
+<div class="flex items-center justify-between text-[12px] font-label-mono text-on-surface-variant">
+<span>Weather Forecast:</span>
+<span class="text-primary font-bold">66°F • Calm wind</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high mt-1.5 overflow-hidden">
+<div class="h-full bg-surface-container-highest w-full"></div>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col gap-3 p-5 rounded-xl bg-surface-container-low border-none relative">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-mono text-label-sm font-bold">
+              DAY 10 • RE-SCAN AUDIT
+            </span>
+<span class="material-symbols-outlined text-on-surface-variant text-2xl">document_scanner</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">Post-Treatment Audit Scan</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Perform CropDoc leaf re-scan at 12 random GPS coordinates. Benchmark chlorosis recession against the 38% baseline threshold.
+          </p>
+<div class="mt-auto pt-3">
+<div class="flex items-center justify-between text-[12px] font-label-mono text-on-surface-variant">
+<span>Threshold Goal:</span>
+<span class="text-primary font-bold">&lt; 10% Residual</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high mt-1.5 overflow-hidden">
+<div class="h-full bg-surface-container-highest w-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4: PPE & Worker Re-Entry Safety Assurance Callout -->
+<div class="bg-secondary-fixed/30 rounded-xl p-space-lg shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+<div class="flex items-start gap-4">
+<div class="p-3 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant shrink-0 mt-1">
+<span class="material-symbols-outlined text-3xl">health_and_safety</span>
+</div>
+<div class="flex flex-col gap-1 max-w-2xl">
+<h3 class="font-headline-md text-headline-md text-on-secondary-fixed font-bold">
+            Worker Safety &amp; Mandatory PPE Protocol
+          </h3>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant">
+            All personnel entering Block 4A during and within 4 hours post-application must wear chemical-resistant nitrile gloves (14 mil minimum), long-sleeved coveralls, and ANSI Z87.1 certified eye protection. Eye wash station must remain active at Row 1 marker.
+          </p>
+<div class="flex flex-wrap items-center gap-3 mt-2">
+<span class="px-2.5 py-1 rounded-md bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-label-sm font-semibold">
+              OSHA Agricultural Standard 1928 Compliant
+            </span>
+<span class="px-2.5 py-1 rounded-md bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-label-sm font-semibold">
+              WPS Posting Required at Field Gate B
+            </span>
+</div>
+</div>
+</div>
+<a class="h-11 px-5 rounded-xl bg-on-secondary-fixed text-secondary-fixed hover:opacity-90 font-label-md text-label-md font-semibold transition-all whitespace-nowrap self-stretch md:self-auto flex items-center justify-center gap-2" href="#safety-manual" onclick="alert('Viewing Complete OSHA Safety Manual &amp; SDS Sheets for Active Formulations.')">
+<span>Download Full SDS Sheet</span>
+<span class="material-symbols-outlined text-[18px]">download</span>
+</a>
+</div>
+<!-- Section 5: Long-Term Agronomic Prevention Plan (Bento Row) -->
+<div class="tab-section grid grid-cols-1 md:grid-cols-3 gap-space-lg" id="section-prevention">
+<!-- Prevention 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col gap-2.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">restart_alt</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">3-Year Crop Rotation</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Do not replant nightshades (peppers, potatoes, eggplants) in Block 4A for 36 months. Rotate next spring into brassicas or cover crops (Crimson Clover) to break spore soil persistence.
+        </p>
+</div>
+<!-- Prevention 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col gap-2.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">air</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">Airflow Trellising</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Expand in-row vine spacing from 18 to 24 inches on future plantings. Use Florida Weave staking to keep all foliage suspended 14 inches above soil moisture layer.
+        </p>
+</div>
+<!-- Prevention 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col gap-2.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">shield_with_heart</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">Resistant Cultivar Selection</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          For next seeding cycle, specify F1 hybrid varieties with documented <em>Ph-2</em> and <em>Ph-3</em> resistance genes (such as Defiant PhR or Mountain Merit).
+        </p>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Interactive checklist tracking
+  function updateChecklist() {
+    const checkboxes = document.querySelectorAll('.checklist-item');
+    const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+    const total = checkboxes.length;
+    const counter = document.getElementById('completedCounter');
+    
+    if (counter) {
+      counter.innerText = `${checked} of ${total} Completed`;
+      if (checked === total) {
+        counter.classList.remove('bg-surface-container-low', 'text-on-surface');
+        counter.classList.add('bg-primary-container', 'text-on-primary');
+      } else {
+        counter.classList.add('bg-surface-container-low', 'text-on-surface');
+        counter.classList.remove('bg-primary-container', 'text-on-primary');
+      }
+    }
+  }
+
+  // Operator Rig Dispatch Simulation
+  function dispatchOperator() {
+    const banner = document.getElementById('dispatchNotification');
+    if (banner) {
+      banner.classList.remove('hidden');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  // Quick protocol selector confirmation
+  function selectProtocol(protocolName) {
+    alert(`Protocol "${protocolName}" successfully designated as primary application in work order. Day 3 schedule updated.`);
+  }
+
+  // Filter navigation tabs
+  function switchTab(type) {
+    const buttons = document.querySelectorAll('#protocolTabs .tab-btn');
+    buttons.forEach(btn => {
+      btn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-semibold');
+      btn.classList.add('text-on-surface-variant');
+    });
+
+    event.currentTarget.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-semibold');
+    event.currentTarget.classList.remove('text-on-surface-variant');
+
+    const sections = {
+      'immediate': document.getElementById('section-immediate'),
+      'bio': document.getElementById('section-treatment-matrix'),
+      'chemical': document.getElementById('section-treatment-matrix'),
+      'prevention': document.getElementById('section-prevention'),
+      'all': null
+    };
+
+    if (type === 'all') {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('hidden'));
+    } else {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('hidden'));
+      const target = sections[type];
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+</script>
+</main>
+<footer class="w-full bg-surface-container-lowest text-on-surface-variant border-t border-surface-container-high/60">
+<div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop py-space-lg">
+<div class="flex flex-col md:flex-row items-center justify-between gap-space-md text-center md:text-left">
+<div class="flex items-center gap-2 text-on-surface font-headline-sm text-label-md">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>CropDoc Diagnostics</span>
+<span class="text-on-surface-variant text-label-sm font-normal">• Precision Agronomy Engine</span>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-x-space-lg gap-y-2">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="disease-library" href="#">Disease Compendium</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="weather-and-risk" href="#">Spread Models</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="treatment-and-plan" href="#">Treatment Protocols</a>
+</div>
+<p class="font-body-sm text-label-sm text-on-surface-variant">© 2025 CropDoc. Clinical field decision support.</p>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"outline-variant":"#becabc","on-primary-container":"#d3ffd5","on-tertiary-container":"#c5fff7","surface-dim":"#d2d9f4","secondary-container":"#fd925b","inverse-primary":"#79db8d","surface":"#faf8ff","on-error-container":"#93000a","surface-container-low":"#f2f3ff","surface-container-lowest":"#ffffff","on-tertiary":"#ffffff","inverse-surface":"#283044","on-primary":"#ffffff","outline":"#6f7a6e","surface-container-highest":"#dae2fd","on-error":"#ffffff","surface-variant":"#dae2fd","surface-container-high":"#e2e7ff","error-container":"#ffdad6","surface-bright":"#faf8ff","on-background":"#131b2e","on-surface-variant":"#3f493f","tertiary-fixed":"#9cf2e8","error":"#ba1a1a","background":"#faf8ff","tertiary-fixed-dim":"#80d5cb","on-secondary":"#ffffff","primary-container":"#15803d","tertiary-container":"#1b7c74","primary-fixed":"#95f8a7","inverse-on-surface":"#eef0ff","tertiary":"#00625b","on-secondary-fixed":"#341000","on-primary-fixed-variant":"#005323","on-primary-fixed":"#00210a","secondary-fixed-dim":"#ffb693","on-tertiary-fixed":"#00201d","on-secondary-container":"#712c00","on-surface":"#131b2e","primary":"#00652c","primary-fixed-dim":"#79db8d","surface-container":"#eaedff","secondary-fixed":"#ffdbcb","secondary":"#9a4614","surface-tint":"#006d30","on-secondary-fixed-variant":"#7a3000","on-tertiary-fixed-variant":"#00504a"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-2xl":"3rem","space-md":"1rem","gutter-tablet":"1.5rem","gutter-desktop":"2rem","margin-desktop":"3rem","gutter":"1rem","space-xs":"0.25rem","space-lg":"1.5rem","margin":"1rem","space-xl":"2rem","margin-tablet":"2rem"},"fontFamily":{"body-md":["Inter"],"headline-sm":["Plus Jakarta Sans"],"label-sm":["Inter"],"metric-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"display":["Plus Jakarta Sans"],"label-md":["Inter"],"headline-lg":["Plus Jakarta Sans"],"display-mobile":["Plus Jakarta Sans"],"label-mono":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"body-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"metric-xl":["Plus Jakarta Sans"]},"fontSize":{"body-md":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"600"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"metric-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-sm":["14px",{"lineHeight":"20px","letterSpacing":"0.005em","fontWeight":"400"}],"display":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"800"}],"label-md":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"700"}],"display-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"800"}],"label-mono":["13px",{"lineHeight":"18px","letterSpacing":"0.03em","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-lg":["18px",{"lineHeight":"28px","letterSpacing":"-0.005em","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"metric-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.03em","fontWeight":"800"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop"><div class="h-20 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md shrink-0"><a class="flex items-center gap-space-sm" data-path="scan-and-detect" href="#"><img alt="CropDoc Emblem Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA52OGrrS2TqxyXAIAiDGbVsz-z17jywsC3uumUx-_UDCIXZnQacK2PLZz_xvItA6KFlki-RXGGtWZDJYvH_2ZjpLw1cOLyHloGm4zWvp6AGzMHA6xhQZSvcOOpyTo_R9YRwdlXr7mhGhWfsLcylk0zTX9g_TGIrS0mT8OVLW7AV_DuhYRr3ZS7zxeLWv8fOHh1KAUinJrGM8arLWe2CrWjDAGL59AXg6AvmsOMwA4e89uFE7_FGHv4"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">CropDoc</span><span class="font-label-mono text-label-mono text-primary font-semibold tracking-wider uppercase text-[10px] leading-tight">Clinical Agronomy</span></div></a><span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">AI Field Health</span></div><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm rounded-lg"><a class="px-3 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg" data-path="scan-and-detect" href="#">Scan &amp; Detect</a><a aria-current="page" class="px-3 py-2 transition-colors bg-primary-container text-on-primary-container font-headline-sm rounded-lg" data-path="dashboard" href="#">Dashboard</a><a class="px-3 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg" data-path="scan-history" href="#">Scan History</a><a class="px-3 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg" data-path="disease-library" href="#">Disease Library</a><a class="px-3 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg" data-path="weather-and-spread-risk" href="#">Weather &amp; Spread Risk</a></nav><div class="flex items-center gap-space-sm sm:gap-space-md shrink-0"><div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-tertiary">near_me</span><span class="font-label-sm text-label-sm">Salinas Valley, CA • 68°F Partly Cloudy</span></div><span class="inline-flex items-center px-2 py-1 rounded-full bg-surface-container-high text-on-surface font-label-mono text-label-mono"><span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span>Field Node 04</span><button aria-label="Notifications" class="relative p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button><div class="relative group"><button class="flex items-center gap-space-sm pl-1 pr-2 py-1 rounded-full hover:bg-surface-container transition-all" type="button"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDimdBfdIWn4lQN9JOUiYaDIhmjfgqi3Y3_HFALAEzSNIH8zIdIjtDB2dDfGZFfKIg3-pZ2VBy_yvBP-ldjVpFcYY7TeT7LUHAfOZU-Qw5PK_urKmoFUbpZgJHiiBnBy4kE_4vXUWuQimoBBZIyZxTKw1mb57TYmQILjtQgarUhS3YtldrRdqHG86kWv8gxFQj8PW3mSLwjZGzGWb4lktTcrIUig54RDpdztB3t2EiiLApc76msZQ9a"/><div class="hidden sm:flex flex-col text-left"><span class="font-headline-sm text-label-md text-on-surface leading-tight">Sarah Lin</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Lead Agronomist</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span></button><div class="absolute right-0 top-full mt-2 w-56 rounded-xl bg-surface-container-lowest shadow-[0_12px_32px_-4px_rgba(15,23,42,0.16)] py-2 hidden group-hover:block group-focus-within:block z-50"><div class="px-4 py-2 border-b border-surface-container-high"><p class="font-label-sm text-label-sm text-on-surface font-bold">Salinas Experimental Station</p><p class="font-label-mono text-label-mono text-on-surface-variant text-[11px]">Guest Mode: Certified Pro</p></div><a class="flex items-center px-4 py-2 font-label-md text-label-md text-on-surface hover:bg-surface-container transition-colors" data-path="user-profile-and-settings" href="#"><span class="material-symbols-outlined mr-2 text-[18px] text-on-surface-variant">person</span>Profile &amp; Settings</a><a class="flex items-center px-4 py-2 font-label-md text-label-md text-on-surface hover:bg-surface-container transition-colors" data-path="farm-selector" href="#"><span class="material-symbols-outlined mr-2 text-[18px] text-on-surface-variant">swap_horiz</span>Switch Farm</a><div class="my-1 border-t border-surface-container-high"></div><a class="flex items-center px-4 py-2 font-label-md text-label-md text-error hover:bg-error-container hover:text-on-error-container transition-colors" data-path="sign-out" href="#"><span class="material-symbols-outlined mr-2 text-[18px]">logout</span>Sign Out</a></div></div></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-200px)]"><div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop pt-space-md"><aside class="w-full rounded-xl bg-secondary-fixed text-on-secondary-fixed p-space-md flex items-start justify-between gap-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] mb-space-lg"><div class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-[20px] text-secondary mt-0.5 shrink-0">warning</span><div><p class="font-headline-sm text-headline-sm text-on-secondary-fixed">Field Advisory: Elevated Late Blight Risk</p><p class="font-body-sm text-body-sm text-on-secondary-fixed-variant">Coastal valley sensors report 84% relative humidity. Recommended preventive scouting within next 24 hours.</p></div></div><button aria-label="Dismiss alert" class="p-1 text-on-secondary-fixed hover:bg-secondary-container hover:text-on-secondary-container rounded-lg transition-colors shrink-0" onclick="this.parentElement.remove()" type="button"><span class="material-symbols-outlined text-[18px]">close</span></button></aside></div><div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop pb-space-2xl"><div class="flex flex-col w-full">
+<!-- Top Command & Filter Deck -->
+<section class="w-full mb-space-lg">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex flex-col gap-space-xs max-w-2xl">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label-mono text-label-mono">
+<span class="w-2 h-2 rounded-full bg-primary-fixed"></span>
+            LIVE TELEMETRY ACTIVE
+          </span>
+<span class="font-label-mono text-label-mono text-on-surface-variant">NODE CLUSTER: SAL-WEST-B</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Farm Health Analytics &amp; Scouting Intelligence</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time pathogen propagation indices, multi-spectral diagnostics, and prescriptive agronomic interventions.</p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm sm:gap-space-md">
+<!-- Farm Selector Dropdown -->
+<div class="relative min-w-[280px]">
+<label class="sr-only" for="farm-select">Selected Ranch Block</label>
+<div class="flex items-center justify-between px-space-md py-2.5 bg-surface-container-low rounded-xl text-on-surface cursor-pointer shadow-sm hover:bg-surface-container transition-all">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[20px] text-primary">terrain</span>
+<span class="font-label-md text-label-md font-semibold truncate">West Salinas Ranch • Block B</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">unfold_more</span>
+</div>
+</div>
+<!-- Export Action Group -->
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-xl">
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-error">picture_as_pdf</span>
+            PDF
+          </button>
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-transparent text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">table_chart</span>
+            CSV
+          </button>
+<button class="flex items-center gap-1 px-3 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-sm text-label-sm hover:opacity-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+            Export
+          </button>
+</div>
+</div>
+</div>
+<!-- Time Window Selector Ribbon -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm mt-space-md pt-1">
+<div class="flex items-center gap-2 overflow-x-auto pb-1">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider mr-2 hidden sm:inline-block">Temporal Range:</span>
+<button class="px-3.5 py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+          Last 7 Days
+        </button>
+<button class="px-4 py-1.5 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary-container shadow-sm font-semibold flex items-center gap-1.5" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span>
+          Last 30 Days
+        </button>
+<button class="px-3.5 py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+          This Season (90d)
+        </button>
+<button class="px-3.5 py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+          Year to Date
+        </button>
+</div>
+<div class="flex items-center gap-3 font-label-mono text-label-mono text-on-surface-variant text-xs">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">autorenew</span>
+          Sync interval: 5m
+        </span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Target: Solanaceae / Alliums</span>
+</div>
+</div>
+</section>
+<!-- Top KPI Metric Cards Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-xl">
+<!-- KPI 1: Scans Performed -->
+<div class="relative bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between overflow-hidden">
+<div class="flex items-start justify-between mb-space-sm">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider">Total Scans Performed</span>
+<span class="font-metric-xl text-metric-xl text-on-surface mt-1">184</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container text-primary">
+<span class="material-symbols-outlined text-[24px]">document_scanner</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 mt-auto">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+          +18.4%
+        </span>
+<!-- Sparkline SVG -->
+<svg class="w-24 h-7 text-primary" fill="none" preserveaspectratio="none" viewbox="0 0 96 28">
+<path d="M1 22 L14 19 L26 23 L40 14 L54 17 L68 9 L82 12 L95 3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M1 22 L14 19 L26 23 L40 14 L54 17 L68 9 L82 12 L95 3 L95 28 L1 28 Z" fill="currentColor" fill-opacity="0.12"></path>
+</svg>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant text-[11px] mt-2 block">vs 155 scans in prior 30-day window</span>
+</div>
+<!-- KPI 2: Healthy vs Compromised -->
+<div class="relative bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between overflow-hidden">
+<div class="flex items-start justify-between mb-space-sm">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider">Health Integrity Index</span>
+<span class="font-metric-xl text-metric-xl text-primary mt-1">64.1%</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container text-tertiary">
+<span class="material-symbols-outlined text-[24px]">spa</span>
+</div>
+</div>
+<!-- Stacked Mini Progress Bar -->
+<div class="w-full bg-surface-container-high rounded-full h-2.5 overflow-hidden flex my-1">
+<div class="bg-primary-container h-full" style="width: 64.1%" title="Healthy: 118"></div>
+<div class="bg-secondary-container h-full" style="width: 23.9%" title="Mild/Mod: 44"></div>
+<div class="bg-error h-full" style="width: 12.0%" title="Severe: 22"></div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-mono text-label-mono text-xs pt-1">
+<span class="text-on-surface font-semibold">118 Clean</span>
+<span class="text-secondary font-semibold">44 Warning</span>
+<span class="text-error font-semibold">22 Critical</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant text-[11px] mt-2 block">66 total compromised leaves logged</span>
+</div>
+<!-- KPI 3: Outbreaks Under Treatment -->
+<div class="relative bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between overflow-hidden">
+<div class="flex items-start justify-between mb-space-sm">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider">High-Severity Outbreaks</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-metric-xl text-metric-xl text-error">3</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Active Blocks</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error text-on-error font-label-sm text-label-sm font-bold tracking-wide animate-pulse">
+          URGENT
+        </span>
+</div>
+<div class="bg-error-container/60 p-2.5 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0">local_fire_department</span>
+<p class="font-body-sm text-body-sm text-on-error-container text-xs leading-tight">
+          Block B-12 (Late Blight), Block C-04 (Bacterial Canker), Row 09 (Downy Mildew)
+        </p>
+</div>
+<span class="font-label-mono text-label-mono text-error text-[11px] mt-2 block font-semibold">Spray window closes in 14 hours</span>
+</div>
+<!-- KPI 4: Diagnostic Confidence -->
+<div class="relative bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between overflow-hidden">
+<div class="flex items-start justify-between mb-space-sm">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider">Avg Diagnostic Confidence</span>
+<span class="font-metric-xl text-metric-xl text-on-surface mt-1">94.8%</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container text-primary">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex -space-x-1.5 overflow-hidden">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container font-label-mono text-[10px] flex items-center justify-center font-bold">SL</div>
+<div class="w-6 h-6 rounded-full bg-tertiary-container text-on-tertiary-container font-label-mono text-[10px] flex items-center justify-center font-bold">MR</div>
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container font-label-mono text-[10px] flex items-center justify-center font-bold">AK</div>
+<div class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant font-label-mono text-[10px] flex items-center justify-center font-bold">+9</div>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant text-xs">12 Field Scouts Active</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant text-[11px] mt-2 block">Mobile neural net inference &lt;140ms</span>
+</div>
+</section>
+<!-- Visual Charts Section (Bento Grid) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-md mb-space-xl">
+<!-- Chart 1: 30-Day Crop Health Trend (Stacked Visual Bar Visualization) -->
+<div class="lg:col-span-8 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Crop Health Trend Over Time</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Daily scan outcomes partitioned by symptom severity (30-day window)</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container"></span> Healthy
+          </span>
+<span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary-container"></span> Mild/Mod
+          </span>
+<span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface">
+<span class="w-2.5 h-2.5 rounded-sm bg-error"></span> Severe
+          </span>
+</div>
+</div>
+<!-- Custom SVG High-Contrast Stacked Column Visualization -->
+<div class="w-full h-56 pt-2">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 720 200">
+<!-- Background Grid Lines -->
+<line class="text-surface-container-high" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="720" y1="20" y2="20"></line>
+<line class="text-surface-container-high" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="720" y1="70" y2="70"></line>
+<line class="text-surface-container-high" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="720" y1="120" y2="120"></line>
+<line class="text-surface-container-high" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="720" y1="170" y2="170"></line>
+<!-- 20 Stacked Date Columns -->
+<!-- Col 1 -->
+<rect fill="#15803d" height="85" rx="2" width="18" x="15" y="50"></rect>
+<rect fill="#fd925b" height="25" width="18" x="15" y="135"></rect>
+<rect fill="#ba1a1a" height="10" width="18" x="15" y="160"></rect>
+<!-- Col 2 -->
+<rect fill="#15803d" height="95" rx="2" width="18" x="50" y="40"></rect>
+<rect fill="#fd925b" height="20" width="18" x="50" y="135"></rect>
+<rect fill="#ba1a1a" height="15" width="18" x="50" y="155"></rect>
+<!-- Col 3 -->
+<rect fill="#15803d" height="80" rx="2" width="18" x="85" y="60"></rect>
+<rect fill="#fd925b" height="18" width="18" x="85" y="140"></rect>
+<rect fill="#ba1a1a" height="12" width="18" x="85" y="158"></rect>
+<!-- Col 4 -->
+<rect fill="#15803d" height="110" rx="2" width="18" x="120" y="30"></rect>
+<rect fill="#fd925b" height="22" width="18" x="120" y="140"></rect>
+<rect fill="#ba1a1a" height="8" width="18" x="120" y="162"></rect>
+<!-- Col 5 -->
+<rect fill="#15803d" height="75" rx="2" width="18" x="155" y="65"></rect>
+<rect fill="#fd925b" height="15" width="18" x="155" y="140"></rect>
+<rect fill="#ba1a1a" height="15" width="18" x="155" y="155"></rect>
+<!-- Col 6 (Rain Spike) -->
+<rect fill="#15803d" height="45" rx="2" width="18" x="190" y="80"></rect>
+<rect fill="#fd925b" height="30" width="18" x="190" y="125"></rect>
+<rect fill="#ba1a1a" height="25" width="18" x="190" y="155"></rect>
+<!-- Col 7 -->
+<rect fill="#15803d" height="50" rx="2" width="18" x="225" y="70"></rect>
+<rect fill="#fd925b" height="32" width="18" x="225" y="120"></rect>
+<rect fill="#ba1a1a" height="28" width="18" x="225" y="152"></rect>
+<!-- Col 8 -->
+<rect fill="#15803d" height="85" rx="2" width="18" x="260" y="45"></rect>
+<rect fill="#fd925b" height="25" width="18" x="260" y="130"></rect>
+<rect fill="#ba1a1a" height="15" width="18" x="260" y="155"></rect>
+<!-- Col 9 -->
+<rect fill="#15803d" height="100" rx="2" width="18" x="295" y="35"></rect>
+<rect fill="#fd925b" height="22" width="18" x="295" y="135"></rect>
+<rect fill="#ba1a1a" height="13" width="18" x="295" y="157"></rect>
+<!-- Col 10 -->
+<rect fill="#15803d" height="85" rx="2" width="18" x="330" y="55"></rect>
+<rect fill="#fd925b" height="18" width="18" x="330" y="140"></rect>
+<rect fill="#ba1a1a" height="12" width="18" x="330" y="158"></rect>
+<!-- Col 11 -->
+<rect fill="#15803d" height="110" rx="2" width="18" x="365" y="30"></rect>
+<rect fill="#fd925b" height="20" width="18" x="365" y="140"></rect>
+<rect fill="#ba1a1a" height="10" width="18" x="365" y="160"></rect>
+<!-- Col 12 -->
+<rect fill="#15803d" height="98" rx="2" width="18" x="400" y="40"></rect>
+<rect fill="#fd925b" height="24" width="18" x="400" y="138"></rect>
+<rect fill="#ba1a1a" height="8" width="18" x="400" y="162"></rect>
+<!-- Col 13 -->
+<rect fill="#15803d" height="90" rx="2" width="18" x="435" y="50"></rect>
+<rect fill="#fd925b" height="20" width="18" x="435" y="140"></rect>
+<rect fill="#ba1a1a" height="10" width="18" x="435" y="160"></rect>
+<!-- Col 14 (Fog Event) -->
+<rect fill="#15803d" height="55" rx="2" width="18" x="470" y="75"></rect>
+<rect fill="#fd925b" height="28" width="18" x="470" y="130"></rect>
+<rect fill="#ba1a1a" height="22" width="18" x="470" y="158"></rect>
+<!-- Col 15 -->
+<rect fill="#15803d" height="75" rx="2" width="18" x="505" y="60"></rect>
+<rect fill="#fd925b" height="22" width="18" x="505" y="135"></rect>
+<rect fill="#ba1a1a" height="18" width="18" x="505" y="157"></rect>
+<!-- Col 16 -->
+<rect fill="#15803d" height="95" rx="2" width="18" x="540" y="45"></rect>
+<rect fill="#fd925b" height="20" width="18" x="540" y="140"></rect>
+<rect fill="#ba1a1a" height="10" width="18" x="540" y="160"></rect>
+<!-- Col 17 -->
+<rect fill="#15803d" height="105" rx="2" width="18" x="575" y="35"></rect>
+<rect fill="#fd925b" height="20" width="18" x="575" y="140"></rect>
+<rect fill="#ba1a1a" height="10" width="18" x="575" y="160"></rect>
+<!-- Col 18 -->
+<rect fill="#15803d" height="120" rx="2" width="18" x="610" y="25"></rect>
+<rect fill="#fd925b" height="18" width="18" x="610" y="145"></rect>
+<rect fill="#ba1a1a" height="7" width="18" x="610" y="163"></rect>
+<!-- Col 19 -->
+<rect fill="#15803d" height="110" rx="2" width="18" x="645" y="30"></rect>
+<rect fill="#fd925b" height="22" width="18" x="645" y="140"></rect>
+<rect fill="#ba1a1a" height="8" width="18" x="645" y="162"></rect>
+<!-- Col 20 (Current) -->
+<rect fill="#15803d" height="100" rx="2" width="18" x="680" y="35"></rect>
+<rect fill="#fd925b" height="22" width="18" x="680" y="135"></rect>
+<rect fill="#ba1a1a" height="13" width="18" x="680" y="157"></rect>
+</svg>
+</div>
+<div class="flex items-center justify-between pt-2 border-t-0 font-label-mono text-label-mono text-on-surface-variant text-[11px]">
+<span>Day 01 (Oct 18)</span>
+<span>Day 10 (Oct 28)</span>
+<span>Day 20 (Nov 07)</span>
+<span class="text-primary font-bold">Today (Nov 17 - 184 Scans Total)</span>
+</div>
+</div>
+<!-- Chart 2: Disease Breakdown by Prevalence -->
+<div class="lg:col-span-4 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Disease Prevalence</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Relative frequency of validated pathogens</p>
+<div class="space-y-space-sm">
+<!-- Item 1 -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface font-semibold">Early Blight <span class="text-on-surface-variant font-normal">(Tomato)</span></span>
+<span class="font-label-mono font-bold text-primary">34%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 34%"></div>
+</div>
+</div>
+<!-- Item 2 -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface font-semibold">Powdery Mildew <span class="text-on-surface-variant font-normal">(Cucurbits)</span></span>
+<span class="font-label-mono font-bold text-tertiary">22%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 22%"></div>
+</div>
+</div>
+<!-- Item 3 -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface font-semibold">Late Blight <span class="text-on-surface-variant font-normal">(Potato/Tom)</span></span>
+<span class="font-label-mono font-bold text-error">18%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 18%"></div>
+</div>
+</div>
+<!-- Item 4 -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface font-semibold">Downy Mildew <span class="text-on-surface-variant font-normal">(Spinach)</span></span>
+<span class="font-label-mono font-bold text-secondary">14%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 14%"></div>
+</div>
+</div>
+<!-- Item 5 -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface font-semibold">Other / Physiological Stress</span>
+<span class="font-label-mono font-bold text-on-surface-variant">12%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-outline-variant h-full rounded-full" style="width: 12%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant text-xs">Total Positives: 66 Scans</span>
+<a class="font-label-sm text-label-sm text-primary font-semibold hover:underline flex items-center gap-1" href="#">
+          Open Disease Index <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Split Charts: Pathogen Classification & Severity Tiering -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-space-md mb-space-xl">
+<!-- Chart 3: Pathogen Distribution (Doughnut) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col sm:flex-row items-center justify-between gap-space-lg">
+<div class="flex flex-col max-w-xs">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase">Etiology Breakdown</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1">Pathogen Classification</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 mb-space-md">Microbial profile across symptomatic tissue samples.</p>
+<div class="space-y-1.5 font-label-sm text-label-sm">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>Fungal</span>
+<span class="font-label-mono font-bold text-on-surface">72%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>Bacterial</span>
+<span class="font-label-mono font-bold text-on-surface">16%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-tertiary-container"></span>Viral</span>
+<span class="font-label-mono font-bold text-on-surface">8%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-surface-dim"></span>Pest-induced</span>
+<span class="font-label-mono font-bold text-on-surface">4%</span>
+</div>
+</div>
+</div>
+<!-- Doughnut Chart (Inline SVG) -->
+<div class="relative w-44 h-44 shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<!-- Background Track -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#eaedff" stroke-width="14"></circle>
+<!-- Fungal: 72% -> circumference = 238.76, 72% = 171.9 -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#15803d" stroke-dasharray="171.9 238.76" stroke-dashoffset="0" stroke-width="14"></circle>
+<!-- Bacterial: 16% -> 38.2 -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#fd925b" stroke-dasharray="38.2 238.76" stroke-dashoffset="-171.9" stroke-width="14"></circle>
+<!-- Viral: 8% -> 19.1 -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#1b7c74" stroke-dasharray="19.1 238.76" stroke-dashoffset="-210.1" stroke-width="14"></circle>
+<!-- Pest: 4% -> 9.55 -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#6f7a6e" stroke-dasharray="9.55 238.76" stroke-dashoffset="-229.2" stroke-width="14"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center text-center">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold leading-none">72%</span>
+<span class="font-label-mono text-[10px] text-on-surface-variant uppercase mt-0.5">Fungal Dom.</span>
+</div>
+</div>
+</div>
+<!-- Chart 4: Severity Distribution (Diagnostic Quadrants) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<div>
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase">Symptom Gradients</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1">Severity Distribution</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">pie_chart</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm my-auto">
+<!-- Low/Healthy Tier -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-primary">Normal / None</span>
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+</div>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold">64%</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant text-xs">(118)</span>
+</div>
+<span class="font-label-mono text-label-mono text-[11px] text-on-surface-variant mt-1">Vigor index: Optimal</span>
+</div>
+<!-- Mild Tier -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-secondary">Mild Severity</span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+</div>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold">14%</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant text-xs">(26)</span>
+</div>
+<span class="font-label-mono text-label-mono text-[11px] text-on-surface-variant mt-1">&lt;5% Foliar coverage</span>
+</div>
+<!-- Moderate Tier -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-secondary-container">Moderate</span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+</div>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold">12%</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant text-xs">(22)</span>
+</div>
+<span class="font-label-mono text-label-mono text-[11px] text-on-surface-variant mt-1">5-25% Foliar chlorosis</span>
+</div>
+<!-- Severe Tier -->
+<div class="p-space-sm rounded-xl bg-error-container/40 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-error">Severe Critical</span>
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+</div>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-error font-extrabold">10%</span>
+<span class="font-label-mono text-label-mono text-on-error-container text-xs">(18)</span>
+</div>
+<span class="font-label-mono text-label-mono text-[11px] text-error font-semibold mt-1">Immediate spray protocol</span>
+</div>
+</div>
+<p class="font-label-mono text-label-mono text-on-surface-variant text-xs mt-3">Calculated via automated canopy computer vision segmentation.</p>
+</div>
+</section>
+<!-- Recent High-Priority Field Detections Table Section -->
+<section class="w-full bg-surface-container-lowest rounded-xl shadow-sm p-space-lg mb-space-xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div>
+<div class="flex items-center gap-2">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-error"></span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Recent High-Priority Field Detections</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Scout-submitted leaf specimens requiring diagnostic follow-through or intervention.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-mono text-label-mono text-on-surface-variant text-xs">Filter by:</span>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors" type="button">
+          All Crops
+        </button>
+<button class="px-3 py-1.5 rounded-lg bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold" type="button">
+          High/Moderate Only
+        </button>
+</div>
+</div>
+<!-- Responsive Diagnostic Table Container -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-mono text-label-mono uppercase text-xs">
+<th class="py-3 px-4 rounded-l-lg">Scan Timestamp</th>
+<th class="py-3 px-4">Field Location</th>
+<th class="py-3 px-4">Specimen / Crop</th>
+<th class="py-3 px-4">Diagnostic Finding</th>
+<th class="py-3 px-4">Severity Tier</th>
+<th class="py-3 px-4">Remediation Status</th>
+<th class="py-3 px-4 text-right rounded-r-lg">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/50 font-body-sm text-body-sm">
+<!-- Row 1: Severe Early Blight -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-label-mono text-label-mono text-on-surface">
+              Today, 09:42 AM
+              <span class="block text-[11px] text-on-surface-variant">Scout: Sarah Lin (Lead)</span>
+</td>
+<td class="py-3.5 px-4 font-semibold text-on-surface">Field 4 • Row 12</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-lg object-cover" data-alt="Close up photographic inspection of tomato leaf with concentric dark brown fungal lesion spots and yellow chlorotic halos, high resolution agronomic photography, natural overcast light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIllbMHBY_uoX3ihXkk7nQ66013iBwiC8oJlit31L9KGfU0YxbqAkF06pYsLh8A8k1LLIXxPfYoHAGv1glRt9FZla3kLE4E0twIOS097E-yMDzFZtA3IMdv9caDUPZ94pb4mQKjlYQ6NSp45TjiBC1P69TvkTcUyRGjhaePl9L44dCNxZYrFAbsZpdggo_L0XIUbSFX77q17LSdcitVYwgAj_qT5vrvEsNu3zoIg1Hucsls6DXksFp"/>
+<div>
+<span class="font-semibold text-on-surface block leading-tight">Tomato</span>
+<span class="font-label-mono text-[11px] text-on-surface-variant">Roma VF Variety</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-semibold text-error flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                Early Blight (Alternaria)
+              </span>
+<span class="font-label-mono text-[11px] text-on-surface-variant">Confidence: 98.4%</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">
+                Severe (Tier 3)
+              </span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container text-primary font-label-mono text-label-mono text-xs font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Sprayed 2h ago
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:opacity-90 transition-all shadow-sm" type="button">
+                View Full Diagnostic Report
+              </button>
+</td>
+</tr>
+<!-- Row 2: Bacterial Spot Moderate -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-label-mono text-label-mono text-on-surface">
+              Today, 08:15 AM
+              <span class="block text-[11px] text-on-surface-variant">Scout: Marcus Reed</span>
+</td>
+<td class="py-3.5 px-4 font-semibold text-on-surface">Field 2 • Row 3</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-lg object-cover" data-alt="Macro photo of bell pepper leaf displaying small water-soaked necrotic lesions characteristic of bacterial spot disease, crisp field lighting, vibrant green chlorophyll background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC855nz_E3S-IBRLznlnjQgAgJ_34BYfoLV3jr66752shkmCzDrPyOKnkJN-wTNEJ-uyeaH69TFvd-lxGVGJ3y51OYqm4rGqQlZcnTw-XlD5nmSmwwLx2kYFNoSEJqxzoWLSPlnHA8mWxR1PJBY8Xf7zcyJxOkIsiIvvxIhOBwSO6lM8XxwmCfYGkDK2RmlSeG4fxK9ysMREu5GhosR-plcYJcV87MqUPZi8muIWmg5Ij3roRljVuwf"/>
+<div>
+<span class="font-semibold text-on-surface block leading-tight">Bell Pepper</span>
+<span class="font-label-mono text-[11px] text-on-surface-variant">King Arthur Hybrid</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-semibold text-secondary flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                Bacterial Spot (Xanthomonas)
+              </span>
+<span class="font-label-mono text-[11px] text-on-surface-variant">Confidence: 91.2%</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+                Moderate (Tier 2)
+              </span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono text-xs">
+<span class="material-symbols-outlined text-[14px] text-secondary">schedule</span>
+                Scouting scheduled
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-all" type="button">
+                View Full Diagnostic Report
+              </button>
+</td>
+</tr>
+<!-- Row 3: Greenhouse Cleared -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-label-mono text-label-mono text-on-surface">
+              Yesterday, 04:30 PM
+              <span class="block text-[11px] text-on-surface-variant">Scout: Ananya Roy</span>
+</td>
+<td class="py-3.5 px-4 font-semibold text-on-surface">Greenhouse 1 • Bay 4</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-lg object-cover" data-alt="Flawless vibrant green tomato foliage inside a high tech greenhouse setting, clean leaves without lesions or chlorosis, bright diffused sunlight, clinical agronomic inspection shot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYClNSPcyv21FiWqmnSL3zL86lzioz25Oukla1vytD-coJ5m3KNRJuMQkRQDQooEKKIjlaZJSsGpN27ovSp2xcQhmlxvSXuTL2wMBCyPepwrXg7CSt857JeUWcgfcPNf47x6cMTwwva_lJ9fvAr73W4ar9kF_7gicA7vtHbiKzzqaenK7l9kWUy3KsbYd8kCqSYuAneIL636xR4AcboT_d9qqWwwuH6Fc0KhIWT-4qsrxar3NXctyO"/>
+<div>
+<span class="font-semibold text-on-surface block leading-tight">Heirloom Tomato</span>
+<span class="font-label-mono text-[11px] text-on-surface-variant">Cherokee Purple</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-semibold text-primary flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                Healthy Foliar Tissue
+              </span>
+<span class="font-label-mono text-[11px] text-on-surface-variant">Confidence: 99.6%</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold">
+                Healthy (Tier 0)
+              </span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-mono text-label-mono text-xs">
+<span class="material-symbols-outlined text-[14px] text-primary">verified</span>
+                Cleared
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-all" type="button">
+                View Full Diagnostic Report
+              </button>
+</td>
+</tr>
+<!-- Row 4: Late Blight Suspect -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-label-mono text-label-mono text-on-surface">
+              Yesterday, 02:10 PM
+              <span class="block text-[11px] text-on-surface-variant">Scout: Sarah Lin (Lead)</span>
+</td>
+<td class="py-3.5 px-4 font-semibold text-on-surface">Field 3 • Section E</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-lg object-cover" data-alt="Potato leaf infected with Phytophthora infestans late blight showing irregular oily dark water soaked patches and white sporulation on leaf underside, botanical diagnosis photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChSfBdgt4oXGdJ6hSpbpTeg_9zR3CUW9L5Q5VjcOGKrpLTBb3K9zCZLziu3ZV9nVNrVxyPaGam4YtVj4ktQG_evv_UU5vLXu6xl7arC0NcPlidJj9uTtDJIW6oE4dOCjQ8DzkcNa7vUUrZgZQ2Umb9zIy6b_oWXYlgOAcJv17FLH7vDKyYGifyvh3jKZNHDzvuQUV0rtNnKH6gyyNpHi-I8NsJ7zoc6tXXA-tQPx1Yb2SfK6p1MpKz"/>
+<div>
+<span class="font-semibold text-on-surface block leading-tight">Russet Potato</span>
+<span class="font-label-mono text-[11px] text-on-surface-variant">Norkotah Strain</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-semibold text-error flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                Late Blight (Phytophthora)
+              </span>
+<span class="font-label-mono text-[11px] text-on-surface-variant">Confidence: 96.9%</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">
+                Severe (Tier 3)
+              </span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-error-container/50 text-error font-label-mono text-label-mono text-xs font-semibold">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                Quarantine flagged
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:opacity-90 transition-all shadow-sm" type="button">
+                View Full Diagnostic Report
+              </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Navigation -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm pt-space-md mt-space-md border-t-0">
+<span class="font-label-mono text-label-mono text-on-surface-variant text-xs">Displaying 4 of 66 prioritized detections (Last 30 Days)</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors disabled:opacity-40" disabled="" type="button">
+          Previous
+        </button>
+<span class="font-label-mono text-label-mono text-xs px-2 text-on-surface font-bold">Page 1 of 17</span>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors" type="button">
+          Next
+        </button>
+</div>
+</div>
+</section>
+<!-- Weather Risk Matrix & Field Scouting Recommendations -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-md mb-space-2xl">
+<!-- 72h Moisture Forecast Matrix -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">storm</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Microclimate &amp; Spore Dispersion Matrix</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">72-hour moisture saturation and foliar wetness projections for Salinas Valley Basin.</p>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-mono text-xs font-semibold">
+            High Infection Window
+          </span>
+</div>
+<!-- 3-Day Risk Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm mt-space-md">
+<!-- Day 1 -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Today (Mon)</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">cloud</span>
+</div>
+<div class="my-2">
+<div class="font-metric-md text-metric-md text-on-surface">84% RH</div>
+<span class="font-label-mono text-[11px] text-on-surface-variant">Leaf Wetness: 7.2 hrs</span>
+</div>
+<div class="pt-2 border-t border-surface-container-high/60">
+<span class="inline-block w-full py-1 text-center rounded-lg bg-error-container text-on-error-container font-label-mono text-[11px] font-bold">
+                SEVERE INFECTION
+              </span>
+</div>
+</div>
+<!-- Day 2 -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Tomorrow (Tue)</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">foggy</span>
+</div>
+<div class="my-2">
+<div class="font-metric-md text-metric-md text-on-surface">78% RH</div>
+<span class="font-label-mono text-[11px] text-on-surface-variant">Leaf Wetness: 5.4 hrs</span>
+</div>
+<div class="pt-2 border-t border-surface-container-high/60">
+<span class="inline-block w-full py-1 text-center rounded-lg bg-secondary-container text-on-secondary-container font-label-mono text-[11px] font-bold">
+                MODERATE RISK
+              </span>
+</div>
+</div>
+<!-- Day 3 -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Wed (Nov 19)</span>
+<span class="material-symbols-outlined text-[18px] text-primary">wb_sunny</span>
+</div>
+<div class="my-2">
+<div class="font-metric-md text-metric-md text-on-surface">54% RH</div>
+<span class="font-label-mono text-[11px] text-on-surface-variant">Leaf Wetness: 1.1 hrs</span>
+</div>
+<div class="pt-2 border-t border-surface-container-high/60">
+<span class="inline-block w-full py-1 text-center rounded-lg bg-primary-container text-on-primary-container font-label-mono text-[11px] font-bold">
+                LOW RISK
+              </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Actionable Recommendation Dispatch -->
+<div class="mt-space-md p-3.5 rounded-xl bg-surface-container flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[22px]">calendar_today</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block leading-tight">Recommended Scouting Flight / Sweep</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant text-xs">Execute high-resolution drone multispectral sweep tomorrow at 07:00 AM PST.</span>
+</div>
+</div>
+<button class="shrink-0 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold hover:opacity-95 transition-all" type="button">
+          Queue Mission
+        </button>
+</div>
+</div>
+<!-- University Extension Agronomist Advisory Note -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div>
+<div class="flex items-start justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[24px]">school</span>
+<div>
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase text-xs">Peer Extension Advisory</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">UC Davis Cooperative Extension</h4>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high font-label-mono text-[10px] text-on-surface font-semibold">
+            BULL-2025-11B
+          </span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low text-on-surface space-y-2 mt-2">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Dr. Elena Thorne, Senior Plant Pathologist:</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            "Persistent marine layer intrusion has driven overnight foliar wetness duration past the 8-hour critical threshold in lower Salinas drainage basins. For tomato blocks exhibiting early chlorotic pinpointing, tank-mix rotation with targeted FRAC 11 &amp; FRAC 40 fungicides is strongly advised prior to the forecasted Wednesday clearing."
+          </p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-mono text-label-mono text-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+<span>Verified via Monterey County Ag Dept</span>
+</div>
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-semibold hover:underline" href="#">
+          View Fungicide Resistance Guide
+          <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+</section>
+</div></div></main><footer class="w-full bg-surface-container-low text-on-surface-variant"><div class="w-full max-w-[1280px] mx-auto px-margin md:px-gutter-tablet lg:px-gutter-desktop py-space-xl"><div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)] mb-space-xl"><div class="flex items-start gap-space-md"><span class="material-symbols-outlined text-primary text-[24px] mt-0.5 shrink-0">verified_user</span><div><h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Decision Support Notice</h4><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">CropDoc provides AI-assisted diagnostic guidance based on visual leaf symptomology and local weather models. Always verify severe or high-consequence treatments with your local university extension office or certified crop advisor before broad application.</p></div></div></div><div class="flex flex-col md:flex-row items-center justify-between gap-space-lg pb-space-lg border-b border-surface-container-highest"><div class="flex flex-wrap items-center justify-center md:justify-start gap-x-space-lg gap-y-space-sm"><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="disease-library" href="#">Disease Index</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="university-extension-partners" href="#">University Extension Partners</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="offline-field-guide" href="#">Offline Field Guide</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="api-and-agronomy-data" href="#">API &amp; Agronomy Data</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="privacy-and-farmer-data-rights" href="#">Privacy &amp; Farmer Data Rights</a></div><div class="flex items-center gap-space-sm font-label-mono text-label-mono text-on-surface-variant"><span class="inline-block w-2 h-2 rounded-full bg-primary"></span><span>Model v2.4-field online</span></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-sm font-body-sm text-body-sm text-on-surface-variant"><p>© 2025 CropDoc AgroSciences Inc. Version 2.4-field. All agronomic rights reserved.</p><p class="font-label-mono text-label-mono">ISO 11783 (ISOBUS) Telemetry Compatible</p></div></div></footer></body></html>

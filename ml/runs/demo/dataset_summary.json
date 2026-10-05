@@ -1,0 +1,32 @@
+{
+  "train": {
+    "Corn_(maize)___Common_rust_": 28,
+    "Grape___healthy": 28,
+    "Potato___Early_blight": 28,
+    "Potato___healthy": 28,
+    "Squash___Powdery_mildew": 28,
+    "Tomato___Late_blight": 28,
+    "Tomato___Tomato_mosaic_virus": 28,
+    "Tomato___healthy": 28
+  },
+  "val": {
+    "Corn_(maize)___Common_rust_": 6,
+    "Grape___healthy": 6,
+    "Potato___Early_blight": 6,
+    "Potato___healthy": 6,
+    "Squash___Powdery_mildew": 6,
+    "Tomato___Late_blight": 6,
+    "Tomato___Tomato_mosaic_virus": 6,
+    "Tomato___healthy": 6
+  },
+  "test": {
+    "Corn_(maize)___Common_rust_": 6,
+    "Grape___healthy": 6,
+    "Potato___Early_blight": 6,
+    "Potato___healthy": 6,
+    "Squash___Powdery_mildew": 6,
+    "Tomato___Late_blight": 6,
+    "Tomato___Tomato_mosaic_virus": 6,
+    "Tomato___healthy": 6
+  }
+}

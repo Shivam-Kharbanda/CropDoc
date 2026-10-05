@@ -1,0 +1,148 @@
+{
+  "best": {
+    "epoch": 3,
+    "lr": 0.0,
+    "train_loss": 0.9436599697385516,
+    "train_accuracy": 0.7366071428571429,
+    "val_loss": 0.9369308352470398,
+    "val_accuracy": 0.7291666666666666,
+    "val_top3_accuracy": 0.9791666666666666,
+    "val_precision_macro": 0.6162587412587412,
+    "val_recall_macro": 0.7291666666666667,
+    "val_f1_macro": 0.6540247678018576,
+    "monitored": "f1_macro",
+    "monitored_value": 0.6540247678018576
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 0.00075,
+      "train_loss": 1.6906367029462541,
+      "train_accuracy": 0.4375,
+      "val_loss": 1.3665002187093098,
+      "val_accuracy": 0.6666666666666666,
+      "val_top3_accuracy": 0.9791666666666666,
+      "val_precision_macro": 0.5852897102897103,
+      "val_recall_macro": 0.6666666666666667,
+      "val_f1_macro": 0.60542824049016
+    },
+    {
+      "epoch": 2,
+      "lr": 0.0002500000000000001,
+      "train_loss": 1.0863894820213318,
+      "train_accuracy": 0.7053571428571429,
+      "val_loss": 0.9918636878331503,
+      "val_accuracy": 0.7291666666666666,
+      "val_top3_accuracy": 0.9791666666666666,
+      "val_precision_macro": 0.6145833333333334,
+      "val_recall_macro": 0.7291666666666667,
+      "val_f1_macro": 0.6527777777777777
+    },
+    {
+      "epoch": 3,
+      "lr": 0.0,
+      "train_loss": 0.9436599697385516,
+      "train_accuracy": 0.7366071428571429,
+      "val_loss": 0.9369308352470398,
+      "val_accuracy": 0.7291666666666666,
+      "val_top3_accuracy": 0.9791666666666666,
+      "val_precision_macro": 0.6162587412587412,
+      "val_recall_macro": 0.7291666666666667,
+      "val_f1_macro": 0.6540247678018576
+    }
+  ],
+  "train_seconds": 82.83715741699962,
+  "class_names": [
+    "Corn_(maize)___Common_rust_",
+    "Grape___healthy",
+    "Potato___Early_blight",
+    "Potato___healthy",
+    "Squash___Powdery_mildew",
+    "Tomato___Late_blight",
+    "Tomato___Tomato_mosaic_virus",
+    "Tomato___healthy"
+  ],
+  "config": {
+    "data": {
+      "root": "data/demo",
+      "extra_roots": [],
+      "image_size": 160,
+      "val_split": 0.2,
+      "test_split": 0.2,
+      "use_predefined_splits": true,
+      "batch_size": 16,
+      "num_workers": 0,
+      "pin_memory": false,
+      "balance_classes": true,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "augmentation": {
+      "horizontal_flip": 0.5,
+      "vertical_flip": 0.2,
+      "rotation_degrees": 15.0,
+      "color_jitter": 0.15,
+      "random_resized_crop_scale": [
+        0.8,
+        1.0
+      ],
+      "gaussian_blur": 0.0,
+      "random_erasing": 0.0
+    },
+    "model": {
+      "name": "efficientnet_b0",
+      "pretrained": true,
+      "dropout": 0.2,
+      "freeze_backbone_epochs": 0
+    },
+    "optim": {
+      "epochs": 3,
+      "lr": 0.001,
+      "backbone_lr": 0.0002,
+      "weight_decay": 0.0001,
+      "optimizer": "adamw",
+      "scheduler": "cosine",
+      "warmup_epochs": 0,
+      "label_smoothing": 0.05,
+      "grad_clip": 1.0,
+      "amp": false,
+      "early_stopping_patience": 0,
+      "monitor": "val_f1_macro"
+    },
+    "runtime": {
+      "seed": 42,
+      "device": "auto",
+      "output_dir": "runs/demo",
+      "experiment_name": "cropdoc-demo",
+      "log_every": 5,
+      "tensorboard": false,
+      "save_last": true
+    }
+  },
+  "test": {
+    "loss": 0.899387538433075,
+    "accuracy": 0.75,
+    "top3_accuracy": 0.9375,
+    "precision_macro": 0.6285714285714286,
+    "recall_macro": 0.75,
+    "f1_macro": 0.66875,
+    "per_class_f1": {
+      "Corn_(maize)___Common_rust_": 1.0,
+      "Grape___healthy": 0.0,
+      "Potato___Early_blight": 1.0,
+      "Potato___healthy": 0.6,
+      "Squash___Powdery_mildew": 1.0,
+      "Tomato___Late_blight": 1.0,
+      "Tomato___Tomato_mosaic_virus": 0.75,
+      "Tomato___healthy": 0.0
+    }
+  }
+}

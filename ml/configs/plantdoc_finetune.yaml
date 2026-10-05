@@ -1,0 +1,60 @@
+# Stage-2 recipe: after training on the (lab-quality) PlantVillage images,
+# fine-tune on PlantDoc field photographs so the model survives real farm
+# conditions - cluttered backgrounds, mixed lighting, multiple leaves.
+#
+#   python -m cropdoc.train --config configs/plantdoc_finetune.yaml \
+#       --resume runs/efficientnet_b0/best.pt
+#
+# Note the much lower learning rate and stronger augmentation.
+data:
+  root: data/PlantVillage
+  extra_roots:
+    - data/PlantDoc
+  image_size: 224
+  val_split: 0.15
+  test_split: 0.15
+  use_predefined_splits: true
+  batch_size: 32
+  num_workers: 4
+  pin_memory: true
+  balance_classes: true
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+augmentation:
+  horizontal_flip: 0.5
+  vertical_flip: 0.3
+  rotation_degrees: 35.0
+  color_jitter: 0.3
+  random_resized_crop_scale: [0.55, 1.0]
+  gaussian_blur: 0.25
+  random_erasing: 0.25
+
+model:
+  name: efficientnet_b0
+  pretrained: true
+  dropout: 0.35
+  freeze_backbone_epochs: 0
+
+optim:
+  epochs: 12
+  lr: 0.00005
+  backbone_lr: 0.00001
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler: cosine
+  warmup_epochs: 1
+  label_smoothing: 0.1
+  grad_clip: 1.0
+  amp: true
+  early_stopping_patience: 4
+  monitor: val_f1_macro
+
+runtime:
+  seed: 42
+  device: auto
+  output_dir: runs/effb0_plantdoc
+  experiment_name: cropdoc-effb0-plantdoc
+  log_every: 25
+  tensorboard: true
+  save_last: true
