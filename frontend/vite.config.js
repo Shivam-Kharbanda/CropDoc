@@ -6,7 +6,8 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
-    allowedHosts: 'all',
+    // Accept any host name (e.g. tunnel URLs); this turns off Vite's DNS-rebinding check in dev.
+    allowedHosts: true,
     port: 5173,
     proxy: {
       '/api': {
