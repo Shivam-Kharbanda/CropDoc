@@ -55,17 +55,23 @@ export default function ModelInfoCard({ showFeedback = false, className = '' }) 
         </div>
         {metrics.val_accuracy != null && (
           <div className="rounded-xl bg-slate-50 p-2.5">
-            <dt className="text-xs text-slate-500">Validation accuracy</dt>
+            <dt className="text-xs text-slate-500">PlantVillage validation accuracy</dt>
             <dd className="font-display font-semibold text-slate-800">{percent(metrics.val_accuracy)}</dd>
           </div>
         )}
         {metrics.val_f1_macro != null && (
           <div className="rounded-xl bg-slate-50 p-2.5">
-            <dt className="text-xs text-slate-500">Macro F1</dt>
+            <dt className="text-xs text-slate-500">PlantVillage validation macro F1</dt>
             <dd className="font-display font-semibold text-slate-800">{percent(metrics.val_f1_macro)}</dd>
           </div>
         )}
       </dl>
+      {(metrics.val_accuracy != null || metrics.val_f1_macro != null) && (
+        <p className="mt-2 text-xs leading-relaxed text-slate-500">
+          Measured on held-out PlantVillage photos. Real field performance may differ; a model score is
+          not a guarantee of a correct diagnosis.
+        </p>
+      )}
 
       <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Crops it recognises</p>
       <div className="mt-1.5 flex flex-wrap gap-1.5">

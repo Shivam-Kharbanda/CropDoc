@@ -79,7 +79,7 @@ export function ScanPreviewCard({ className = '' }) {
         <div className="mt-4 flex items-center gap-4">
           <CircularGauge value={96} size={64} strokeWidth={6} color="#16a34a">
             <span className="font-display text-base font-extrabold leading-none text-slate-900">96</span>
-            <span className="text-[8px] font-bold uppercase leading-none text-slate-400">sure</span>
+            <span className="text-[8px] font-bold uppercase leading-none text-slate-400">score</span>
           </CircularGauge>
           <div className="min-w-0">
             <p className="truncate font-display text-base font-bold text-slate-900">Early blight</p>

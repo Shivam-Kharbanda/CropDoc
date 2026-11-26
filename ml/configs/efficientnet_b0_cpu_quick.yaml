@@ -1,0 +1,38 @@
+data:
+  root: data/PlantVillage_quick
+  image_size: 112
+  use_predefined_splits: true
+  batch_size: 32
+  num_workers: 2
+  pin_memory: false
+  balance_classes: true
+
+augmentation:
+  rotation_degrees: 15.0
+  color_jitter: 0.1
+  random_resized_crop_scale: [0.85, 1.0]
+  gaussian_blur: 0.0
+  random_erasing: 0.0
+
+model:
+  name: efficientnet_b0
+  pretrained: true
+  dropout: 0.2
+  freeze_backbone_epochs: 1
+
+optim:
+  epochs: 2
+  lr: 0.002
+  backbone_lr: 0.0004
+  scheduler: cosine
+  warmup_epochs: 0
+  label_smoothing: 0.03
+  amp: false
+  early_stopping_patience: 0
+  monitor: val_f1_macro
+
+runtime:
+  device: cpu
+  output_dir: runs/efficientnet_b0
+  experiment_name: cropdoc-effb0-cpu-quick
+  tensorboard: false

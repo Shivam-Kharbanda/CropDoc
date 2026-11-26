@@ -129,7 +129,7 @@ export default function Dashboard() {
         <StatCard icon={ScanLine} label="Total scans" value={data.total_scans} hint={`${data.scans_in_window} in the last ${days} days`} spark={totalSpark} />
         <StatCard icon={ShieldCheck} label="Healthy leaves" value={data.healthy_count} hint={`${percent(data.healthy_rate, 0)} of all scans`} accent="leaf" spark={healthySpark} />
         <StatCard icon={Bug} label="Diseased leaves" value={data.diseased_count} hint={`${percent(1 - data.healthy_rate, 0)} of all scans`} accent="red" spark={diseasedSpark} />
-        <StatCard icon={Activity} label="Avg. severity" value={`${data.average_severity_percentage.toFixed(1)}%`} hint={`Avg. confidence ${percent(data.average_confidence, 0)}`} accent="amber" />
+        <StatCard icon={Activity} label="Avg. severity" value={`${data.average_severity_percentage.toFixed(1)}%`} hint={`Avg. model score ${percent(data.average_confidence, 0)}`} accent="amber" />
       </div>
 
       {/* Timeline */}

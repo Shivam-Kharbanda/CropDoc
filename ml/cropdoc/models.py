@@ -57,6 +57,7 @@ class LeafClassifier(nn.Module):
             )
         self.arch = arch
         self.num_classes = num_classes
+        self._backbone_frozen = False
 
         weights = _weights_for(arch, pretrained)
         backbone = getattr(models, arch)(weights=weights)
@@ -99,13 +100,25 @@ class LeafClassifier(nn.Module):
 
     def freeze_backbone(self) -> None:
         """Train only the new head - used for the warm-up epochs."""
+        self._backbone_frozen = True
         head_ids = self._head_parameter_ids()
         for parameter in self.backbone.parameters():
             parameter.requires_grad = id(parameter) in head_ids
+        self.train(self.training)
 
     def unfreeze_backbone(self) -> None:
+        self._backbone_frozen = False
         for parameter in self.backbone.parameters():
             parameter.requires_grad = True
+        self.train(self.training)
+
+    def train(self, mode: bool = True) -> LeafClassifier:
+        super().train(mode)
+        if mode and self._backbone_frozen:
+            self.backbone.eval()
+            for name in self._head_module_names:
+                getattr(self.backbone, name).train()
+        return self
 
     def param_groups(self, head_lr: float, backbone_lr: float) -> List[Dict[str, object]]:
         """Discriminative learning rates: small LR for pretrained features,

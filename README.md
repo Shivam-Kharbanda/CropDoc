@@ -95,24 +95,44 @@ python -m pytest
 
 ## The detection model
 
-Only the small **demo model** is in the repository (`ml/runs/demo/best.pt` – 8 classes, trained on
-computer-drawn leaves). The server uses it until the real model is trained. It gives correct-looking results
-only for the sample pictures in `ml/data/demo/test/<class>/`, not for real leaf photos.
+Only the small **demo model** is committed (`ml/runs/demo/best.pt` – 8 classes, trained on
+computer-drawn leaves). It is suitable for the sample pictures in `ml/data/demo/test/<class>/`,
+not for real leaf photos.
 
-To train the real 38-class model, download PlantVillage (about 3 GB, not in the repository) and train:
+To train a 38-class model on CPU, download PlantVillage (about 3 GB, not in the repository).
+Skip the clone and sparse-checkout steps if you already have `data\plantvillage_raw\raw\color`.
+The quick recipe caps training at 140 images per class to shorten the run. Validation and test
+are not capped, and photos linked by the dataset's leaf map stay in the same split.
 
 ```powershell
 cd ml
-git clone --depth 1 --filter=blob:none --sparse https://github.com/spMohanty/PlantVillage-Dataset.git data/plantvillage_raw
-git -C data/plantvillage_raw sparse-checkout set raw/color
-python scripts/prepare_dataset.py --source data/plantvillage_raw/raw/color --output data/PlantVillage
-python -m cropdoc.train --config configs/efficientnet_b0.yaml        # with an NVIDIA graphics card
-python -m cropdoc.train --config configs/efficientnet_b0_cpu.yaml    # CPU only (shorter schedule)
+git clone --depth 1 --filter=blob:none --sparse https://github.com/spMohanty/PlantVillage-Dataset.git data\plantvillage_raw
+git -C data\plantvillage_raw sparse-checkout set raw/color
+python scripts\prepare_dataset.py --source data\plantvillage_raw\raw\color --output data\PlantVillage_quick --leaf-map data\plantvillage_raw\leaf-map.json --max-train-per-class 140 --link
+python -m cropdoc.train --config configs\efficientnet_b0_cpu_quick.yaml
 ```
 
-The trained model is saved as `ml/runs/efficientnet_b0/best.pt`, and the server uses it automatically the
-next time it starts. Training output is not uploaded to GitHub by default. To share a trained model, add it
-by hand with `git add -f ml/runs/efficientnet_b0/best.pt` (GitHub refuses files larger than 100 MB).
+Prepare the dataset only once per output directory. For higher accuracy, train on all training
+images (about 1.5 hours on the tested Ryzen 7 5700U, including evaluation):
+
+```powershell
+python scripts\prepare_dataset.py --source data\plantvillage_raw\raw\color --output data\PlantVillage_full --leaf-map data\plantvillage_raw\leaf-map.json --link
+python -m cropdoc.train --config configs\efficientnet_b0_cpu.yaml --data-root data/PlantVillage_full --image-size 128 --epochs 4
+```
+
+Both commands use the same seed, so their validation and test splits are identical and the scores
+can be compared directly. Use `configs\efficientnet_b0.yaml` for the full NVIDIA GPU schedule.
+
+The full-data run in this repository trained on 37,905 images and scored **99.18% accuracy,
+99.96% top-3 accuracy, and 98.83% macro-F1** on its 8,137-image held-out test set. The trainer
+saves `best.pt` and held-out scores in `metrics.json` under `ml/runs/efficientnet_b0/`.
+Restart the backend to load it. If `backend\.env` pins `MODEL_CHECKPOINT` to the demo, remove
+that override or set it to `..\ml\runs\efficientnet_b0\best.pt`. Check `/api/model` for 38 classes
+and the expected checkpoint path.
+
+PlantVillage consists of controlled photographs. Its held-out scores do not establish accuracy on
+field photos. Check performance on representative field images before relying on predictions.
+Training outputs stay local unless you explicitly add them to Git.
 
 ## Not included in this repository
 

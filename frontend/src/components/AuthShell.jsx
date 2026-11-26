@@ -3,9 +3,9 @@ import { CloudSun, Leaf, ScanLine, ShieldCheck, Sparkles } from 'lucide-react'
 import { GlowOrbs } from './Decor'
 
 const FEATURES = [
-  { icon: ScanLine, text: 'Diagnose a leaf photo in seconds, with a confidence score you can trust.' },
-  { icon: ShieldCheck, text: 'Get an exact treatment plan - chemical, organic, dosage and spray timing.' },
-  { icon: CloudSun, text: 'See whether the coming weather will help or hurt the disease spread.' },
+  { icon: ScanLine, text: 'See the model’s best match and alternatives for a supported leaf.' },
+  { icon: ShieldCheck, text: 'Review general care guidance; confirm uncertain results before treatment.' },
+  { icon: CloudSun, text: 'Check weather-based spread risk when the forecast service is configured.' },
 ]
 
 /** Shared split-panel shell for Login/Register - a brand story on the left, the form on the right. */
@@ -30,11 +30,11 @@ export default function AuthShell({ title, description, children, footer }) {
             </Link>
 
             <h2 className="mt-12 font-display text-3xl font-extrabold leading-tight tracking-tight">
-              Healthier crops start with a clear diagnosis.
+              Better crop decisions start with a clear leaf photo.
             </h2>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-leaf-100/80">
-              One photo of a leaf is all it takes to get a disease diagnosis, a treatment plan and a
-              weather-driven spread forecast.
+              Get an AI-assisted estimate and review it alongside the photo. Model scores are not
+              guarantees, and field accuracy can differ from test results.
             </p>
 
             <ul className="mt-10 space-y-5">

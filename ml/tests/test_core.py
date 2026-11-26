@@ -27,6 +27,7 @@ from cropdoc.labels import (
 )
 from cropdoc.models import SUPPORTED_ARCHITECTURES, build_model
 from cropdoc.transforms import build_inference_transform
+from scripts.prepare_dataset import split_by_leaf
 
 
 class TestLabels:
@@ -132,6 +133,24 @@ class TestSplitting:
         samples = self._samples([30, 30])
         assert stratified_split(samples, 0.2, 0.2, seed=1) == stratified_split(samples, 0.2, 0.2, seed=1)
 
+    def test_grouped_split_keeps_multiple_photos_of_each_leaf_together(self):
+        samples = []
+        leaf_map = {}
+        photo_pairs = []
+        for i in range(10):
+            front = f"capture___leaf {i} front.JPG"
+            back = f"capture___leaf {i} back copy.JPG"
+            photo_pairs.append((front, back))
+            samples.extend([(front, 0), (back, 0)])
+            for side in ("front", "back"):
+                leaf_map[f"leaf {i} {side}"] = [f"Other:::{i}", f"Apple:::{i}"]
+
+        splits = split_by_leaf(samples, ["Apple"], leaf_map, 0.2, 0.2, seed=42)
+        assert {name: len(images) for name, images in splits.items()} == {"train": 12, "val": 4, "test": 4}
+        split_for = {path: name for name, images in splits.items() for path, _ in images}
+        assert set(split_for) == {path for path, _ in samples}
+        assert all(split_for[front] == split_for[back] for front, back in photo_pairs)
+
     @pytest.mark.parametrize("val,test", [(0.6, 0.5), (-0.1, 0.2), (0.2, 1.0)])
     def test_invalid_ratios_raise(self, val, test):
         with pytest.raises(ValueError):
@@ -167,9 +186,14 @@ class TestModels:
         model.freeze_backbone()
         trainable = [p for p in model.parameters() if p.requires_grad]
         assert 0 < len(trainable) < len(list(model.parameters()))
+        model.eval()
+        model.train()
+        assert not model.backbone.features.training
+        assert model.backbone.classifier.training
 
         model.unfreeze_backbone()
         assert all(p.requires_grad for p in model.parameters())
+        assert model.backbone.features.training
 
     def test_param_groups_use_discriminative_learning_rates(self):
         model = build_model("resnet50", num_classes=4, pretrained=False)

@@ -83,7 +83,7 @@ export default function ImageUploader({ file, onChange, disabled = false }) {
         disabled={disabled}
       />
 
-      {preview ? (
+      {file && preview ? (
         <div className="relative animate-scale-in overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm">
           <img src={preview} alt="Selected leaf" className="mx-auto max-h-[26rem] w-full object-contain" />
           <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-black/75 via-black/40 to-transparent p-4">

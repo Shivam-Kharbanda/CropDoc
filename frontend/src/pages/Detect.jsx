@@ -25,10 +25,15 @@ import { detection, history as historyApi } from '../api/endpoints'
 import { readableError } from '../api/client'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
+import { needsPredictionReview } from '../utils/prediction'
 
 const LOCATION_KEY = 'cropdoc.location'
 
-const TRUST_POINTS = ['Works from one photo', 'Confidence score included', 'No account needed to try']
+const TRUST_POINTS = [
+  'Suggests matches for supported crops',
+  'Shows a model score and alternatives',
+  'Confirm uncertain results before treatment',
+]
 
 const MODES = [
   { value: 'single', label: 'One photo' },
@@ -112,8 +117,10 @@ export default function Detect() {
       // Scroll the result into view once it has painted.
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
 
-      if (data.is_healthy) toast.success('Good news — this leaf looks healthy.')
-      else toast.info(`Detected: ${data.disease} (${data.confidence_pct.toFixed(0)}% confidence)`)
+      if (needsPredictionReview(data)) {
+        toast.warning('Uncertain model result. Review the photo and confirm the diagnosis before acting.')
+      } else if (data.is_healthy) toast.success('The model matched this photo to a healthy leaf class.')
+      else toast.info(`Top model match: ${data.disease} (${data.confidence_pct.toFixed(0)}% model score)`)
     } catch (requestError) {
       setError(readableError(requestError))
     } finally {
@@ -216,8 +223,9 @@ export default function Detect() {
               Diagnose your crop <span className="text-gradient">in seconds</span>
             </h1>
             <p className="mt-4 max-w-xl text-sm text-slate-600 sm:text-base">
-              Upload a photo of an affected leaf. You&apos;ll get the disease with a confidence score,
-              how severe it is, exactly what to spray, and whether the coming weather will spread it.
+              Upload a clear leaf photo for a possible disease match, an image-based severity estimate
+              and general care guidance. Scores are not guarantees; confirm uncertain results before
+              treating a crop.
             </p>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
               {TRUST_POINTS.map((point) => (
@@ -438,7 +446,7 @@ export default function Detect() {
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="space-y-6">
               <DiagnosisCard result={result} />
-              <SeverityPanel severity={result.severity} />
+              {!needsPredictionReview(result) && <SeverityPanel severity={result.severity} />}
             </div>
 
             <div className="space-y-6">
@@ -467,7 +475,7 @@ export default function Detect() {
                         </figcaption>
                       </figure>
                     )}
-                    {result.severity_overlay_image && (
+                    {result.severity_overlay_image && !needsPredictionReview(result) && (
                       <figure className="overflow-hidden rounded-2xl border border-slate-200">
                         <div className="flex items-center gap-2 bg-slate-50 px-3 py-2">
                           <span className="h-2 w-2 rounded-full bg-orange-500" aria-hidden="true" />
@@ -489,11 +497,20 @@ export default function Detect() {
                 </section>
               )}
 
-              {result.spread_risk && <SpreadRiskPanel risk={result.spread_risk} />}
+              {result.spread_risk && !needsPredictionReview(result) && (
+                <SpreadRiskPanel risk={result.spread_risk} />
+              )}
             </div>
           </div>
 
-          <TreatmentPlan recommendation={result.recommendation} />
+          {needsPredictionReview(result) ? (
+            <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+              Treatment guidance is withheld because this result needs review. Retake the photo or
+              confirm the diagnosis with a local agricultural expert before treating the crop.
+            </p>
+          ) : (
+            <TreatmentPlan recommendation={result.recommendation} />
+          )}
 
           <FeedbackPanel
             key={result.id}

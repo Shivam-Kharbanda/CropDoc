@@ -126,6 +126,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         pretrained=config.model.pretrained,
         dropout=config.model.dropout,
     ).to(device)
+    if device.type == "cpu" and torch.backends.mkldnn.is_available():
+        model.to(memory_format=torch.channels_last)
     logger.info("Model: %s | parameters: %s", config.model.name, count_parameters(model))
 
     # Param groups must be captured while everything is trainable; frozen

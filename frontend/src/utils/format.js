@@ -81,7 +81,7 @@ export function number(value, digits = 1) {
   return Number(value).toFixed(digits)
 }
 
-/** Confidence colour: green when the model is sure, red when it is guessing. */
+/** Colour the model's top-class score without implying that it is calibrated certainty. */
 export function confidenceColour(confidence) {
   if (confidence >= 0.85) return { bar: 'bg-leaf-500', text: 'text-leaf-700' }
   if (confidence >= 0.65) return { bar: 'bg-lime-500', text: 'text-lime-700' }

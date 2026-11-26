@@ -19,6 +19,7 @@ import FeedbackPanel from '../components/FeedbackPanel'
 import { CircularGauge, ErrorBlock, LoadingBlock, Pill, SeverityBadge, Spinner, Toggle } from '../components/ui'
 import { useToast } from '../context/ToastContext'
 import { PATHOGEN_LABELS, PATHOGEN_STYLES, formatDateTime, riskStyle } from '../utils/format'
+import { isOutsideLeafDomain, needsPredictionReview } from '../utils/prediction'
 
 /** One saved scan: the stored photo, the diagnosis as recorded, and a fresh treatment plan. */
 export default function ScanDetail() {
@@ -52,6 +53,10 @@ export default function ScanDetail() {
   // The stored record is compact, so the plan is rebuilt for the recorded severity.
   useEffect(() => {
     if (!scan) return undefined
+    if (needsPredictionReview(scan)) {
+      setPlan(null)
+      return undefined
+    }
     let cancelled = false
     treatmentsApi
       .recommendation(scan.class_name, scan.severity_level || 'Moderate', preferOrganic, scan.confidence)
@@ -101,7 +106,9 @@ export default function ScanDetail() {
   if (!scan) return null
 
   const confidencePct = scan.confidence * 100
-  const risk = scan.spread_risk_level ? riskStyle(scan.spread_risk_level) : null
+  const outsideLeafDomain = isOutsideLeafDomain(scan)
+  const needsReview = needsPredictionReview(scan)
+  const risk = !needsReview && scan.spread_risk_level ? riskStyle(scan.spread_risk_level) : null
   const libraryLink = `/treatments/${encodeURIComponent(scan.class_name)}${
     scan.severity_level ? `?severity=${scan.severity_level}` : ''
   }`
@@ -179,7 +186,7 @@ export default function ScanDetail() {
                 <Pill className={PATHOGEN_STYLES[scan.pathogen_type] || PATHOGEN_STYLES.unknown}>
                   {PATHOGEN_LABELS[scan.pathogen_type] || 'Unknown'}
                 </Pill>
-                {scan.severity_level && (
+                {scan.severity_level && !needsReview && (
                   <SeverityBadge level={scan.severity_level} percentage={scan.severity_percentage} />
                 )}
               </div>
@@ -187,30 +194,42 @@ export default function ScanDetail() {
                 <span className="font-display text-lg font-extrabold leading-none text-slate-900">
                   {Math.round(confidencePct)}
                 </span>
-                <span className="text-[9px] font-bold uppercase leading-none text-slate-400">% sure</span>
+                <span className="text-[9px] font-bold uppercase leading-none text-slate-400">score</span>
               </CircularGauge>
             </div>
 
-            <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 text-sm">
-              <div className="rounded-xl bg-slate-50 p-2.5">
-                <dt className="text-xs text-slate-500">Leaf area affected</dt>
-                <dd className="font-display font-semibold text-slate-800">
-                  {scan.severity_percentage != null ? `${scan.severity_percentage.toFixed(1)}%` : '-'}
-                </dd>
-              </div>
-              <div className="rounded-xl bg-slate-50 p-2.5">
-                <dt className="text-xs text-slate-500">Lesion patches</dt>
-                <dd className="font-display font-semibold text-slate-800">{scan.lesion_count ?? '-'}</dd>
-              </div>
-            </dl>
+            <p className="mt-2 text-xs text-slate-500">
+              Top-class model score, not a calibrated probability that the diagnosis is correct.
+            </p>
 
-            {scan.low_confidence && (
-              <p className="mt-4 flex items-start gap-1.5 rounded-xl bg-amber-50 p-2.5 text-xs text-amber-900">
-                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                The model was not confident about this photo. Confirm with a clearer picture or your
-                extension officer before buying chemicals.
-              </p>
+            {!needsReview && (
+              <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 text-sm">
+                <div className="rounded-xl bg-slate-50 p-2.5">
+                  <dt className="text-xs text-slate-500">Leaf area affected</dt>
+                  <dd className="font-display font-semibold text-slate-800">
+                    {scan.severity_percentage != null ? `${scan.severity_percentage.toFixed(1)}%` : '-'}
+                  </dd>
+                </div>
+                <div className="rounded-xl bg-slate-50 p-2.5">
+                  <dt className="text-xs text-slate-500">Lesion patches</dt>
+                  <dd className="font-display font-semibold text-slate-800">{scan.lesion_count ?? '-'}</dd>
+                </div>
+              </dl>
             )}
+
+            {outsideLeafDomain ? (
+              <p role="alert" className="mt-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-900">
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                This photo did not pass the leaf-image check; the predicted class may not be meaningful.
+                Upload a clear photo of one supported crop leaf.
+              </p>
+            ) : scan.low_confidence ? (
+              <p role="alert" className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                This is an uncertain result. Retake a clear, close-up photo in daylight and confirm the
+                diagnosis before choosing a treatment.
+              </p>
+            ) : null}
 
             {risk && (
               <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-slate-50 p-3">
@@ -246,13 +265,26 @@ export default function ScanDetail() {
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 no-print">
         <p className="text-sm text-slate-600">
-          Treatment plan for a <strong>{(scan.severity_level || 'moderate').toLowerCase()}</strong> infection
-          {!scan.severity_level && ' (severity was not measured for this photo)'}.
+          {needsReview
+            ? 'Review this model result before deciding on treatment.'
+            : (
+                <>
+                  Treatment plan for a <strong>{(scan.severity_level || 'moderate').toLowerCase()}</strong> infection
+                  {!scan.severity_level && ' (severity was not measured for this photo)'}.
+                </>
+              )}
         </p>
-        <Toggle id="scan-organic" checked={preferOrganic} onChange={setPreferOrganic} label="Prefer organic" />
+        {!needsReview && (
+          <Toggle id="scan-organic" checked={preferOrganic} onChange={setPreferOrganic} label="Prefer organic" />
+        )}
       </div>
 
-      {plan && (
+      {needsReview ? (
+        <p role="status" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+          Treatment guidance is withheld because this result needs review. Confirm the diagnosis
+          before treating the crop.
+        </p>
+      ) : plan && (
         <div className="mt-4">
           <TreatmentPlan recommendation={plan} />
         </div>

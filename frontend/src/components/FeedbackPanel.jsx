@@ -88,7 +88,7 @@ export default function FeedbackPanel({ predictionId, predictedClass, initial = 
             <p className="mt-1 rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs text-slate-600">“{answer.comment}”</p>
           )}
           <p className="mt-1 text-xs text-slate-500">
-            Your answer is used to measure real-world accuracy and to retrain the model.
+          Your answer helps measure real-world accuracy and inform future model updates.
           </p>
           {canRevise && (
             <button
@@ -105,7 +105,7 @@ export default function FeedbackPanel({ predictionId, predictedClass, initial = 
       {mode === 'ask' && (
         <>
           <p className="mt-1 text-sm text-slate-600">
-            Your answer is used to measure real-world accuracy and to retrain the model.
+            Your answer helps measure real-world accuracy and inform future model updates.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button

@@ -8,6 +8,7 @@ import TreatmentPlan from './TreatmentPlan'
 import FeedbackPanel from './FeedbackPanel'
 import { SeverityBadge } from './ui'
 import { fileSize } from '../utils/format'
+import { needsPredictionReview } from '../utils/prediction'
 import { BATCH_ACCEPTED_TYPES, MAX_BATCH_FILES, MAX_BATCH_FILE_MB } from '../hooks/useBatchFiles'
 
 /** Multi-photo picker with numbered previews (state lives in hooks/useBatchFiles). */
@@ -165,10 +166,13 @@ export function BatchResults({ run }) {
                 </div>
                 {result && (
                   <>
-                    {result.low_confidence && (
-                      <span className="hidden badge bg-amber-100 text-amber-800 sm:inline-flex">low confidence</span>
+                    {needsPredictionReview(result) && (
+                      <span className="hidden badge bg-amber-100 text-amber-800 sm:inline-flex">needs review</span>
                     )}
-                    <span className="hidden text-xs font-bold tabular-nums text-slate-600 sm:inline">
+                    <span
+                      title="Top-class model score; not a calibrated probability of correctness"
+                      className="hidden text-xs font-bold tabular-nums text-slate-600 sm:inline"
+                    >
                       {Math.round(result.confidence_pct)}%
                     </span>
                     {result.severity && (
@@ -191,10 +195,19 @@ export function BatchResults({ run }) {
                 <div className="space-y-6 border-t border-slate-100 bg-slate-50/60 p-4">
                   <DiagnosisCard result={result} />
                   <div className={result.spread_risk ? 'grid gap-6 lg:grid-cols-2' : ''}>
-                    <SeverityPanel severity={result.severity} />
-                    {result.spread_risk && <SpreadRiskPanel risk={result.spread_risk} />}
+                    {!needsPredictionReview(result) && <SeverityPanel severity={result.severity} />}
+                    {result.spread_risk && !needsPredictionReview(result) && (
+                      <SpreadRiskPanel risk={result.spread_risk} />
+                    )}
                   </div>
-                  <TreatmentPlan recommendation={result.recommendation} />
+                  {needsPredictionReview(result) ? (
+                    <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+                      Treatment guidance is withheld until this result is reviewed. Retake the photo
+                      or confirm the diagnosis before treating the crop.
+                    </p>
+                  ) : (
+                    <TreatmentPlan recommendation={result.recommendation} />
+                  )}
                   <FeedbackPanel
                     key={result.id}
                     predictionId={result.id}

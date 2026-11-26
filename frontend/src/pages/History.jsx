@@ -18,6 +18,7 @@ import { PageHero } from '../components/Decor'
 import ScanImage from '../components/ScanImage'
 import { useToast } from '../context/ToastContext'
 import { SEVERITY_LEVELS, formatDateTime, relativeTime } from '../utils/format'
+import { needsPredictionReview } from '../utils/prediction'
 
 const PAGE_SIZE = 12
 
@@ -222,10 +223,10 @@ export default function History() {
 
                   <div className="mt-2.5 flex items-center gap-2 text-xs text-slate-500">
                     <span className="font-semibold text-slate-700">
-                      {(item.confidence * 100).toFixed(0)}% confident
+                      {(item.confidence * 100).toFixed(0)}% model score
                     </span>
-                    {item.low_confidence && (
-                      <span className="badge bg-amber-100 text-amber-800">low confidence</span>
+                    {needsPredictionReview(item) && (
+                      <span className="badge bg-amber-100 text-amber-800">needs review</span>
                     )}
                   </div>
 
