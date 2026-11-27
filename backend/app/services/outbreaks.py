@@ -94,9 +94,12 @@ def _components(points: Sequence[Tuple[float, float]], eps_km: float) -> List[Li
         return i
 
     cell_deg = eps_km / 111.0
+    # One longitude scale for all points (that of the most poleward one), so any pair within
+    # eps_km is at most one cell apart. A per-point scale shifts cells with latitude and can
+    # put true neighbours two cells apart, where they are never compared.
+    lon_scale = max(0.05, min((math.cos(math.radians(lat)) for lat, _ in points), default=1.0))
     grid: Dict[Tuple[int, int], List[int]] = defaultdict(list)
     for index, (lat, lon) in enumerate(points):
-        lon_scale = max(0.05, math.cos(math.radians(lat)))
         grid[(math.floor(lat / cell_deg), math.floor(lon * lon_scale / cell_deg))].append(index)
 
     for (gy, gx), members in grid.items():

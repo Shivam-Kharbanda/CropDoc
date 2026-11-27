@@ -113,6 +113,7 @@ class HistoryItem(BaseModel):
     severity_level: Optional[str] = None
     severity_percentage: Optional[float] = None
     lesion_count: Optional[int] = None
+    leaf_likeness: Optional[float] = None
     location: Optional[str] = None
     image_path: Optional[str] = None
     notes: Optional[str] = None

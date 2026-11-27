@@ -170,7 +170,8 @@ class MongoCollection:
 
     async def update_many(self, query: Dict[str, Any], changes: Dict[str, Any]) -> int:
         result = await self._collection.update_many(query, {"$set": changes})
-        return int(result.modified_count)
+        # Matched, not modified: the same count the in-memory store reports.
+        return int(result.matched_count)
 
     async def delete_one(self, query: Dict[str, Any]) -> bool:
         result = await self._collection.delete_one(query)

@@ -14,6 +14,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   CalendarClock,
+  CalendarPlus,
   Pencil,
   Plus,
   ScanLine,
@@ -25,6 +26,7 @@ import { readableError } from '../api/client'
 import { useToast } from '../context/ToastContext'
 import { EmptyState, ErrorBlock, LoadingBlock, SeverityBadge, Spinner } from '../components/ui'
 import { TREND_STYLES, formatDate, formatDateTime } from '../utils/format'
+import { downloadCalendar } from '../utils/calendar'
 
 const todayLocal = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD in the farmer's timezone
 
@@ -278,9 +280,28 @@ export default function FieldDetail() {
           )}
 
           {trend.next_rescan_date && (
-            <p className="flex items-center gap-1.5 text-sm font-medium text-amber-800">
-              <CalendarClock className="h-4 w-4" aria-hidden="true" /> Next rescan: {formatDate(trend.next_rescan_date)}
-            </p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <p className="flex items-center gap-1.5 text-sm font-medium text-amber-800">
+                <CalendarClock className="h-4 w-4" aria-hidden="true" /> Next rescan: {formatDate(trend.next_rescan_date)}
+              </p>
+              <button
+                type="button"
+                className="btn-ghost px-2 py-1 text-xs font-semibold text-leaf-700"
+                onClick={() =>
+                  downloadCalendar(`cropdoc-rescan-${trend.next_rescan_date}.ics`, [
+                    {
+                      date: trend.next_rescan_date,
+                      title: `Rescan ${field.name} in CropDoc`,
+                      description:
+                        'Photograph the same plants and choose this field on the Detect page to see whether the ' +
+                        'treatment is working.',
+                    },
+                  ])
+                }
+              >
+                <CalendarPlus className="h-4 w-4" aria-hidden="true" /> Remind me
+              </button>
+            </div>
           )}
         </section>
 

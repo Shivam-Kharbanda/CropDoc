@@ -55,6 +55,11 @@ The app is **decision support**. It does not replace an agriculture officer, and
 | Dashboard | Charts and numbers: total scans, healthy vs diseased, scans over time, most common diseases, severity mix, crops scanned, disease types, recent scans, model details and farmer-reported accuracy. |
 | Disease library | Information on all 38 conditions: symptoms, weather that favours the disease, and a treatment plan for any severity. Searchable by disease, crop, symptom or scientific name. |
 | Feedback | After a scan the farmer can answer "correct" or "wrong" (and name the real disease). This measures real-world accuracy and collects data to improve the model later. |
+| How sure is the model? | Instead of a bare score, each result lists the diseases it could be with a statistical guarantee (conformal prediction, e.g. 99%). Photos unlike anything the model was trained on are marked "not recognised" and get no treatment plan, on screen or in the PDF report. |
+| Help the model learn | The dashboard asks the farmer to confirm the scans the model was least sure about. Maintainers can download the farmer-labelled photos to retrain the model. |
+| Fields (treatment tracking) | Scan the same field before and after spraying. The app compares the damaged leaf area and says whether the spray is working, suggests a different active ingredient if it is not, and when to rescan. "Remind me" adds the rescan date to the phone's calendar. |
+| Outbreak map | Confident, located diagnoses from all farmers are grouped into hotspots on a map. "Check my farm" warns about the same disease at nearby farms (positions rounded to about 2 km). Every located diagnosis also says whether other farms within 25 km reported the same disease, with a button to warn neighbours on WhatsApp. |
+| Spray calculator | Grams or ml per knapsack tank and for the whole field, the spray calendar, total cost, whether spraying pays off, and a harvest-safety lock based on each product's waiting period. "Add to my calendar" puts every round and a rescan reminder in the phone's calendar. |
 
 **Crops covered (14):** Apple, Bell Pepper, Blueberry, Cherry, Corn (maize), Grape, Orange, Peach, Potato,
 Raspberry, Soybean, Squash, Strawberry, Tomato – **38 conditions** in total (26 diseases + 12 "healthy" classes).

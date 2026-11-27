@@ -13,6 +13,8 @@ import logging
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
+from .knowledge import get_knowledge_base
+
 logger = logging.getLogger("cropdoc.reports")
 
 SEVERITY_COLOURS = {
@@ -21,6 +23,46 @@ SEVERITY_COLOURS = {
     "Moderate": (0.90, 0.49, 0.13),
     "Severe": (0.78, 0.16, 0.16),
 }
+
+#: Same bar as the model's leaf check and the website (frontend/src/utils/prediction.js).
+MIN_LEAF_LIKENESS = 0.12
+
+
+def needs_review(record: Dict[str, Any]) -> bool:
+    """True when the website withholds treatment guidance for this scan, so the PDF must too."""
+    likeness = record.get("leaf_likeness")
+    return bool(
+        record.get("low_confidence")
+        or (isinstance(likeness, (int, float)) and likeness < MIN_LEAF_LIKENESS)
+        or record.get("trust_verdict") == "unknown"
+    )
+
+
+def _certainty_notes(record: Dict[str, Any]) -> List[str]:
+    """Plain-language warnings about how far the diagnosis can be trusted."""
+    notes: List[str] = []
+    likeness = record.get("leaf_likeness")
+    verdict = record.get("trust_verdict")
+    if isinstance(likeness, (int, float)) and likeness < MIN_LEAF_LIKENESS:
+        notes.append("this photo did not pass the leaf-image check, so the predicted class may not be meaningful.")
+    elif verdict == "unknown":
+        notes.append(
+            "the model did not recognise this photo as any disease it knows - it may be a crop or "
+            "disease outside its training."
+        )
+    if record.get("low_confidence"):
+        notes.append(
+            "the model's confidence was low for this image. Confirm the diagnosis with a clearer "
+            "photograph before purchasing chemicals."
+        )
+    if verdict == "ambiguous":
+        knowledge = get_knowledge_base()
+        names = [knowledge.display_names(name)["label"] for name in record.get("prediction_set") or []]
+        if len(names) > 1:
+            notes.append(f"the model could not separate {', '.join(names)}. Compare their symptoms before spraying.")
+    elif verdict == "uncertain":
+        notes.append("the model was less sure about this photo than usual. Check the symptoms before spraying.")
+    return notes
 
 
 def _decode_data_uri(data_uri: Optional[str]) -> Optional[bytes]:
@@ -129,15 +171,9 @@ def build_prediction_pdf(
     )
     story.append(table)
 
-    if record.get("low_confidence"):
+    for note in _certainty_notes(record):
         story.append(Spacer(1, 4))
-        story.append(
-            Paragraph(
-                "<b>Note:</b> the model's confidence was low for this image. Confirm the diagnosis "
-                "with a clearer photograph before purchasing chemicals.",
-                body_style,
-            )
-        )
+        story.append(Paragraph(f"<b>Note:</b> {note}", body_style))
 
     # -- images ---------------------------------------------------------------------------
     thumbnails = []
@@ -159,6 +195,15 @@ def build_prediction_pdf(
         story.append(image_row)
 
     # -- recommendation --------------------------------------------------------------------
+    if recommendation is None and needs_review(record):
+        story.append(Paragraph("What to do now", heading_style))
+        story.append(
+            Paragraph(
+                "Treatment guidance is withheld because this result needs review. Retake the photo or "
+                "confirm the diagnosis with a local agricultural expert before treating the crop.",
+                body_style,
+            )
+        )
     if recommendation:
         story.append(Paragraph("What to do now", heading_style))
         story.append(Paragraph(recommendation.get("strategy", ""), body_style))

@@ -105,6 +105,40 @@ class TestReports:
         assert response.status_code == 200
         assert response.content.startswith(b"%PDF")
 
+    def test_pdf_withholds_treatment_when_the_website_does(self, client, registered_user, monkeypatch):
+        import app.routers.history as history_router
+
+        captured = []
+        monkeypatch.setattr(
+            history_router,
+            "build_prediction_pdf",
+            lambda record, recommendation, **_: captured.append(recommendation) or b"%PDF-stub",
+        )
+        headers = registered_user["headers"]
+        for flags in ({"trust_verdict": "unknown"}, {"low_confidence": True}, {"leaf_likeness": 0.05}):
+            scan = seed_scan(registered_user["user_id"], **flags)
+            assert client.get(f"/api/history/{scan['id']}/report.pdf", headers=headers).status_code == 200
+        scan = seed_scan(registered_user["user_id"], trust_verdict="confident", leaf_likeness=0.8)
+        client.get(f"/api/history/{scan['id']}/report.pdf", headers=headers)
+        assert captured[:3] == [None, None, None]
+        assert captured[3]["chemical_treatments"]
+
+    def test_pdf_explains_uncertain_verdicts(self):
+        from app.services.reports import _certainty_notes
+
+        ambiguous = _certainty_notes(
+            {"trust_verdict": "ambiguous", "prediction_set": ["Tomato___Late_blight", "Tomato___Early_blight"]}
+        )
+        assert "Tomato - Late Blight, Tomato - Early Blight" in ambiguous[0]
+        assert "leaf-image check" in _certainty_notes({"trust_verdict": "unknown", "leaf_likeness": 0.01})[0]
+        assert _certainty_notes({"trust_verdict": "confident"}) == []
+
+    def test_scan_detail_exposes_leaf_likeness(self, client, registered_user):
+        # The website's "not a leaf" check on stored scans depends on it.
+        scan = seed_scan(registered_user["user_id"], leaf_likeness=0.05)
+        body = client.get(f"/api/history/{scan['id']}", headers=registered_user["headers"]).json()
+        assert body["leaf_likeness"] == 0.05
+
     def test_csv_neutralises_formulas(self, client, registered_user):
         seed_scan(registered_user["user_id"], notes="=HYPERLINK(\"http://evil\")")
         text = client.get("/api/history/export.csv", headers=registered_user["headers"]).text

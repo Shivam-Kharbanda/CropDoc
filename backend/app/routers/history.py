@@ -19,7 +19,7 @@ from ..schemas.prediction import (
     ScanDetail,
 )
 from ..services.knowledge import get_knowledge_base
-from ..services.reports import build_history_csv, build_prediction_pdf
+from ..services.reports import build_history_csv, build_prediction_pdf, needs_review
 from ..services.storage import delete_stored_image, resolve_stored_image
 
 router = APIRouter(prefix="/history", tags=["history"])
@@ -111,7 +111,8 @@ async def get_scan_report(
     if record is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Scan not found.")
 
-    recommendation = get_knowledge_base().recommend(
+    # Same rule as the website: no shopping list for a result that needs review.
+    recommendation = None if needs_review(record) else get_knowledge_base().recommend(
         class_name=record["class_name"],
         severity_level=record.get("severity_level") or "Moderate",
         prefer_organic=prefer_organic,

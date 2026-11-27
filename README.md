@@ -144,17 +144,17 @@ Training outputs stay local unless you explicitly add them to Git.
 
 ## Innovation features
 
-Four features turn CropDoc from a photo classifier into a crop-health system that a single-photo
+Five features turn CropDoc from a photo classifier into a crop-health system that a single-photo
 app (Google Lens, a chatbot) cannot copy, because each one needs either many farmers, repeat
-visits or statistics about the model itself.
+visits, statistics about the model itself, or the farmer's own field data.
 
 | Feature | Where | What it does |
 |---|---|---|
-| **Trustworthy AI (conformal prediction)** | Detect result, "How sure is the model?" | Instead of a bare score, the model returns a *prediction set* that contains the true disease with a guaranteed probability (split-conformal prediction, calibrated on held-out photos; the level, e.g. 99 %, is picked automatically from the model's accuracy). One item means confident, several mean "one of these", *Lower certainty* means no disease clears the bar so the best guess is shown for confirmation, and an energy-score out-of-distribution flag means "not a disease I know" and the treatment plan is withheld. |
+| **Trustworthy AI (conformal prediction)** | Detect result, "How sure is the model?" | Instead of a bare score, the model returns a *prediction set* that contains the true disease with a guaranteed probability (split-conformal prediction, calibrated on held-out photos; the level, e.g. 99 %, is picked automatically from the model's accuracy). One item means confident, several mean "one of these", *Lower certainty* means no disease clears the bar so the best guess is shown for confirmation, and an energy-score out-of-distribution flag means "not a disease I know" and the treatment plan is withheld (on screen and in the PDF report). |
 | **Active learning loop** | Dashboard, "Help the model learn" | Uncertain scans are queued for the farmer to confirm or correct, most uncertain first. Maintainers listed in `ADMIN_EMAILS` can download the labelled photos (`/api/learning/export.zip`) to retrain. |
-| **Treatment tracking** | Fields page | File repeat scans of a field and log each spray. CropDoc compares the damaged leaf area before and after the spray and says *Improving / Contained / Not working / Too early*, suggests products with a different active ingredient when a spray fails, and the next rescan date. |
-| **Community outbreak early warning** | Outbreaks page | Confident, geotagged diagnoses from all farmers are clustered (5 km). Two or more farms reporting the same disease form an outbreak on the map; "Check my farm" scores nearby pressure (distance, recency, severity) blended with the local weather risk. Positions are rounded to ~2 km and a farmer's own scans never count in their own alerts. |
-| **Spray calculator** | Below every treatment plan | Grams/ml per knapsack tank and for the whole field (acre, hectare or kanal), the spray calendar, total cost, an "is it worth spraying?" benefit-cost verdict, and a harvest-safety lock that swaps or drops any round that would break a product's pre-harvest interval. |
+| **Treatment tracking** | Fields page | File repeat scans of a field and log each spray. CropDoc compares the damaged leaf area before and after the spray and says *Improving / Contained / Not working / Too early*, suggests products with a different active ingredient when a spray fails, and the next rescan date. **Remind me** puts that date in the phone's calendar (`.ics` file). |
+| **Community outbreak early warning** | Outbreaks page and every Detect result | Confident, geotagged diagnoses from all farmers are clustered (5 km). Two or more farms reporting the same disease form an outbreak on the map; "Check my farm" scores nearby pressure (distance, recency, severity) blended with the local weather risk. Every located diagnosis also shows whether other farms within 25 km reported the same disease in the last 14 days, with a one-tap **Warn neighbours on WhatsApp** message. Positions are rounded to ~2 km and a farmer's own scans never count in their own alerts. |
+| **Spray calculator** | Below every treatment plan | Grams/ml per knapsack tank and for the whole field (acre, hectare or kanal), the spray calendar, total cost, an "is it worth spraying?" benefit-cost verdict, and a harvest-safety lock that swaps or drops any round that would break a product's pre-harvest interval. **Add to my calendar** downloads every round (with the mix per tank) and a rescan reminder as an `.ics` file. |
 
 ### Calibrate the model (once per trained model)
 

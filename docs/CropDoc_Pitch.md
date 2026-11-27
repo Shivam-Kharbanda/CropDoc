@@ -17,7 +17,7 @@ A farmer who spots yellow or brown patches on a leaf does not really have one qu
 
 A photo-identification app (Google Lens, a general AI chatbot) answers only the first question, and it gives no indication of how often that answer is wrong.
 
-**CropDoc answers all five.** It names the disease with a trained deep-learning model. It then states, with a **statistical guarantee (99 %)**, how sure it is, and refuses to give advice on photos it does not recognise. It measures how much of the leaf is damaged, checks the weather for spread risk, and turns the treatment into **grams per tank, a spray calendar, a cost and a "worth it or not" verdict**. It also **blocks sprays that would leave residue at harvest**, **tracks whether the spray actually worked** over repeat scans, and **pools scans from many farms into an outbreak early-warning map**.
+**CropDoc answers all five.** It names the disease with a trained deep-learning model. It then states, with a **statistical guarantee (99 %)**, how sure it is, and refuses to give advice on photos it does not recognise. It measures how much of the leaf is damaged, checks the weather for spread risk, and turns the treatment into **grams per tank, a spray calendar, a cost and a "worth it or not" verdict**. It also **blocks sprays that would leave residue at harvest**, **tracks whether the spray actually worked** over repeat scans, and **pools scans from many farms into an outbreak early-warning map**, so every diagnosis also tells the farmer whether neighbours have the same disease and lets them **warn the village on WhatsApp in one tap**.
 
 **One sentence:** CropDoc is a crop-health decision system, not a disease-name generator.
 
@@ -53,7 +53,7 @@ This was our teacher's challenge. It is a fair one, so here is the direct answer
 | Grams per tank, cost, worth-it verdict | No | **Yes** — spray calculator with benefit-cost ratio |
 | Blocks sprays that break the pre-harvest interval | No | **Yes** — harvest-safety lock |
 | Tells you whether your spray worked | No — it has no memory of your field | **Yes** — before/after severity tracking per field |
-| Warns you that neighbouring farms have the disease | No — it sees one photo | **Yes** — community outbreak clustering and alerts |
+| Warns you that neighbouring farms have the disease | No — it sees one photo | **Yes** — community outbreak clustering, alerts, and a check on every diagnosis |
 | Learns from farmers' corrections | No | **Yes** — active-learning review queue and export for retraining |
 
 The last five rows **cannot be built by a single-photo tool**. They need statistics about the model itself (trust), repeat visits (tracking), many farmers together (outbreaks) or agronomic data joined with money and dates (calculator). That is the innovation.
@@ -78,9 +78,10 @@ Website (React)  ───────────────►  Backend (Fast
                                     9. Save scan (if signed in): photo, field, GPS, trust data
           ◄──────────────────────────────
 Farmer sees: diagnosis · "How sure is the model?" · severity · heat map ·
-             treatment plan · spray calculator · weather risk · feedback question
+             treatment plan · spray calculator · weather risk ·
+             "Spreading near you?" · feedback question
           │
-          └─► Later: rescan the same field → "Is my spray working?"
+          └─► Later: rescan the same field (calendar reminder) → "Is my spray working?"
               Meanwhile: every confident, geotagged scan feeds the outbreak map
 ```
 
@@ -213,6 +214,7 @@ Farmer sees: diagnosis · "How sure is the model?" · severity · heat map ·
 | **Rescan to see** | Spray logged, no scan after it yet; next rescan date shown (7 days after the spray) |
 
 - **Also handled:**
+  - **Remind me** saves the next rescan date to the phone's calendar (`.ics` file), so the farmer does not have to remember to come back;
   - a warning if different diseases appear in one field ("confirm the diagnosis");
   - a warning if a scan's crop does not match the field's crop;
   - low-confidence or unrecognised scans are excluded from the trend, with the reason shown;
@@ -232,8 +234,9 @@ Farmer sees: diagnosis · "How sure is the model?" · severity · heat map ·
     - **recency** (half-life 5 days);
     - **severity** (Mild 0.6, Moderate 1.0, Severe 1.4).
   - The score is blended **60 % nearby cases + 40 % local weather risk**. Nearby cases supply the spores; the weather decides whether they infect. Prevention tips for each disease are shown.
+  - **On every diagnosis:** when the scan has a location (GPS, or a place name the weather service can find), a **Spreading near you** card says how many other farms within **25 km** reported the *same* disease in the last **14 days**, or that this is the first report nearby. **Warn neighbours on WhatsApp** opens a ready-made message (disease, number of farms nearby, a prevention tip) to forward to the village group.
 - **Why needed:** airborne diseases cross field boundaries. By the time a farmer sees spots, the neighbours often already had them.
-- **Problem solved:** early, preventive action (a protectant spray before infection), which is cheaper and more effective than curing.
+- **Problem solved:** early, preventive action (a protectant spray before infection), which is cheaper and more effective than curing. The WhatsApp message carries the warning even to neighbours who do not use the app.
 - **Trust safeguards:**
   - only **confident** diagnoses count, so one uncertain photo cannot raise a false alarm;
   - healthy, low-confidence, "not recognised" and impossible coordinates (for example 0, 0) are ignored.
@@ -247,7 +250,7 @@ Farmer sees: diagnosis · "How sure is the model?" · severity · heat map ·
 
 - **What (shown under every treatment plan):**
   - **Quantities:** field size in **acre/killa, hectare or kanal** (8 kanal = 1 acre), tank size (default 15 L knapsack) and spray volume (default 200 L per acre) give the **water per round, number of tanks, amount per tank and total for the field** for each product. Mixtures like Bordeaux (copper sulphate + lime) are handled. Doses not given per litre ("as per label", "g per kg seed", "kg per ha") are flagged instead of guessed. **95 of 99 chemical entries and 75 of 106 organic entries convert automatically.**
-  - **Calendar:** rounds rotate between products, at the interval from the knowledge base.
+  - **Calendar:** rounds rotate between products, at the interval from the knowledge base. **Add to my calendar** downloads every round (with the mix per tank) plus a rescan reminder 7 days after the first round as an `.ics` file, which phones open in their calendar app with a 7 AM reminder.
   - **Cost:** the farmer enters prices (₹ per kg or litre) and optional labour per acre per round, and gets the programme total.
   - **Is it worth spraying?** With the crop's value per acre, it estimates:
     1. untreated loss = value × worst-case loss % (from the knowledge base) × severity factor (Mild 0.3, Moderate 0.6, Severe 1.0) × weather factor (0.5 + 0.5 × risk/100, or 0.75 without weather);
@@ -273,7 +276,7 @@ Farmer sees: diagnosis · "How sure is the model?" · severity · heat map ·
 | **Accounts** (register, sign in, profile with farm location and crops, change password) | Personal history; changing the password logs out old sessions; disabled accounts are blocked |
 | **Guest mode** | Anyone can scan without an account; nothing is stored |
 | **History** (search, severity filter, detail page, delete, file under a field) | Record keeping; deleting a scan also deletes its photo and feedback |
-| **PDF report and CSV export** | Show to an agriculture officer or keep offline; CSV is protected against spreadsheet-formula injection |
+| **PDF report and CSV export** | Show to an agriculture officer or keep offline. The PDF follows the same safety rule as the screen: no product list for unrecognised or low-quality photos, and a note for uncertain ones. CSV is protected against spreadsheet-formula injection |
 | **Dashboard** | Total scans, healthy vs diseased, trend over time, top diseases, severity mix, crops, pathogen types, recent scans, model card with calibration status, farmer-reported accuracy, learning card |
 | **Disease Library** | All 38 conditions, searchable by disease, crop, symptom or scientific name |
 | **Model card** | Which crops the model knows, its accuracy, and whether it is calibrated, so nobody expects answers for crops it never saw |
@@ -397,11 +400,11 @@ MongoDB    users, predictions (scans), feedback, plots (fields with spray log)
 
 | Area | What we did |
 |---|---|
-| **Automated tests** | **167 backend tests** (35 of them for the new features) and **104 ML tests** (16 for the trust layer), all passing. Tests use synthetic leaves with *known* lesion areas so severity is checked against real numbers. |
+| **Automated tests** | **171 backend tests** (38 of them for the new features) and **104 ML tests** (16 for the trust layer), all passing. Tests use synthetic leaves with *known* lesion areas so severity is checked against real numbers. |
 | Input validation | File type checked by content, not extension; size limits; limits on field names, spray dates (not future, not over a year old), area, tank size, prices, harvest date, map radius and time window |
 | Access control | Every scan, field and spray log is private to its owner; another farmer's scan or field returns "not found" |
 | Privacy | Guest scans are never stored; deleting a scan deletes its photo and feedback; outbreak data is anonymised and rounded to about 2 km |
-| Safety in advice | Treatment withheld for unrecognised or low-quality photos; cautions on ambiguous diagnoses; viral diseases marked incurable; harvest-safety lock; "the label wins" note; decision-support disclaimer on every page |
+| Safety in advice | Treatment withheld for unrecognised or low-quality photos, on screen and in the PDF report; cautions on ambiguous diagnoses; viral diseases marked incurable; harvest-safety lock; "the label wins" note; decision-support disclaimer on every page |
 | Robustness | Weather, Grad-CAM, severity and uncertainty failures never break a diagnosis; each part degrades gracefully |
 
 ---
@@ -411,7 +414,7 @@ MongoDB    users, predictions (scans), feedback, plots (fields with spray log)
 | User | Benefit |
 |---|---|
 | Small and medium farmers | Fast diagnosis, exact doses, fewer wasted sprays, safe harvest, proof of whether a spray worked |
-| Villages / farmer groups | Early warning when a disease is spreading nearby |
+| Villages / farmer groups | Early warning when a disease is spreading nearby, and a one-tap WhatsApp message to pass it on |
 | Agriculture officers / KVKs | PDF reports, field history, a map of where diseases are appearing |
 | Researchers / model maintainers | A growing set of farmer-labelled field photos, focused on the model's mistakes |
 | Environment and consumers | Less unnecessary pesticide, no spraying inside the pre-harvest interval |
@@ -426,7 +429,7 @@ MongoDB    users, predictions (scans), feedback, plots (fields with spray log)
 | 14 crops; no wheat, rice or cotton (Punjab's main crops) | Add wheat yellow rust, rice blast and bacterial blight, and cotton leaf curl from public datasets |
 | English-only interface | Punjabi/Hindi text and voice (speech-to-text plus answers grounded in our knowledge base) |
 | Needs internet | Export the model to ONNX and run it in the browser for offline diagnosis |
-| Website only | WhatsApp bot interface, because farmers already use WhatsApp |
+| Website only (WhatsApp is used only to share outbreak warnings) | Full WhatsApp bot interface, because farmers already use WhatsApp |
 | Outbreak map needs many users | Pilot with a farmer group or KVK to seed reports |
 | Product prices typed by the farmer | Optional local price list per district |
 | Weather needs a free OpenWeather key | Already handled: the app works without it and explains what is missing |
@@ -435,9 +438,9 @@ MongoDB    users, predictions (scans), feedback, plots (fields with spray log)
 
 ## 10. Suggested 5-minute demo
 
-1. **Detect:** upload a tomato late-blight leaf. Point out the diagnosis, then the **"How sure is the model?"** card ("99 % guarantee, single answer"), then severity %, the Grad-CAM heat map and the severity-aware plan.
+1. **Detect:** press the GPS button, then upload a tomato late-blight leaf. Point out the diagnosis, then the **"How sure is the model?"** card ("99 % guarantee, single answer"), then severity %, the Grad-CAM heat map and the severity-aware plan. The **Spreading near you** card shows whether other farms nearby reported the same disease, with the **Warn neighbours on WhatsApp** button.
 2. **Uncertain photo:** upload a confusing photo. The card shows **several possibilities** or **Not recognised**, and the treatment is withheld. *"Google Lens would have given a confident answer here."*
-3. **Spray calculator:** 2 acres, 15 L tank, prices, crop value. Show the **tanks, grams per tank, cost and "worth spraying" verdict**. Set a harvest date 6 days away and show rounds **swapped or blocked** by the PHI lock.
+3. **Spray calculator:** 2 acres, 15 L tank, prices, crop value. Show the **tanks, grams per tank, cost and "worth spraying" verdict**. Set a harvest date 6 days away and show rounds **swapped or blocked** by the PHI lock. Press **Add to my calendar** to put the rounds and the rescan reminder in the phone's calendar.
 4. **Fields:** open a field with a before/after scan and a logged spray. Show the chart and the **"Not working → switch active ingredient"** verdict.
 5. **Outbreaks:** press GPS under "Check my farm". Show the **hotspot map** and the **pressure score** blending nearby farms and weather.
 6. **Dashboard:** the **"Help the model learn"** queue and the calibration line on the model card.
@@ -525,9 +528,9 @@ No. Training took about 83 minutes on a laptop CPU, and the model itself answers
 | Knowledge base | 99 chemical · 106 organic/biological · 105 fertiliser entries · 198 prevention tips · 133 symptom descriptions |
 | Dose auto-conversion | 95 / 99 chemical, 75 / 106 organic |
 | Spread-risk bands | Low < 25 · Moderate 25–50 · High 50–75 · Very High ≥ 75 |
-| Outbreak rules | 5 km clustering, ≥ 2 farms, 5-day half-life, 60/40 cases/weather blend, about 2 km privacy rounding |
+| Outbreak rules | 5 km clustering, ≥ 2 farms, 5-day half-life, 60/40 cases/weather blend, about 2 km privacy rounding; same-disease check on every diagnosis within 25 km / 14 days |
 | Tracking rules | Healthy < 2 %; change > max(2 points, 25 %); judge after ≥ 4 days; rescan at 7 days |
 | Spray economics | Severity factor 0.3 / 0.6 / 1.0; efficacy 70 % (30 % viral); worth it at ≥ ₹2 saved per ₹1 |
 | Uploads | JPEG/PNG/WebP/BMP, ≤ 10 MB, batch ≤ 10 |
 | API | 42 endpoints |
-| Tests | 167 backend + 104 ML, all passing |
+| Tests | 171 backend + 104 ML, all passing |

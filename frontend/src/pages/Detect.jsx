@@ -19,6 +19,7 @@ import SpreadRiskPanel from '../components/SpreadRiskPanel'
 import FeedbackPanel from '../components/FeedbackPanel'
 import TrustPanel from '../components/TrustPanel'
 import SprayCalculator from '../components/SprayCalculator'
+import NearbyOutbreak from '../components/NearbyOutbreak'
 import ModelInfoCard from '../components/ModelInfoCard'
 import { BatchResults, BatchUploader } from '../components/BatchScan'
 import useBatchFiles from '../hooks/useBatchFiles'
@@ -52,6 +53,8 @@ export default function Detect() {
   const [result, setResult] = useState(null)
   // The organic preference the shown result was computed with (the toggle may change afterwards).
   const [resultOrganic, setResultOrganic] = useState(false)
+  // Where the shown result was taken (GPS); a typed place is resolved by the server instead.
+  const [resultPosition, setResultPosition] = useState(null)
   const [analysing, setAnalysing] = useState(false)
   const [progress, setProgress] = useState(0)
   const [error, setError] = useState(null)
@@ -146,6 +149,7 @@ export default function Detect() {
       )
       setResult(data)
       setResultOrganic(preferOrganic)
+      setResultPosition(coords ? { lat: coords.latitude, lon: coords.longitude } : null)
       // Scroll the result into view once it has painted.
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
 
@@ -576,6 +580,10 @@ export default function Detect() {
 
               {result.spread_risk && !needsPredictionReview(result) && (
                 <SpreadRiskPanel risk={result.spread_risk} />
+              )}
+
+              {!result.is_healthy && !needsPredictionReview(result) && (
+                <NearbyOutbreak result={result} position={resultPosition || result.weather?.location} />
               )}
             </div>
           </div>

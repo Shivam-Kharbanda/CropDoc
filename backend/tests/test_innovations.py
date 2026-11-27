@@ -199,6 +199,14 @@ class TestOutbreakMaths:
         assert [c["status"] for c in clusters] == ["outbreak", "isolated"]
         assert clusters[0]["farms"] == 2 and clusters[0]["radius_km"] >= 3
 
+    def test_neighbours_at_different_latitudes_still_cluster(self):
+        # 4.7 km apart diagonally near 75 E: a per-point longitude scale put them two grid cells apart.
+        a, b = (31.033824, 75.119737), (31.020024, 75.166005)
+        assert haversine_km(*a, *b) < 5
+        scans = [_scan(1, 1, lat=a[0], lon=a[1], user="a"), _scan(2, 1, lat=b[0], lon=b[1], user="b")]
+        clusters = build_clusters(scans, now=NOW)
+        assert len(clusters) == 1 and clusters[0]["status"] == "outbreak"
+
     def test_untrusted_and_healthy_reports_are_ignored(self):
         scans = [
             _scan(1, lat=30.9, lon=75.85, user="a", low_confidence=True),
@@ -341,7 +349,7 @@ class TestPlots:
         ).json()
         assert body["plot_id"] == plot_id and body["plot_name"] == "North block"
         trust = body["trust"]
-        assert trust["verdict"] in {"confident", "ambiguous", "unknown"}
+        assert trust["verdict"] in {"confident", "ambiguous", "uncertain", "unknown"}
         assert all("label" in member for member in trust["prediction_set"])
         stored = client.get(f"/api/history/{body['id']}", headers=h).json()
         assert stored["plot_id"] == plot_id and stored["trust_verdict"] == trust["verdict"]

@@ -27,6 +27,13 @@ const VERDICTS = {
   },
 }
 
+const SET_HEADINGS = {
+  confident: () => 'Diagnosis',
+  uncertain: () => 'Best guess',
+  // Not a promise of coverage: the model has said the photo is outside what it knows.
+  unknown: (count) => (count === 1 ? 'Closest match (not reliable)' : 'Closest matches (not reliable)'),
+}
+
 /**
  * The model's honest answer to "how sure are you?": a conformal prediction set
  * (the true disease is in this list with a known probability), plus an
@@ -38,6 +45,8 @@ export default function TrustPanel({ trust, feedbackAnchor = 'feedback' }) {
   const Icon = style.icon
   const coverage = Math.round((trust.coverage || 0) * 100)
   const members = trust.prediction_set || []
+  const heading = SET_HEADINGS[trust.verdict]?.(members.length)
+    ?? `The true disease is very likely one of these ${members.length}`
 
   return (
     <section className="card-padded" aria-labelledby="trust-title">
@@ -53,11 +62,7 @@ export default function TrustPanel({ trust, feedbackAnchor = 'feedback' }) {
 
       {members.length > 0 && (
         <div className="mt-4">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-            {trust.verdict === 'confident' || trust.verdict === 'uncertain'
-              ? trust.verdict === 'uncertain' ? 'Best guess' : 'Diagnosis'
-              : `The true disease is very likely one of these ${members.length}`}
-          </p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{heading}</p>
           <ul className="space-y-2">
             {members.map((member, index) => (
               <li key={member.class_name} className="rounded-xl bg-slate-50 p-2.5">
@@ -85,7 +90,14 @@ export default function TrustPanel({ trust, feedbackAnchor = 'feedback' }) {
       )}
 
       <div className="mt-4 rounded-xl border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-600">
-        {trust.calibrated ? (
+        {trust.verdict === 'unknown' ? (
+          // The coverage guarantee only holds for photos like the calibration photos - this one is not.
+          <p className="text-red-700">
+            <strong>No guarantee for this photo.</strong> It is unlike the leaf photos the model was trained
+            {trust.calibrated ? ' and calibrated' : ''} on, so the closest match is only a guess. The crop or
+            disease may not be one the model knows.
+          </p>
+        ) : trust.calibrated ? (
           <p>
             <strong className="text-slate-800">{coverage}% guarantee.</strong> Calibrated with conformal
             prediction on {trust.num_calibration} held-out photos: for photos like those, the true disease is
@@ -97,11 +109,6 @@ export default function TrustPanel({ trust, feedbackAnchor = 'feedback' }) {
             <strong className="text-slate-800">Uncalibrated estimate.</strong> The list holds the top matches
             that make up {coverage}% of the model&apos;s score. Calibrate the model (see README) to turn this into a
             statistical guarantee.
-          </p>
-        )}
-        {trust.ood && (
-          <p className="mt-1.5 text-red-700">
-            This photo looks unlike the training data - the crop or disease may not be one the model knows.
           </p>
         )}
       </div>

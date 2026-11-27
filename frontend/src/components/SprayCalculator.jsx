@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { AlertTriangle, Calculator, CalendarClock, CheckCircle2, Droplets, IndianRupee, Ban } from 'lucide-react'
+import { AlertTriangle, Calculator, CalendarClock, CalendarPlus, CheckCircle2, Droplets, IndianRupee, Ban } from 'lucide-react'
 import { spray as sprayApi } from '../api/endpoints'
 import { readableError } from '../api/client'
 import { Spinner } from './ui'
 import { formatDate } from '../utils/format'
+import { addDays, downloadCalendar } from '../utils/calendar'
 
 const STORAGE_KEY = 'cropdoc.spray'
+// Same rescan interval as treatment tracking (backend/app/services/tracking.py).
+const RESCAN_AFTER_DAYS = 7
 const UNITS = [
   { value: 'acre', label: 'acre / killa' },
   { value: 'hectare', label: 'hectare' },
@@ -41,6 +44,34 @@ function componentText(component, perTank) {
   const amount = perTank ? component.per_tank : component.total
   const unit = perTank ? component.unit : component.total_unit
   return `${amount} ${unit}${component.what ? ` ${component.what}` : ''}`
+}
+
+/** Every spray round plus a rescan before round 2, as calendar events with the tank mix. */
+function sprayEvents(plan) {
+  const active = plan.rounds.filter((round) => !round.blocked)
+  const events = active.map((round) => {
+    const product = plan.chemical_products.find((item) => item.name === round.product)
+    const mix = product?.measurable
+      ? `Mix ${product.components.map((c) => componentText(c, true)).join(' + ')} per ${plan.tank_litres} L tank (${plan.tanks} tanks for the field).`
+      : `Dose: ${product?.dose || 'see the product label'}.`
+    const harvest =
+      round.safe_to_harvest_from && plan.harvest.date ? ` Harvest is safe from ${formatDate(round.safe_to_harvest_from)}.` : ''
+    return {
+      date: round.date,
+      title: `Spray round ${round.round}: ${round.product}`,
+      description: `${plan.crop} - ${plan.disease}. ${mix}${harvest} ${plan.safety_note}`,
+    }
+  })
+  if (active.length) {
+    events.push({
+      date: addDays(active[0].date, RESCAN_AFTER_DAYS),
+      title: `Rescan the ${plan.crop.toLowerCase()} field in CropDoc`,
+      description:
+        'Photograph the same plants and choose the field on the Detect page. CropDoc compares the damage with the ' +
+        'scan before spraying and tells you whether the treatment is working.',
+    })
+  }
+  return events
 }
 
 /**
@@ -277,10 +308,23 @@ export default function SprayCalculator({ diseaseClass, severityLevel, preferOrg
 
               {/* Calendar */}
               <div>
-                <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-                  <CalendarClock className="h-4 w-4 text-leaf-600" aria-hidden="true" />
-                  Spray calendar
-                </p>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-800">
+                    <CalendarClock className="h-4 w-4 text-leaf-600" aria-hidden="true" />
+                    Spray calendar
+                  </p>
+                  {plan.rounds.some((round) => !round.blocked) && (
+                    <button
+                      type="button"
+                      className="btn-secondary px-3 py-1.5 text-xs"
+                      onClick={() => downloadCalendar(`cropdoc-spray-plan-${plan.rounds[0].date}.ics`, sprayEvents(plan))}
+                      title="Download the rounds and a rescan reminder for your phone's calendar"
+                    >
+                      <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+                      Add to my calendar
+                    </button>
+                  )}
+                </div>
                 <ol className="space-y-1.5">
                   {plan.rounds.map((round) => (
                     <li key={round.round}
