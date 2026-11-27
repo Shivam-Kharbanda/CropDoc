@@ -23,6 +23,7 @@ from .labels import is_healthy, pathogen_type, pretty_crop, pretty_disease, pret
 from .models import load_model_from_checkpoint
 from .severity import SeverityResult, analyse_severity
 from .transforms import build_inference_transform, build_tta_transforms
+from .trust import Calibration, assess, find_calibration
 from .utils import load_checkpoint, resolve_device
 
 #: Below this top-1 probability the prediction is flagged as low-confidence and
@@ -64,6 +65,7 @@ class PredictionResult:
     gradcam_png_b64: Optional[str] = None
     severity_overlay_png_b64: Optional[str] = None
     warnings: List[str] = field(default_factory=list)
+    trust: Optional[Dict[str, object]] = None
 
     def to_dict(self) -> Dict[str, object]:
         return {
@@ -83,6 +85,7 @@ class PredictionResult:
             "gradcam_image": self.gradcam_png_b64,
             "severity_overlay_image": self.severity_overlay_png_b64,
             "warnings": self.warnings,
+            "trust": self.trust,
         }
 
 
@@ -142,6 +145,15 @@ class DiseasePredictor:
         self.confidence_threshold = confidence_threshold
         self.enable_tta = enable_tta
 
+        # Conformal calibration is optional: without it the trust layer still works,
+        # but reports itself as uncalibrated.
+        self.calibration: Optional[Calibration] = None
+        self.calibration_error: Optional[str] = None
+        try:
+            self.calibration = find_calibration(self.checkpoint_path, self.class_names)
+        except Exception as exc:  # noqa: BLE001 - a bad calibration file must not stop serving
+            self.calibration_error = str(exc)
+
     # -- info ----------------------------------------------------------------------------
     def info(self) -> Dict[str, object]:
         return {
@@ -154,7 +166,19 @@ class DiseasePredictor:
             "tta_enabled": self.enable_tta,
             "confidence_threshold": self.confidence_threshold,
             "training_metrics": self.trained_metrics,
+            "calibration": self.calibration_info(),
         }
+
+    def calibration_info(self) -> Dict[str, object]:
+        if self.calibration is None:
+            return {
+                "calibrated": False,
+                "error": self.calibration_error,
+                "how_to": f"cd ml && python -m cropdoc.calibrate --checkpoint {self.checkpoint_path}",
+            }
+        payload = self.calibration.to_dict()
+        payload.pop("class_names", None)
+        return {"calibrated": True, **payload}
 
     # -- preprocessing -------------------------------------------------------------------
     @staticmethod
@@ -171,16 +195,21 @@ class DiseasePredictor:
 
     def _forward(self, pil_image: Image.Image) -> np.ndarray:
         """Softmax probabilities, optionally averaged over TTA views."""
+        return self._forward_with_logits(pil_image)[0]
+
+    def _forward_with_logits(self, pil_image: Image.Image) -> Tuple[np.ndarray, np.ndarray]:
+        """(probabilities, logits); under TTA both are averaged over the views."""
         with torch.no_grad():
             if self.enable_tta:
                 batch = torch.stack([transform(pil_image) for transform in self.tta_transforms])
-                logits = self.model(batch.to(self.device))
-                probabilities = torch.softmax(logits.float(), dim=1).mean(dim=0)
+                logits = self.model(batch.to(self.device)).float()
+                probabilities = torch.softmax(logits, dim=1).mean(dim=0)
+                logits = logits.mean(dim=0)
             else:
                 tensor = self.transform(pil_image).unsqueeze(0).to(self.device)
-                logits = self.model(tensor)
-                probabilities = torch.softmax(logits.float(), dim=1)[0]
-        return probabilities.cpu().numpy()
+                logits = self.model(tensor).float()[0]
+                probabilities = torch.softmax(logits, dim=0)
+        return probabilities.cpu().numpy(), logits.cpu().numpy()
 
     # -- main ----------------------------------------------------------------------------
     def predict(
@@ -204,7 +233,7 @@ class DiseasePredictor:
             )
 
         started = time.perf_counter()
-        probabilities = self._forward(pil_image)
+        probabilities, logits = self._forward_with_logits(pil_image)
         elapsed_ms = (time.perf_counter() - started) * 1000.0
 
         k = max(1, min(top_k, len(self.class_names)))
@@ -220,6 +249,12 @@ class DiseasePredictor:
             )
 
         healthy = is_healthy(best.class_name)
+
+        trust: Optional[Dict[str, object]] = None
+        try:
+            trust = assess(logits, probabilities, self.class_names, self.calibration, leaf_likeness=likeness)
+        except Exception as exc:  # noqa: BLE001 - the trust layer must never break prediction
+            warnings.append(f"Uncertainty analysis unavailable: {exc}")
 
         severity: Optional[SeverityResult] = None
         if with_severity:
@@ -263,6 +298,7 @@ class DiseasePredictor:
             gradcam_png_b64=gradcam_b64,
             severity_overlay_png_b64=overlay_b64,
             warnings=warnings,
+            trust=trust,
         )
 
     def predict_batch(self, payloads: Sequence[bytes], **kwargs) -> List[PredictionResult]:

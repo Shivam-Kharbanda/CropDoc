@@ -30,6 +30,7 @@ import { EmptyState, ErrorBlock, LoadingBlock, SeverityBadge, StatCard, Tabs } f
 import { PageHero } from '../components/Decor'
 import ScanImage from '../components/ScanImage'
 import ModelInfoCard from '../components/ModelInfoCard'
+import LearningCard from '../components/LearningCard'
 import { PATHOGEN_LABELS, parseDay, percent, relativeTime, severityStyle } from '../utils/format'
 
 const WINDOWS = [
@@ -311,7 +312,10 @@ export default function Dashboard() {
         </section>
       )}
 
-      <ModelInfoCard showFeedback className="mt-6" />
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <LearningCard />
+        <ModelInfoCard showFeedback />
+      </div>
     </div>
   )
 }

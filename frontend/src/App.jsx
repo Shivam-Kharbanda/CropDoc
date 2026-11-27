@@ -18,6 +18,9 @@ const Login = lazy(() => import('./pages/Login'))
 const Register = lazy(() => import('./pages/Register'))
 const Profile = lazy(() => import('./pages/Profile'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const Fields = lazy(() => import('./pages/Fields'))
+const FieldDetail = lazy(() => import('./pages/FieldDetail'))
+const Outbreaks = lazy(() => import('./pages/Outbreaks'))
 
 export default function App() {
   return (
@@ -63,6 +66,35 @@ export default function App() {
               <ProtectedRoute>
                 <Profile />
               </ProtectedRoute>
+            </Suspense>
+          }
+        />
+
+        <Route
+          path="/fields"
+          element={
+            <Suspense fallback={<LoadingBlock className="py-24" />}>
+              <ProtectedRoute>
+                <Fields />
+              </ProtectedRoute>
+            </Suspense>
+          }
+        />
+        <Route
+          path="/fields/:id"
+          element={
+            <Suspense fallback={<LoadingBlock className="py-24" />}>
+              <ProtectedRoute>
+                <FieldDetail />
+              </ProtectedRoute>
+            </Suspense>
+          }
+        />
+        <Route
+          path="/outbreaks"
+          element={
+            <Suspense fallback={<LoadingBlock className="py-24" />}>
+              <Outbreaks />
             </Suspense>
           }
         />

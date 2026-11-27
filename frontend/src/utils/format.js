@@ -44,6 +44,18 @@ export const RISK_STYLES = {
   'Very High': { text: 'text-red-800', bg: 'bg-red-100', hex: '#dc2626' },
 }
 
+/** Badge colours for a field's treatment-trend status. */
+export const TREND_STYLES = {
+  recovered: 'bg-leaf-100 text-leaf-800',
+  improving: 'bg-leaf-100 text-leaf-800',
+  stable: 'bg-sky-100 text-sky-800',
+  worsening: 'bg-red-100 text-red-800',
+  too_early: 'bg-slate-100 text-slate-700',
+  awaiting_rescan: 'bg-amber-100 text-amber-900',
+  single_scan: 'bg-slate-100 text-slate-700',
+  no_data: 'bg-slate-100 text-slate-600',
+}
+
 export const PATHOGEN_LABELS = {
   fungal: 'Fungal',
   bacterial: 'Bacterial',

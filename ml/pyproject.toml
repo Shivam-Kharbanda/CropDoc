@@ -40,6 +40,7 @@ cropdoc-train = "cropdoc.train:main"
 cropdoc-eval = "cropdoc.evaluate:main"
 cropdoc-export = "cropdoc.export:main"
 cropdoc-hopt = "cropdoc.hopt:main"
+cropdoc-calibrate = "cropdoc.calibrate:main"
 
 [tool.setuptools.packages.find]
 include = ["cropdoc*"]

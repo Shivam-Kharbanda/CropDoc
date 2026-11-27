@@ -108,13 +108,17 @@ class Settings(BaseSettings):
     # -- knowledge base ----------------------------------------------------------------
     treatments_path: str = str(BACKEND_DIR / "app" / "data" / "treatments.json")
 
+    # -- model improvement -------------------------------------------------------------
+    #: Accounts allowed to download farmer-labelled scans for retraining (comma-separated emails).
+    admin_emails: CsvList = Field(default=[])
+
     # -- frontend ----------------------------------------------------------------------
     #: Serve the production React build (``npm run build``) from this API when it
     #: exists, so the whole app runs on one port. Development uses the Vite server.
     serve_frontend: bool = True
     frontend_dist_dir: str = str(PROJECT_ROOT / "frontend" / "dist")
 
-    @field_validator("cors_origins", "allowed_image_types", "model_checkpoint_fallbacks", mode="before")
+    @field_validator("cors_origins", "allowed_image_types", "model_checkpoint_fallbacks", "admin_emails", mode="before")
     @classmethod
     def _split_csv(cls, value):
         """Accept a comma-separated string from the environment."""

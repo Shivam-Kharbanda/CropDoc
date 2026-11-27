@@ -75,6 +75,13 @@ class PredictionResponse(BaseModel):
     weather: Optional[Dict[str, Any]] = None
     spread_risk: Optional[Dict[str, Any]] = None
 
+    # Uncertainty layer: conformal prediction set, OOD flag, review need
+    trust: Optional[Dict[str, Any]] = None
+
+    # Treatment tracking: the field this scan was filed under
+    plot_id: Optional[str] = None
+    plot_name: Optional[str] = None
+
     saved: bool = Field(default=False, description="Whether the scan was stored in history.")
     filename: Optional[str] = Field(default=None, description="Original file name (batch uploads).")
 
@@ -111,6 +118,11 @@ class HistoryItem(BaseModel):
     notes: Optional[str] = None
     spread_risk_score: Optional[float] = None
     spread_risk_level: Optional[str] = None
+    plot_id: Optional[str] = None
+    trust_verdict: Optional[str] = None
+    prediction_set: List[str] = Field(default_factory=list)
+    uncertainty: Optional[float] = None
+    needs_review: Optional[bool] = None
 
 
 class FeedbackSnapshot(BaseModel):

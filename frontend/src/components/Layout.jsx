@@ -7,7 +7,9 @@ import {
   LayoutDashboard,
   LogOut,
   Leaf,
+  LineChart,
   Menu,
+  Radar,
   ScanLine,
   ShieldCheck,
   X,
@@ -19,6 +21,8 @@ const NAV_ITEMS = [
   { to: '/detect', label: 'Detect', icon: ScanLine, public: true },
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, public: false },
   { to: '/history', label: 'History', icon: History, public: false },
+  { to: '/fields', label: 'Fields', icon: LineChart, public: false },
+  { to: '/outbreaks', label: 'Outbreaks', icon: Radar, public: true },
   { to: '/weather', label: 'Weather & Risk', icon: CloudSun, public: true },
   { to: '/treatments', label: 'Disease Library', icon: BookOpen, public: true },
 ]
@@ -56,7 +60,7 @@ export default function Layout() {
             </span>
           </Link>
 
-          <nav className="segmented hidden lg:flex">
+          <nav className="segmented hidden xl:flex">
             {visibleItems.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}
@@ -65,7 +69,7 @@ export default function Layout() {
                   `flex items-center gap-2 whitespace-nowrap ${isActive ? 'segmented-btn-active' : 'segmented-btn'}`
                 }
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
+                <Icon className="hidden h-4 w-4 2xl:block" aria-hidden="true" />
                 {label}
               </NavLink>
             ))}
@@ -74,7 +78,7 @@ export default function Layout() {
           <div className="flex items-center gap-2">
             {health && (
               <span
-                className={`hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium xl:inline-flex ${
+                className={`hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium 2xl:inline-flex ${
                   health.model_loaded ? 'bg-leaf-50 text-leaf-700' : 'bg-amber-50 text-amber-800'
                 }`}
               >
@@ -87,7 +91,7 @@ export default function Layout() {
             )}
 
             {isAuthenticated ? (
-              <div className="hidden items-center gap-1 lg:flex">
+              <div className="hidden items-center gap-1 xl:flex">
                 <Link to="/profile" className="btn-ghost" title={user?.email}>
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-leaf-100 text-xs font-bold text-leaf-800">
                     {initial}
@@ -99,7 +103,7 @@ export default function Layout() {
                 </button>
               </div>
             ) : (
-              <div className="hidden items-center gap-2 lg:flex">
+              <div className="hidden items-center gap-2 xl:flex">
                 <Link to="/login" className="btn-ghost">
                   Sign in
                 </Link>
@@ -112,7 +116,7 @@ export default function Layout() {
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              className="btn-ghost lg:hidden"
+              className="btn-ghost xl:hidden"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
             >
@@ -122,7 +126,7 @@ export default function Layout() {
         </div>
 
         {menuOpen && (
-          <nav className="animate-fade-in border-t border-slate-200 bg-white px-4 py-3 lg:hidden">
+          <nav className="animate-fade-in border-t border-slate-200 bg-white px-4 py-3 xl:hidden">
             <div className="flex flex-col gap-1">
               {visibleItems.map(({ to, label, icon: Icon }) => (
                 <NavLink

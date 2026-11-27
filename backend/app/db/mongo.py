@@ -105,6 +105,14 @@ class MemoryCollection:
                 return True
         return False
 
+    async def update_many(self, query: Dict[str, Any], changes: Dict[str, Any]) -> int:
+        updated = 0
+        for document in self._documents:
+            if _matches(document, query):
+                document.update(changes)
+                updated += 1
+        return updated
+
     async def delete_one(self, query: Dict[str, Any]) -> bool:
         for index, document in enumerate(self._documents):
             if _matches(document, query):
@@ -160,6 +168,10 @@ class MongoCollection:
         result = await self._collection.update_one(query, {"$set": changes})
         return result.matched_count > 0
 
+    async def update_many(self, query: Dict[str, Any], changes: Dict[str, Any]) -> int:
+        result = await self._collection.update_many(query, {"$set": changes})
+        return int(result.modified_count)
+
     async def delete_one(self, query: Dict[str, Any]) -> bool:
         result = await self._collection.delete_one(query)
         return result.deleted_count > 0
@@ -182,6 +194,7 @@ class Database:
         self.users: Any = MemoryCollection("users")
         self.predictions: Any = MemoryCollection("predictions")
         self.feedback: Any = MemoryCollection("feedback")
+        self.plots: Any = MemoryCollection("plots")
 
     @property
     def is_mongo(self) -> bool:
@@ -213,14 +226,20 @@ class Database:
                     ((("user_id", 1), ("created_at", -1)), {}),
                     ((("id", 1),), {"unique": True}),
                     ((("class_name", 1),), {}),
+                    ((("plot_id", 1), ("created_at", 1)), {}),
+                    ((("created_at", -1),), {}),
                 ],
             )
             self.feedback = MongoCollection(
                 database["feedback"],
                 indexes=[((("prediction_id", 1),), {})],
             )
+            self.plots = MongoCollection(
+                database["plots"],
+                indexes=[((("user_id", 1), ("created_at", -1)), {}), ((("id", 1),), {"unique": True})],
+            )
 
-            for collection in (self.users, self.predictions, self.feedback):
+            for collection in (self.users, self.predictions, self.feedback, self.plots):
                 await collection.create_indexes()
 
             self.backend = "mongodb"
@@ -236,6 +255,7 @@ class Database:
             self.users = MemoryCollection("users")
             self.predictions = MemoryCollection("predictions")
             self.feedback = MemoryCollection("feedback")
+            self.plots = MemoryCollection("plots")
             logger.warning(
                 "MongoDB unavailable (%s). Falling back to in-memory storage - "
                 "data will be lost when the server stops.",

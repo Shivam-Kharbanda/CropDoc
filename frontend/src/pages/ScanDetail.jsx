@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
   AlertTriangle,
   ArrowLeft,
@@ -7,18 +7,20 @@ import {
   Calendar,
   CloudSun,
   Download,
+  LineChart,
   MapPin,
   NotebookPen,
   Trash2,
 } from 'lucide-react'
-import { history as historyApi, treatments as treatmentsApi } from '../api/endpoints'
+import { history as historyApi, plots as plotsApi, treatments as treatmentsApi } from '../api/endpoints'
 import { readableError } from '../api/client'
 import ScanImage from '../components/ScanImage'
 import TreatmentPlan from '../components/TreatmentPlan'
 import FeedbackPanel from '../components/FeedbackPanel'
+import SprayCalculator from '../components/SprayCalculator'
 import { CircularGauge, ErrorBlock, LoadingBlock, Pill, SeverityBadge, Spinner, Toggle } from '../components/ui'
 import { useToast } from '../context/ToastContext'
-import { PATHOGEN_LABELS, PATHOGEN_STYLES, formatDateTime, riskStyle } from '../utils/format'
+import { PATHOGEN_LABELS, PATHOGEN_STYLES, formatDateTime, prettyClassName, riskStyle } from '../utils/format'
 import { isOutsideLeafDomain, needsPredictionReview } from '../utils/prediction'
 
 /** One saved scan: the stored photo, the diagnosis as recorded, and a fresh treatment plan. */
@@ -33,6 +35,16 @@ export default function ScanDetail() {
   const [plan, setPlan] = useState(null)
   const [preferOrganic, setPreferOrganic] = useState(false)
   const [busy, setBusy] = useState(null)
+  const [fields, setFields] = useState([])
+  const [filing, setFiling] = useState(false)
+  const { hash } = useLocation()
+
+  // "Confirm" links from the dashboard jump straight to the feedback question once it renders.
+  useEffect(() => {
+    if (scan && hash === '#feedback') {
+      setTimeout(() => document.getElementById('feedback')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
+    }
+  }, [scan, hash])
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -66,6 +78,26 @@ export default function ScanDetail() {
       cancelled = true
     }
   }, [scan, preferOrganic])
+
+  useEffect(() => {
+    plotsApi
+      .list()
+      .then((data) => setFields(data.items))
+      .catch(() => setFields([]))
+  }, [])
+
+  async function fileUnder(plotId) {
+    setFiling(true)
+    try {
+      const saved = await plotsApi.assignScan(scan.id, plotId || null)
+      setScan((current) => ({ ...current, plot_id: saved.plot_id }))
+      toast.success(saved.plot_name ? `Filed under ${saved.plot_name}.` : 'Removed from the field.')
+    } catch (requestError) {
+      toast.error(readableError(requestError))
+    } finally {
+      setFiling(false)
+    }
+  }
 
   async function downloadReport() {
     setBusy('report')
@@ -231,6 +263,23 @@ export default function ScanDetail() {
               </p>
             ) : null}
 
+            {scan.trust_verdict === 'ambiguous' && scan.prediction_set?.length > 1 && (
+              <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
+                The model could not separate:{' '}
+                <strong>{scan.prediction_set.map(prettyClassName).join(', ')}</strong>. Compare their symptoms before spraying.
+              </p>
+            )}
+            {scan.trust_verdict === 'uncertain' && (
+              <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
+                The model was less sure about this photo than usual. Check the symptoms before spraying.
+              </p>
+            )}
+            {scan.trust_verdict === 'unknown' && !outsideLeafDomain && (
+              <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-900">
+                The model did not recognise this photo as any disease it knows. It may be a crop or disease outside its training.
+              </p>
+            )}
+
             {risk && (
               <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-slate-50 p-3">
                 <span className="flex items-center gap-2 text-sm text-slate-600">
@@ -251,6 +300,32 @@ export default function ScanDetail() {
               </Link>
               <span className="font-mono text-xs text-slate-400">{scan.class_name}</span>
             </div>
+          </section>
+
+          <section className="card-padded no-print">
+            <label htmlFor="scan-field" className="section-title text-sm">
+              <LineChart className="h-4 w-4 text-leaf-600" aria-hidden="true" />
+              Field
+            </label>
+            <div className="mt-2 flex gap-2">
+              <select id="scan-field" className="input" value={scan.plot_id || ''} disabled={filing}
+                onChange={(event) => fileUnder(event.target.value)}>
+                <option value="">Not filed under a field</option>
+                {fields.map((field) => (
+                  <option key={field.id} value={field.id}>{field.name}{field.crop ? ` (${field.crop})` : ''}</option>
+                ))}
+                {scan.plot_id && !fields.some((field) => field.id === scan.plot_id) && (
+                  <option value={scan.plot_id}>Current field</option>
+                )}
+              </select>
+              {scan.plot_id && (
+                <Link to={`/fields/${scan.plot_id}`} className="btn-secondary shrink-0">Trend</Link>
+              )}
+            </div>
+            <p className="mt-1.5 text-xs text-slate-500">
+              File repeat scans of one field together to see whether a spray is working.{' '}
+              {!fields.length && <Link to="/fields" className="font-semibold text-leaf-700 hover:underline">Create a field</Link>}
+            </p>
           </section>
 
           <FeedbackPanel
@@ -285,8 +360,16 @@ export default function ScanDetail() {
           before treating the crop.
         </p>
       ) : plan && (
-        <div className="mt-4">
+        <div className="mt-4 space-y-6">
           <TreatmentPlan recommendation={plan} />
+          {!scan.is_healthy && (
+            <SprayCalculator
+              diseaseClass={scan.class_name}
+              severityLevel={scan.severity_level || 'Moderate'}
+              preferOrganic={preferOrganic}
+              riskScore={scan.spread_risk_score ?? undefined}
+            />
+          )}
         </div>
       )}
     </div>

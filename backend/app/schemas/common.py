@@ -33,6 +33,7 @@ class ModelInfoResponse(BaseModel):
     confidence_threshold: Optional[float] = None
     detector_enabled: Optional[bool] = None
     training_metrics: Dict[str, Any] = Field(default_factory=dict)
+    calibration: Dict[str, Any] = Field(default_factory=dict)
 
 
 class LocationModel(BaseModel):

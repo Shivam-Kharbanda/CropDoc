@@ -73,6 +73,20 @@ export default function ModelInfoCard({ showFeedback = false, className = '' }) 
         </p>
       )}
 
+      {model.calibration?.calibrated ? (
+        <p className="mt-3 rounded-xl bg-leaf-50 p-2.5 text-xs leading-relaxed text-leaf-900">
+          <strong>Calibrated:</strong> answers come with a {Math.round(model.calibration.coverage * 100)}% conformal
+          guarantee, fitted on {model.calibration.num_calibration} held-out photos
+          {model.calibration.evaluation?.test?.empirical_coverage != null &&
+            ` (test coverage ${percent(model.calibration.evaluation.test.empirical_coverage)})`}
+          .
+        </p>
+      ) : (
+        <p className="mt-3 rounded-xl bg-amber-50 p-2.5 text-xs leading-relaxed text-amber-950">
+          <strong>Not calibrated yet.</strong> Uncertainty is estimated without a statistical guarantee.
+        </p>
+      )}
+
       <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Crops it recognises</p>
       <div className="mt-1.5 flex flex-wrap gap-1.5">
         {classes.crops.map((crop) => (

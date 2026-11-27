@@ -177,6 +177,22 @@ class PredictionRepository:
     async def delete(self, prediction_id: str, user_id: str) -> bool:
         return await self.collection.delete_one({"id": prediction_id, "user_id": user_id})
 
+    async def set_plot(self, prediction_id: str, user_id: str, plot_id: Optional[str]) -> bool:
+        return await self.collection.update_one({"id": prediction_id, "user_id": user_id}, {"plot_id": plot_id})
+
+    async def recent_reports(self, since: datetime, limit: int = DASHBOARD_SCAN_LIMIT) -> List[Dict[str, Any]]:
+        """Recent geotagged disease scans from every farmer (outbreak detection)."""
+        return await self.collection.find_many(
+            {"created_at": {"$gte": since}, "is_healthy": False, "latitude": {"$ne": None}},
+            sort=[("created_at", -1)],
+            limit=limit,
+        )
+
+    async def review_candidates(self, user_id: str, limit: int = 200) -> List[Dict[str, Any]]:
+        return await self.collection.find_many(
+            {"user_id": user_id, "needs_review": True}, sort=[("created_at", -1)], limit=limit
+        )
+
     async def delete_all_for_user(self, user_id: str) -> int:
         return await self.collection.delete_many({"user_id": user_id})
 
@@ -334,3 +350,76 @@ class FeedbackRepository:
                 {"class_name": name, "count": count} for name, count in corrections.most_common(5)
             ],
         }
+
+
+# --------------------------------------------------------------------------------------
+# Plots (fields) - repeat scans + spray log for treatment tracking
+# --------------------------------------------------------------------------------------
+#: Guard rails so one account cannot grow unbounded documents.
+MAX_PLOTS_PER_USER = 50
+MAX_TREATMENTS_PER_PLOT = 100
+PLOT_SCAN_LIMIT = 500
+
+
+class PlotRepository:
+    def __init__(self, database: Database) -> None:
+        self.collection = database.plots
+        self.predictions = database.predictions
+
+    async def list_for_user(self, user_id: str) -> List[Dict[str, Any]]:
+        return await self.collection.find_many(
+            {"user_id": user_id}, sort=[("created_at", -1)], limit=MAX_PLOTS_PER_USER
+        )
+
+    async def count_for_user(self, user_id: str) -> int:
+        return await self.collection.count({"user_id": user_id})
+
+    async def get(self, plot_id: str, user_id: str) -> Optional[Dict[str, Any]]:
+        return await self.collection.find_one({"id": plot_id, "user_id": user_id})
+
+    async def name_taken(self, user_id: str, name: str, exclude_id: Optional[str] = None) -> bool:
+        wanted = name.strip().casefold()
+        for plot in await self.list_for_user(user_id):
+            if plot["id"] != exclude_id and plot.get("name", "").strip().casefold() == wanted:
+                return True
+        return False
+
+    async def create(self, user_id: str, name: str, crop: Optional[str], notes: Optional[str]) -> Dict[str, Any]:
+        document = {
+            "id": new_id(),
+            "user_id": user_id,
+            "name": name.strip(),
+            "crop": crop,
+            "notes": notes,
+            "treatments": [],
+            "created_at": utc_now(),
+            "updated_at": utc_now(),
+        }
+        await self.collection.insert_one(document)
+        return document
+
+    async def update(self, plot_id: str, user_id: str, changes: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        if changes:
+            changes = {**changes, "updated_at": utc_now()}
+            await self.collection.update_one({"id": plot_id, "user_id": user_id}, changes)
+        return await self.get(plot_id, user_id)
+
+    async def delete(self, plot_id: str, user_id: str) -> bool:
+        """Remove the field; its scans stay in history, just no longer filed under it."""
+        deleted = await self.collection.delete_one({"id": plot_id, "user_id": user_id})
+        if deleted:
+            await self.predictions.update_many({"user_id": user_id, "plot_id": plot_id}, {"plot_id": None})
+        return deleted
+
+    async def scans(self, plot_id: str, user_id: str) -> List[Dict[str, Any]]:
+        return await self.predictions.find_many(
+            {"user_id": user_id, "plot_id": plot_id}, sort=[("created_at", 1)], limit=PLOT_SCAN_LIMIT
+        )
+
+    async def scan_count(self, plot_id: str, user_id: str) -> int:
+        return await self.predictions.count({"user_id": user_id, "plot_id": plot_id})
+
+    async def set_treatments(self, plot_id: str, user_id: str, treatments: List[Dict[str, Any]]) -> None:
+        await self.collection.update_one(
+            {"id": plot_id, "user_id": user_id}, {"treatments": treatments, "updated_at": utc_now()}
+        )

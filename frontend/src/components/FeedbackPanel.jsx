@@ -69,7 +69,7 @@ export default function FeedbackPanel({ predictionId, predictedClass, initial = 
   }
 
   return (
-    <section className="card-padded no-print">
+    <section id="feedback" className="card-padded no-print scroll-mt-20">
       <h3 className="section-title text-sm">
         <MessageSquareText className="h-4 w-4 text-leaf-600" aria-hidden="true" />
         Was this diagnosis correct?

@@ -39,6 +39,7 @@ def clean_database():
     database.users = MemoryCollection("users")
     database.predictions = MemoryCollection("predictions")
     database.feedback = MemoryCollection("feedback")
+    database.plots = MemoryCollection("plots")
 
 
 @pytest.fixture

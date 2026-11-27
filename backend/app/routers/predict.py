@@ -23,7 +23,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Upload
 from ..core.config import settings
 from ..core.security import get_optional_user_id
 from ..db.mongo import Database, get_database
-from ..db.repositories import PredictionRepository, new_id
+from ..db.repositories import PlotRepository, PredictionRepository, new_id
 from ..schemas.prediction import BatchPredictionResponse, PredictionResponse
 from ..services.inference import ModelManager, get_model_manager
 from ..services.knowledge import get_knowledge_base
@@ -71,6 +71,19 @@ async def _weather_and_risk(
     return bundle, risk
 
 
+async def _resolve_plot(
+    plot_id: Optional[str], user_id: Optional[str], database: Database
+) -> Optional[Dict[str, Any]]:
+    """The signed-in farmer's field, or a 404. Guests have no fields, so the id is ignored."""
+    plot_id = (plot_id or "").strip()
+    if not plot_id or not user_id:
+        return None
+    plot = await PlotRepository(database).get(plot_id, user_id)
+    if plot is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Field not found.")
+    return plot
+
+
 async def _analyse_one(
     payload: bytes,
     mime: str,
@@ -86,6 +99,7 @@ async def _analyse_one(
     latitude: Optional[float],
     longitude: Optional[float],
     notes: Optional[str],
+    plot: Optional[Dict[str, Any]] = None,
 ) -> PredictionResponse:
     """Run the full pipeline for a single image."""
     result = await models.predict(
@@ -101,6 +115,9 @@ async def _analyse_one(
     result["pathogen_type"] = knowledge.pathogen_type(result["class_name"])
     for candidate in result.get("top_k") or []:
         candidate.update(knowledge.display_names(candidate["class_name"]))
+    trust = result.get("trust") or None
+    for member in (trust or {}).get("prediction_set") or []:
+        member.update(knowledge.display_names(member["class_name"]))
 
     severity = result.get("severity") or {}
     severity_level = severity.get("level", "Moderate")
@@ -114,9 +131,28 @@ async def _analyse_one(
         confidence=result["confidence"],
     )
 
+    if trust and trust.get("verdict") == "ambiguous":
+        others = [m["label"] for m in trust["prediction_set"] if m["class_name"] != result["class_name"]]
+        note = (
+            "The model cannot rule out: " + ", ".join(others) + ". Compare the symptoms of each "
+            "(Disease Library) or retake the photo before buying chemicals."
+        )
+        recommendation["caution"] = (recommendation.get("caution", "") + " " + note).strip()
+    elif trust and trust.get("verdict") == "uncertain":
+        note = (
+            "The model is less sure about this photo than usual. Check the symptoms in the Disease "
+            "Library or retake the photo before buying chemicals."
+        )
+        recommendation["caution"] = (recommendation.get("caution", "") + " " + note).strip()
+
     weather, risk = await _weather_and_risk(
         result["class_name"], severity_level, location, latitude, longitude
     )
+
+    # A place name geocoded for the weather also places the scan on the outbreak map.
+    stored_lat, stored_lon = latitude, longitude
+    if (stored_lat is None or stored_lon is None) and weather and weather.get("location"):
+        stored_lat, stored_lon = weather["location"].get("lat"), weather["location"].get("lon")
 
     prediction_id = new_id()
     created_at = datetime.now(timezone.utc)
@@ -145,12 +181,18 @@ async def _analyse_one(
                 "lesion_count": severity.get("lesion_count"),
                 "leaf_likeness": result.get("leaf_likeness"),
                 "location": location,
-                "latitude": latitude,
-                "longitude": longitude,
+                "latitude": stored_lat,
+                "longitude": stored_lon,
                 "image_path": image_path,
                 "notes": notes,
                 "spread_risk_score": (risk or {}).get("risk_score"),
                 "spread_risk_level": (risk or {}).get("risk_level"),
+                "plot_id": plot["id"] if plot else None,
+                "trust_verdict": (trust or {}).get("verdict"),
+                "prediction_set": [m["class_name"] for m in (trust or {}).get("prediction_set") or []],
+                "uncertainty": (trust or {}).get("entropy"),
+                "needs_review": (trust or {}).get("needs_review"),
+                "ood": (trust or {}).get("ood"),
             }
         )
         saved = True
@@ -162,6 +204,9 @@ async def _analyse_one(
         recommendation=recommendation,
         weather=weather,
         spread_risk=risk,
+        trust=trust,
+        plot_id=plot["id"] if (plot and saved) else None,
+        plot_name=plot.get("name") if (plot and saved) else None,
         saved=saved,
         **{
             key: result[key]
@@ -186,6 +231,7 @@ async def predict(
     latitude: Optional[float] = Form(default=None),
     longitude: Optional[float] = Form(default=None),
     notes: Optional[str] = Form(default=None, max_length=1000),
+    plot_id: Optional[str] = Form(default=None, max_length=64, description="File the scan under one of your fields."),
     prefer_organic: bool = Form(default=False),
     top_k: int = Form(default=3, ge=1, le=10),
     include_gradcam: bool = Form(default=True),
@@ -199,6 +245,7 @@ async def predict(
     Works without signing in; scans are only stored in history when a valid
     bearer token is supplied.
     """
+    plot = await _resolve_plot(plot_id, user_id, database)
     payload, mime = await read_and_validate(file)
     return await _analyse_one(
         payload,
@@ -214,6 +261,7 @@ async def predict(
         latitude=latitude,
         longitude=longitude,
         notes=notes,
+        plot=plot,
     )
 
 
@@ -228,6 +276,7 @@ async def predict_batch(
     latitude: Optional[float] = Form(default=None),
     longitude: Optional[float] = Form(default=None),
     notes: Optional[str] = Form(default=None, max_length=1000),
+    plot_id: Optional[str] = Form(default=None, max_length=64),
     prefer_organic: bool = Form(default=False),
     include_gradcam: bool = Form(default=False),
     user_id: Optional[str] = Depends(get_optional_user_id),
@@ -246,6 +295,7 @@ async def predict_batch(
         )
     # Fail the whole request up front rather than reporting N identical per-file errors.
     models.require()
+    plot = await _resolve_plot(plot_id, user_id, database)
 
     repository = PredictionRepository(database)
     results: List[PredictionResponse] = []
@@ -269,6 +319,7 @@ async def predict_batch(
                 latitude=latitude,
                 longitude=longitude,
                 notes=notes,
+                plot=plot,
             )
             result.filename = filename
             results.append(result)

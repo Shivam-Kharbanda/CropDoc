@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import {
   Crosshair,
   Download,
   Flame,
   Images,
+  LineChart,
   MapPin,
   RefreshCw,
   ScanLine,
@@ -16,12 +17,14 @@ import SeverityPanel from '../components/SeverityPanel'
 import TreatmentPlan from '../components/TreatmentPlan'
 import SpreadRiskPanel from '../components/SpreadRiskPanel'
 import FeedbackPanel from '../components/FeedbackPanel'
+import TrustPanel from '../components/TrustPanel'
+import SprayCalculator from '../components/SprayCalculator'
 import ModelInfoCard from '../components/ModelInfoCard'
 import { BatchResults, BatchUploader } from '../components/BatchScan'
 import useBatchFiles from '../hooks/useBatchFiles'
 import { GlowOrbs, ScanPreviewCard } from '../components/Decor'
 import { Spinner, Tabs, Toggle } from '../components/ui'
-import { detection, history as historyApi } from '../api/endpoints'
+import { detection, history as historyApi, plots as plotsApi } from '../api/endpoints'
 import { readableError } from '../api/client'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
@@ -47,6 +50,8 @@ export default function Detect() {
   const [mode, setMode] = useState('single')
   const [file, setFile] = useState(null)
   const [result, setResult] = useState(null)
+  // The organic preference the shown result was computed with (the toggle may change afterwards).
+  const [resultOrganic, setResultOrganic] = useState(false)
   const [analysing, setAnalysing] = useState(false)
   const [progress, setProgress] = useState(0)
   const [error, setError] = useState(null)
@@ -66,6 +71,10 @@ export default function Detect() {
   const [coords, setCoords] = useState(null)
   const [preferOrganic, setPreferOrganic] = useState(false)
   const [notes, setNotes] = useState('')
+  const [searchParams] = useSearchParams()
+  const [fields, setFields] = useState([])
+  // "Scan this field" links arrive with ?field=<id>.
+  const [plotId, setPlotId] = useState(() => searchParams.get('field') || '')
 
   const resultRef = useRef(null)
 
@@ -77,6 +86,27 @@ export default function Detect() {
   useEffect(() => {
     if (location) localStorage.setItem(LOCATION_KEY, location)
   }, [location])
+
+  // The farmer's fields, so a scan can be filed for treatment tracking.
+  useEffect(() => {
+    if (!isAuthenticated) {
+      // Also true while the session is still being restored, so keep any ?field= choice.
+      setFields([])
+      return undefined
+    }
+    let active = true
+    plotsApi
+      .list()
+      .then((data) => {
+        if (!active) return
+        setFields(data.items)
+        setPlotId((current) => (data.items.some((field) => field.id === current) ? current : ''))
+      })
+      .catch(() => active && setFields([]))
+    return () => {
+      active = false
+    }
+  }, [isAuthenticated])
 
   const useMyLocation = useCallback(() => {
     if (!navigator.geolocation) {
@@ -108,17 +138,23 @@ export default function Detect() {
           latitude: coords?.latitude,
           longitude: coords?.longitude,
           notes: notes || undefined,
+          plotId: plotId || undefined,
           preferOrganic,
           includeOverlay: true,
         },
         setProgress,
       )
       setResult(data)
+      setResultOrganic(preferOrganic)
       // Scroll the result into view once it has painted.
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
 
       if (needsPredictionReview(data)) {
         toast.warning('Uncertain model result. Review the photo and confirm the diagnosis before acting.')
+      } else if (data.trust?.verdict === 'uncertain') {
+        toast.warning('Lower certainty than usual - check the symptoms before spraying.')
+      } else if (data.trust?.verdict === 'ambiguous') {
+        toast.warning(`The model narrowed it to ${data.trust.set_size} possibilities - check the list before spraying.`)
       } else if (data.is_healthy) toast.success('The model matched this photo to a healthy leaf class.')
       else toast.info(`Top model match: ${data.disease} (${data.confidence_pct.toFixed(0)}% model score)`)
     } catch (requestError) {
@@ -127,7 +163,7 @@ export default function Detect() {
       setAnalysing(false)
       setProgress(0)
     }
-  }, [file, location, coords, notes, preferOrganic, toast])
+  }, [file, location, coords, notes, plotId, preferOrganic, toast])
 
   const reset = useCallback(() => {
     setFile(null)
@@ -153,6 +189,7 @@ export default function Detect() {
           latitude: coords?.latitude,
           longitude: coords?.longitude,
           notes: notes || undefined,
+          plotId: plotId || undefined,
           preferOrganic,
         },
         setProgress,
@@ -168,7 +205,7 @@ export default function Detect() {
       setAnalysing(false)
       setProgress(0)
     }
-  }, [batchItems, coords, location, notes, preferOrganic, toast])
+  }, [batchItems, coords, location, notes, plotId, preferOrganic, toast])
 
   // Results must always describe the current selection, so any change discards them.
   const addBatchFiles = useCallback(
@@ -376,6 +413,35 @@ export default function Detect() {
 
             {isAuthenticated && (
               <div>
+                <label htmlFor="plot" className="label">
+                  Field <span className="font-normal text-slate-400">(to track treatment)</span>
+                </label>
+                <select
+                  id="plot"
+                  value={plotId}
+                  onChange={(event) => setPlotId(event.target.value)}
+                  className="input"
+                  disabled={analysing}
+                >
+                  <option value="">Not filed under a field</option>
+                  {fields.map((field) => (
+                    <option key={field.id} value={field.id}>
+                      {field.name}
+                      {field.crop ? ` (${field.crop})` : ''}
+                    </option>
+                  ))}
+                </select>
+                <p className="mt-1.5 text-xs text-slate-500">
+                  Rescan the same field after spraying to see whether it worked.{' '}
+                  <Link to="/fields" className="font-semibold text-leaf-700 hover:underline">
+                    {fields.length ? 'Manage fields' : 'Create a field'}
+                  </Link>
+                </p>
+              </div>
+            )}
+
+            {isAuthenticated && (
+              <div>
                 <label htmlFor="notes" className="label">
                   Field note <span className="font-normal text-slate-400">(optional)</span>
                 </label>
@@ -443,9 +509,20 @@ export default function Detect() {
             </div>
           </div>
 
+          {result.plot_id && (
+            <p className="flex flex-wrap items-center gap-2 rounded-xl bg-leaf-50 px-4 py-3 text-sm text-leaf-900">
+              <LineChart className="h-4 w-4" aria-hidden="true" />
+              Filed under <strong>{result.plot_name}</strong>.
+              <Link to={`/fields/${result.plot_id}`} className="font-semibold underline">
+                See the treatment trend
+              </Link>
+            </p>
+          )}
+
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="space-y-6">
               <DiagnosisCard result={result} />
+              <TrustPanel trust={result.trust} />
               {!needsPredictionReview(result) && <SeverityPanel severity={result.severity} />}
             </div>
 
@@ -509,7 +586,17 @@ export default function Detect() {
               confirm the diagnosis with a local agricultural expert before treating the crop.
             </p>
           ) : (
-            <TreatmentPlan recommendation={result.recommendation} />
+            <>
+              <TreatmentPlan recommendation={result.recommendation} />
+              {!result.is_healthy && (
+                <SprayCalculator
+                  diseaseClass={result.class_name}
+                  severityLevel={result.severity?.level}
+                  preferOrganic={resultOrganic}
+                  riskScore={result.spread_risk?.applicable === false ? undefined : result.spread_risk?.risk_score}
+                />
+              )}
+            </>
           )}
 
           <FeedbackPanel

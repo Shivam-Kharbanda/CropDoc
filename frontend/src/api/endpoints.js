@@ -35,6 +35,7 @@ export const detection = {
     if (options.latitude != null) form.append('latitude', String(options.latitude))
     if (options.longitude != null) form.append('longitude', String(options.longitude))
     if (options.notes) form.append('notes', options.notes)
+    if (options.plotId) form.append('plot_id', options.plotId)
     form.append('prefer_organic', String(Boolean(options.preferOrganic)))
     form.append('include_gradcam', String(options.includeGradcam !== false))
     form.append('include_overlay', String(Boolean(options.includeOverlay)))
@@ -58,6 +59,7 @@ export const detection = {
     if (options.latitude != null) form.append('latitude', String(options.latitude))
     if (options.longitude != null) form.append('longitude', String(options.longitude))
     if (options.notes) form.append('notes', options.notes)
+    if (options.plotId) form.append('plot_id', options.plotId)
     form.append('prefer_organic', String(Boolean(options.preferOrganic)))
     form.append('include_gradcam', String(Boolean(options.includeGradcam)))
     return client
@@ -118,6 +120,41 @@ export const history = {
   },
 }
 
+// ---------------------------------------------------------------- fields (treatment tracking)
+const utcOffset = () => -new Date().getTimezoneOffset()
+
+export const plots = {
+  list: () => client.get('/plots', { params: { utc_offset_minutes: utcOffset() } }).then((r) => r.data),
+  get: (id) =>
+    client.get(`/plots/${id}`, { params: { utc_offset_minutes: utcOffset() } }).then((r) => r.data),
+  create: (payload) => client.post('/plots', payload).then((r) => r.data),
+  update: (id, payload) => client.patch(`/plots/${id}`, payload).then((r) => r.data),
+  remove: (id) => client.delete(`/plots/${id}`).then((r) => r.data),
+  addTreatment: (id, payload) => client.post(`/plots/${id}/treatments`, payload).then((r) => r.data),
+  removeTreatment: (id, treatmentId) =>
+    client.delete(`/plots/${id}/treatments/${treatmentId}`).then((r) => r.data),
+  /** File a scan under a field; `plotId = null` removes it. */
+  assignScan: (scanId, plotId) =>
+    client.put(`/history/${scanId}/plot`, { plot_id: plotId || null }).then((r) => r.data),
+}
+
+// ---------------------------------------------------------------- outbreaks
+export const outbreaks = {
+  map: (params = {}) => client.get('/outbreaks/map', { params }).then((r) => r.data),
+  alerts: (params = {}) => client.get('/outbreaks/alerts', { params }).then((r) => r.data),
+}
+
+// ---------------------------------------------------------------- spray calculator
+export const spray = {
+  plan: (payload, config) => client.post('/spray/plan', payload, config).then((r) => r.data),
+}
+
+// ---------------------------------------------------------------- active learning
+export const learning = {
+  reviewQueue: (limit = 5) => client.get('/learning/review-queue', { params: { limit } }).then((r) => r.data),
+  summary: () => client.get('/learning/summary').then((r) => r.data),
+}
+
 // ---------------------------------------------------------------- dashboard
 export const dashboard = {
   // The offset lets the server count scans per *local* day (IST is +330 minutes).
@@ -145,4 +182,17 @@ function triggerDownload(blob, filename) {
   window.URL.revokeObjectURL(url)
 }
 
-export default { system, auth, detection, treatments, weather, history, dashboard, feedback }
+export default {
+  system,
+  auth,
+  detection,
+  treatments,
+  weather,
+  history,
+  dashboard,
+  feedback,
+  plots,
+  outbreaks,
+  spray,
+  learning,
+}
